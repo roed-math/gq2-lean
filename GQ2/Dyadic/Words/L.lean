@@ -10,6 +10,7 @@ import GQ2.Dyadic.SqCore.Certificate
 import GQ2.Roe.GammaR
 import GQ2.Dyadic.Words.Alphabet
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Dyadic campaign, ticket WL-a: the odd-degree branch word `L_sq`
@@ -148,18 +149,6 @@ At degree `n = 2h + 1` the word uses `x₀, x₁` and `σ, τ`, and the `h` hand
 
 variable {h : ℕ}
 
-/-- The core wild letters `x₀, x₁`, present at every handle count. -/
-def coreLetter (h : ℕ) (i : Fin 2) : Generator (2 * h + 1) :=
-  .wild ⟨(i : ℕ), by have := i.isLt; omega⟩
-
-/-- The first letter `x_{2+2j}` of the `j`-th handle pair (`j` counted from `0`; the freeze
-displays `[x_{2j}, x_{2j+1}]` with `j` from `1`). -/
-def handleU {h : ℕ} (j : Fin h) : Generator (2 * h + 1) :=
-  .wild ⟨2 + 2 * (j : ℕ), by have := j.isLt; omega⟩
-
-/-- The second letter `x_{3+2j}` of the `j`-th handle pair. -/
-def handleV {h : ℕ} (j : Fin h) : Generator (2 * h + 1) :=
-  .wild ⟨3 + 2 * (j : ℕ), by have := j.isLt; omega⟩
 
 /-- The wild letter `x_i`, or `none` past the alphabet.  This is the `handleGen` field of the
 denotation context: `Export.handleFactors` indexes handle letters by a plain `ℕ`, so the range
@@ -191,46 +180,9 @@ def denoteCtx (h : ℕ) : Export.DenoteCtx (Generator (2 * h + 1)) where
 
 /-! ## The word -/
 
-/-- `H_h = ∏_{j<h} [x_{2+2j}, x_{3+2j}]`, the block the certificate writes as
-`HyperbolicHandles 2 h`.
-
-Spelled as a `PWord.prodList` over `List.finRange h`, which is simultaneously what
-`Export.handleFactors` expands the node to and how MC2's `handleWord` orders its factors — so both
-bridges below are structural rather than a reindexing argument. -/
-def handlesW (h : ℕ) : PWord (Generator (2 * h + 1)) :=
-  PWord.prodList ((List.finRange h).map fun j => .comm (.gen (handleU j)) (.gen (handleV j)))
 
 @[simp] theorem handlesW_zero : handlesW 0 = .one := rfl
 
-/-- The four core factors of `R^{sq}_{L,n}`, in the certificate's order:
-`(x₀^σ)⁻¹`, `(x₀⁻³τ)^{ω₂}`, `x₁²`, `[x₁, x₁^{σ₂}]`.
-
-Independent of `h` except through the alphabet — the degree enters only through the handle
-tail. -/
-noncomputable def lSqCore (h : ℕ) : List (PWord (Generator (2 * h + 1))) :=
-  [.inv (.conj (.gen (coreLetter h 0)) (.gen .sigma)),
-   PWord.omega2Pow (PWord.prodList [.zpow (.gen (coreLetter h 0)) (-3), .gen .tau]),
-   .zpow (.gen (coreLetter h 1)) 2,
-   .comm (.gen (coreLetter h 1)) (.conj (.gen (coreLetter h 1)) sigma2W)]
-
-/-- The handle tail as a *list*: **empty** at `h = 0`, a single block otherwise.  The emptiness is
-the certificate's, not a simplification — `L-sq-n1-v001` carries no `HyperbolicHandles` node (see
-authoring rule 2). -/
-def handleTail : (h : ℕ) → List (PWord (Generator (2 * h + 1)))
-  | 0 => []
-  | k + 1 => [handlesW (k + 1)]
-
-/-- **The frozen odd-degree branch word** (selection freeze row 1; `R_sq(L,n)`, `n = 2h + 1`)
-
-```
-R^{sq}_{L,n} = (x₀^σ)⁻¹ (x₀⁻³τ)^{ω₂} x₁² [x₁, x₁^{σ₂}] · ∏_{j=1}^{h} [x_{2j}, x_{2j+1}]
-```
-
-The conjugator of the commutator block is **`σ₂ = σ^{ω₂}`**, not `σ`: it is what makes the block
-survive into the pro-`2` core as `[x₁, x₁^σ]` while remaining invisible to every `2`-group at the
-tame level, and it is the letter the `q_K = 4` pin below discriminates. -/
-noncomputable def lSqW (h : ℕ) : PWord (Generator (2 * h + 1)) :=
-  PWord.prodList (lSqCore h ++ handleTail h)
 
 /-- The alphabet and the core rank line up: at degree `n = 2h + 1` the word has `n + 1` wild
 letters and one `σ`, and SqCore's rank is `sqRank h = 3 + 2h = n + 2` — the freeze's "rank-3 core

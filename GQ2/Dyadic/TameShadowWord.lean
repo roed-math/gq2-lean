@@ -5,6 +5,7 @@ Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
 import GQ2.Dyadic.Count.ProTwo
 import GQ2.Dyadic.Instances.StokesEndpointSubstitution
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Tame shadows and analytic splicing
@@ -22,21 +23,6 @@ noncomputable section
 
 open GQ2 GQ2.Dyadic.Count
 
-/-- The tame-averaging shadow kills tau and replaces a wild letter by its
-relative two-primary projection against tau. -/
-def tameShadowSubst {n : ℕ} : Generator n → PWord (Generator n)
-  | .sigma => .gen .sigma
-  | .tau => .one
-  | .wild i => .mul (.profPow (.mul (.gen (.wild i)) (.gen .tau)) omega2)
-      (.inv (.profPow (.gen .tau) omega2))
-
-/-- Apply the tame-averaging shadow to a word. -/
-def tameShadow {n : ℕ} (w : PWord (Generator n)) : PWord (Generator n) :=
-  PWord.subst tameShadowSubst w
-
-/-- Retain R's pro-two presentation and splice in H's ramified analytic part. -/
-def tameSplice {n : ℕ} (R H : PWord (Generator n)) : PWord (Generator n) :=
-  .mul (.mul (tameShadow R) H) (.inv (tameShadow H))
 
 section Eval
 

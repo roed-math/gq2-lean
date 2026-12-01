@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
 import GQ2.Dyadic.SelectedWords
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # The field-unit to selected-word display seam
@@ -201,40 +202,11 @@ end Words.Npc
 
 namespace Words.Mpc
 
-/-- The linear-copy factor list with the `D` letter supplied semantically. -/
-noncomputable def linFactorsAt (alpha r p h : ℕ) (D : PWord (Generator (2 + 2 * h))) :
-    List (PWord (Generator (2 + 2 * h))) :=
-  [.zpow (aW h (s r) (m alpha)) ((2 : ℕ) : ℤ),
-   .comm (aW h (s r) (m alpha)) (bW h p),
-   .zpow (c0W h (s r)) ((2 ^ alpha : ℕ) : ℤ),
-   .comm (c0W h (s r)) D,
-   e01W h (p + s r * m alpha) (s r * m alpha),
-   e2W h (s r) (m alpha) p]
-
-/-- The hat-copy factor list with the `D` letter supplied semantically. -/
-noncomputable def hatFactorsAt (alpha r p h : ℕ) (D : PWord (Generator (2 + 2 * h))) :
-    List (PWord (Generator (2 + 2 * h))) :=
-  [.zpow (aHatW h (s r) (m alpha)) ((2 : ℕ) : ℤ),
-   .comm (aHatW h (s r) (m alpha)) (bHatW h p),
-   .zpow (c0HatW h (s r)) ((2 ^ alpha : ℕ) : ℤ),
-   .comm (c0HatW h (s r)) D,
-   e01W h (p + s r * m alpha) (s r * m alpha)]
-
-/-- The selected `Mpc` word with an arbitrary semantic `D` letter. -/
-noncomputable def mpcWAt (alpha r p h : ℕ) (D : PWord (Generator (2 + 2 * h))) :
-    PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    (linFactorsAt alpha r p h D ++ hatFactorsAt alpha r p h D ++
-      [.zpow (dW h 0) ((2 : ℕ) : ℤ), .comm (dW h 0) (dW h 1)] ++ handleTailW h)
 
 /-- Regression to the unchanged frozen constructor on its exact displayed `D` letter. -/
 @[simp] theorem mpcWAt_etaDisplay (alpha r p : ℕ) (d : EtaDisplay) (h : ℕ) :
     mpcWAt alpha r p h d.toPWord = mpcW alpha r p d h := rfl
 
-/-- The semantic selected `Mpc` word attached directly to an arbitrary field unit. -/
-noncomputable def mpcWUnit (alpha r p : ℕ) (eta : ℤ_[2]ˣ) (h : ℕ) :
-  PWord (Generator (2 + 2 * h)) :=
-  mpcWAt alpha r p h (.profPow (.gen .sigma) (etaHatZ (eta : ℤ_[2])))
 
 /-- Evaluation of `mpcWAt` depends on the semantic value of `D`, not its syntax. -/
 theorem eval_mpcWAt_congr {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

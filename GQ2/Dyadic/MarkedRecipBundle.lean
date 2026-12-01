@@ -7,6 +7,7 @@ module
 
 public import GQ2.Reciprocity
 public import GQ2.Dyadic.Branches
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -82,32 +83,6 @@ open scoped Classical
 
 namespace GQ2
 
-/-- **Equal norm value groups for `k(δa)/k` — the project's unramifiedness criterion.**  Every
-nonzero `z = x + y·δa` (`x, y ∈ k`) has the same norm as some nonzero element of the base `k`,
-i.e. `k(δa)` and `k` have equal norm value groups.  For a quadratic extension of complete
-discretely valued fields this says `e(k(δa)/k) = 1`, the standard unramifiedness criterion
-(Serre, *Local Fields*, Ch. I §4); the definition is named by what it literally asserts because
-the equivalence with a bona-fide ramification-theoretic notion is *not* proved here (no Mathlib
-ramification theory applies at these types yet — `IsNonarchimedeanLocalField` has no
-extension/ramification layer as of 2026-07-24).  This is **not** a Mathlib unramifiedness notion
-and is asserted by nothing (it is a `def`, not an axiom); it is the convention the §6 ledger
-consumes, named and isolated per adversarial review rec 2 so a human reviewer can see exactly
-where the project departs from a directly citable statement.  Named
-`IsUnramifiedQuadraticSpectral` before 2026-07-24 (deprecated alias in
-`GQ2/Foundations/Interfaces.lean`, next to the negative stress test
-`not_hasEqualNormValueGroups_sqrt_two` and the B11b consumer, which are unchanged).
-
-*Located here, rather than with those consumers, since 2026-07-29* (AX3 ticket, memo §7 R7 /
-owner answer Q3): the `ki_unramified` clause of `MarkedRecip` below needs the convention, and
-`GQ2/Foundations/Interfaces.lean` sits *above* `GQ2/Foundations/Axioms.lean`, which must import
-this file at the AX3 census flip.  Moving the `def` breaks that cycle; the name, statement and
-namespace are unchanged, so every call site is byte-identical. -/
-def HasEqualNormValueGroups
-    (k : IntermediateField ℚ_[2] (AlgebraicClosure ℚ_[2]))
-    (δa : AlgebraicClosure ℚ_[2]) : Prop :=
-  ∀ z : AlgebraicClosure ℚ_[2], z ≠ 0 →
-    (∃ x y : ↥k, z = (x : AlgebraicClosure ℚ_[2]) + (y : AlgebraicClosure ℚ_[2]) * δa) →
-    ∃ w : ↥k, w ≠ 0 ∧ ‖z‖ = ‖(w : AlgebraicClosure ℚ_[2])‖
 
 end GQ2
 
@@ -133,12 +108,6 @@ section Vocabulary
 
 variable (K : IntermediateField ℚ_[2] (AlgebraicClosure ℚ_[2]))
 
-/-- `G_K = Gal(ℚ̄₂/K)` as a subgroup of `AbsGalQ2`.  The type ascription is the R6 instance pin:
-it forces the `Field.absoluteGaloisGroup` instance path, the one `chiCyc` and `commClosure` use. -/
-abbrev GalKsub : Subgroup AbsGalQ2 := K.fixingSubgroup
-
-/-- `G_K = Gal(ℚ̄₂/K)`, the repo's `K`-side vocabulary (B6/B9/B11a). -/
-abbrev GalK : Type := ↥(GalKsub K)
 
 /-- The closed commutator subgroup of `G_K` — the subgroup Mathlib's `TopologicalAbelianization`
 quotients by, so `GalKab K` below *is* Mathlib's topological abelianization of `G_K`

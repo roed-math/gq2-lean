@@ -12,6 +12,7 @@ public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Separation.Lemmas
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
 public import GQ2.Omega2
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -50,37 +51,6 @@ the generator `1` has order exactly `[ℤ : H]`. -/
 
 section IntLevel
 
-/-- In the quotient of `Multiplicative ℤ` by any subgroup, the class of the generator `ofAdd 1`
-has order exactly the index (`0` if the index is infinite). -/
-lemma orderOf_mk_ofAdd_one (H : Subgroup (Multiplicative ℤ)) :
-    orderOf ((Multiplicative.ofAdd (1 : ℤ) : Multiplicative ℤ) : Multiplicative ℤ ⧸ H)
-      = H.index := by
-  have hgen : ∀ y : Multiplicative ℤ ⧸ H,
-      y ∈ Subgroup.zpowers
-        ((Multiplicative.ofAdd (1 : ℤ) : Multiplicative ℤ) : Multiplicative ℤ ⧸ H) := by
-    intro y
-    induction y using QuotientGroup.induction_on with
-    | H x =>
-      refine Subgroup.mem_zpowers_iff.mpr ⟨x.toAdd, ?_⟩
-      rw [← QuotientGroup.mk_zpow, ← ofAdd_zsmul, smul_eq_mul, mul_one, ofAdd_toAdd]
-  rw [← Nat.card_zpowers, (Subgroup.eq_top_iff' _).mpr hgen, Subgroup.index_eq_card]
-  exact Nat.card_congr Subgroup.topEquiv.toEquiv
-
-/-- Membership in a subgroup of `Multiplicative ℤ` is divisibility by its index. -/
-lemma ofAdd_mem_iff_index_dvd {H : Subgroup (Multiplicative ℤ)} {a : ℤ} :
-    Multiplicative.ofAdd a ∈ H ↔ (H.index : ℤ) ∣ a := by
-  have hq : ((Multiplicative.ofAdd a : Multiplicative ℤ) : Multiplicative ℤ ⧸ H)
-      = ((Multiplicative.ofAdd (1 : ℤ) : Multiplicative ℤ) : Multiplicative ℤ ⧸ H) ^ a := by
-    rw [← QuotientGroup.mk_zpow, ← ofAdd_zsmul, smul_eq_mul, mul_one]
-  rw [← QuotientGroup.eq_one_iff, hq, ← orderOf_dvd_iff_zpow_eq_one, orderOf_mk_ofAdd_one]
-
-/-- Classes of integers in `ℤ/H` are congruence classes mod the index:
-`[a] = [b] ↔ [ℤ : H] ∣ b - a`. -/
-lemma mk_ofAdd_eq_mk_ofAdd_iff {H : Subgroup (Multiplicative ℤ)} {a b : ℤ} :
-    ((Multiplicative.ofAdd a : Multiplicative ℤ) : Multiplicative ℤ ⧸ H)
-      = ((Multiplicative.ofAdd b : Multiplicative ℤ) : Multiplicative ℤ ⧸ H)
-      ↔ (H.index : ℤ) ∣ b - a := by
-  rw [QuotientGroup.eq, ← ofAdd_neg, ← ofAdd_add, neg_add_eq_sub, ofAdd_mem_iff_index_dvd]
 
 end IntLevel
 
@@ -110,21 +80,9 @@ lemma completion_exists_level {G : GrpCat} {γ : completion G} {U : Set (complet
 
 /-! ## `ℤ̂` -/
 
-/-- **`ℤ̂`** — the profinite completion of the integers, i.e. `lim_N ℤ/N` over all finite-index
-subgroups.  The paper's profinite exponents (most importantly `ω₂`, cf. `GQ2.omega2`) live here.
-
-Convention: `Zhat` is a completion of the *multiplicative* group `Multiplicative ℤ`, so the group
-operation of `Zhat` corresponds to **addition of exponents**: `x ^ᶻ (γ * δ) = x ^ᶻ γ * x ^ᶻ δ`.
-Only the group structure is provided (no ring structure yet). -/
-def Zhat : ProfiniteGrp :=
-  ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of (Multiplicative ℤ))
 
 namespace Zhat
 
-/-- The canonical dense embedding `ℤ → ℤ̂` (written multiplicatively:
-`ofInt (a + b) = ofInt a * ofInt b`). -/
-def ofInt (n : ℤ) : Zhat :=
-  ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of (Multiplicative ℤ)) (Multiplicative.ofAdd n)
 
 @[simp] lemma ofInt_add (a b : ℤ) : ofInt (a + b) = ofInt a * ofInt b := rfl
 
@@ -146,23 +104,6 @@ end Zhat
 
 /-! ## `ω₂` as an element of `ℤ̂` -/
 
-set_option backward.isDefEq.respectTransparency false in
-/-- **The profinite idempotent `ω₂ ∈ ℤ̂`** (paper §1 and App. A/B): the unique element of
-`ℤ̂ = lim_N ℤ/N` that is `≡ 1` on the pro-2 part and `≡ 0` on the odd part.  Constructed
-componentwise: at a finite-index subgroup `H ≤ ℤ` the component is the integer representative
-`omega2Exp [ℤ:H]` (at the Appendix-B modulus `85667662080` this is the paper's serialized value
-`40491355905`, cf. `omega2Exp_appendixB_value`); compatibility of the family is exactly
-`omega2Exp_modEq`. -/
-noncomputable def omega2 : Zhat :=
-  ⟨fun H => QuotientGroup.mk (Multiplicative.ofAdd (omega2Exp H.toSubgroup.index : ℤ)),
-   fun H K π => by
-    show QuotientGroup.map H.toSubgroup K.toSubgroup (MonoidHom.id _) π.le
-        (QuotientGroup.mk (Multiplicative.ofAdd (omega2Exp H.toSubgroup.index : ℤ)))
-      = QuotientGroup.mk (Multiplicative.ofAdd (omega2Exp K.toSubgroup.index : ℤ))
-    rw [QuotientGroup.map_mk, MonoidHom.id_apply]
-    exact mk_ofAdd_eq_mk_ofAdd_iff.mpr
-      ((omega2Exp_modEq (Subgroup.index_dvd_of_le π.le)
-        Subgroup.FiniteIndex.index_ne_zero).dvd)⟩
 
 /-! ## `ẑ`-exponentiation -/
 
@@ -171,17 +112,7 @@ section ZpowHat
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- The `ẑ`-power morphism: for `x` in a profinite group `G`, the unique continuous extension of
-`n ↦ xⁿ` to a morphism `ℤ̂ ⟶ G`, via the universal property of the profinite completion. -/
-noncomputable def zpowHatHom (x : G) : Zhat ⟶ ProfiniteGrp.of G :=
-  ProfiniteGrp.ProfiniteCompletion.lift (P := ProfiniteGrp.of G) (GrpCat.ofHom (zpowersHom G x))
 
-/-- `x ^ᶻ γ`: the `γ`-th power of `x : G` for a profinite exponent `γ : ℤ̂` (`G` profinite).
-Extends ordinary powers (`zpowHat_ofInt : x ^ᶻ ofInt n = x ^ n`) continuously; the paper's words
-`τ^{ω₂}`, `x₀^{ω₂}` are instances (with `γ = GQ2.omega2`). -/
-noncomputable def zpowHat (x : G) (γ : Zhat) : G := zpowHatHom x γ
-
-@[inherit_doc] scoped infixr:75 " ^ᶻ " => zpowHat
 
 lemma continuous_zpowHat (x : G) : Continuous (x ^ᶻ ·) :=
   (zpowHatHom x).hom.continuous_toFun

@@ -10,6 +10,7 @@ public import Mathlib.Tactic.DeriveFintype
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Data.Fin.VecNotation
 public import GQ2.Words
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -200,22 +201,6 @@ end LabuteType
 
 /-! ## Semantic generators -/
 
-/-- The generator alphabet of the candidate presentation over a field of degree `n`:
-`σ` (Frobenius lift), `τ` (tame generator), and the wild generators `x₀, …, x_n`
-(draft eq. 1.1 / plan §1: `Γ_R = ⟨σ, τ, x₀, …, x_n | τ^σ = τ^{q_K}, R = 1, ⋯⟩`).
-
-Draft §10.2: this *semantic* alphabet is preferred to a bare `Fin (n + 3)` because it prevents
-coordinate-order mistakes in the Fox complex while retaining the correct cardinality
-(`card_generator`).  When a linear index really is wanted (matrix rows/columns), use
-`Generator.equivFin`, whose ordering is `σ, τ, x₀, …, x_n`. -/
-inductive Generator (n : ℕ)
-  /-- The Frobenius-lift generator `σ`. -/
-  | sigma
-  /-- The tame generator `τ`. -/
-  | tau
-  /-- The wild generator `x i`, `0 ≤ i ≤ n`. -/
-  | wild (i : Fin (n + 1))
-  deriving DecidableEq, Fintype, Repr
 
 namespace Generator
 
@@ -284,24 +269,11 @@ end Generator
 
 /-! ## Markings -/
 
-/-- A **marking** of `Generator n` in `G`: an ordered `(n + 3)`-tuple `(σ, τ, x₀, …, x_n)` of
-elements of `G`, packaged as a single function so that word evaluation is literally
-"substitute the marking" (draft §10.2, where the layer is a three-field record; bundling the one
-function instead makes `Marking.map` and the F2 denotation lemmas uniform in the letter).
-
-`G` carries no algebraic structure here: markings are used for profinite groups, finite groups
-and (in the Fox layer) modules alike. -/
-structure Marking (n : ℕ) (G : Type*) where
-  /-- The underlying assignment of a group element to each generator letter. -/
-  toFun : Generator n → G
 
 namespace Marking
 
 variable {n : ℕ} {G H K : Type*}
 
-instance instFunLike : FunLike (Marking n G) (Generator n) G where
-  coe := Marking.toFun
-  coe_injective := by rintro ⟨f⟩ ⟨g⟩ h; exact congrArg Marking.mk h
 
 @[simp] theorem coe_mk (f : Generator n → G) : ⇑(Marking.mk f : Marking n G) = f := rfl
 
@@ -429,37 +401,11 @@ end Marking
 The exponents that occur in the branch words and cores (draft §5): `m = 2^{α-1}`,
 `p_α = 2 + 2^α`, `s = 2^r`, `p = ε·2^{r-1}`. -/
 
-/-- `m = 2^{α-1}`, the half-power occurring in the `M_α` coordinates
-`x₀ = c^{-m} a^{-1}` and in `E_m^{rev}` (draft §2.2, §5.3). -/
-def m (α : ℕ) : ℕ := 2 ^ (α - 1)
 
 /-- `p_α = 2 + 2^α`, the exponent of `x₀` in the `N_α` core `x₀^{p_α}[x₀,x₁][σ,x₂]`
 (draft §2.2 eq. `Ncompact-core`, §5.2). -/
 def pAlpha (α : ℕ) : ℕ := 2 + 2 ^ α
 
-/-- `s = 2^r`, the unramified level of the marked datum: `A = ν_ur(ker χ) = 2^r ℤ₂`
-(draft eq. 2.1), appearing in `C₀ = x₂ σ₂^s` (draft §5.3). -/
-def s (r : ℕ) : ℕ := 2 ^ r
-
-/-- The numeric value of the sign parameter `ε`: `λ(-1) = ε · 2^{r-1}` (packet §8).
-
-`ε` is `Bool`-valued because `λ(-1)` has only two possible values: `-1` has order two in
-`C = ⟨-1⟩ × ⟨u⟩`, so its image in `ℤ/2^r` is either `0` (`ε = false`, i.e. `-1 ∈ I = ker λ`) or
-the unique element of order two, `2^{r-1}` (`ε = true`).  Both occur under the standing
-ramified-`i` hypothesis: draft §7.3 computes `ℚ₂(√10)` with `B = x₁` (`ε = false`) while packet
-Cor. 8.2 gives `ℚ₂(√-10)` with `ε = 1` (`ε = true`).
-
-Alternative considered: `ε : ZMod 2` or `ε : Fin 2`.  `Bool` was chosen because `ε` is never
-added to anything — it only selects between two exponents — and `Bool` gives `decide`-ability
-and `Repr` for free. -/
-def epsVal (ε : Bool) : ℕ := cond ε 1 0
-
-/-- `p = ε · 2^{r-1}`, the exponent of `σ₂` in `B = x₁ σ₂^p` (draft §5.3).
-
-Only meaningful for `r ≥ 1`, i.e. on the procyclic rows; the truncated `r - 1` makes
-`p ε 0 = epsVal ε`, a value no word reads (on the compact rows `BranchData.eps` is `false`, so
-`BranchData.pVal` is `0` there anyway). -/
-def p (ε : Bool) (r : ℕ) : ℕ := epsVal ε * 2 ^ (r - 1)
 
 @[simp] theorem m_zero : m 0 = 1 := rfl
 @[simp] theorem m_one : m 1 = 1 := rfl

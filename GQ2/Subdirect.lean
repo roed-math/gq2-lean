@@ -7,6 +7,7 @@ module
 
 public import GQ2.Words
 public import GQ2.Omega2
+public import GQ2.Vocabulary.QTwo
 
 @[expose] public section
 
@@ -30,8 +31,6 @@ namespace Marking
 
 variable {G H : Type*} [Group G] [Group H]
 
-/-- Push a marking forward along a group homomorphism. -/
-def map (f : G →* H) (t : Marking G) : Marking H := ⟨f t.σ, f t.τ, f t.x₀, f t.x₁⟩
 
 @[simp] lemma map_σ (f : G →* H) (t : Marking G) : (t.map f).σ = f t.σ := rfl
 @[simp] lemma map_τ (f : G →* H) (t : Marking G) : (t.map f).τ = f t.τ := rfl

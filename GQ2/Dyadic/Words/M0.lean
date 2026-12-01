@@ -7,6 +7,7 @@ import GQ2.Dyadic.Word.Export
 import GQ2.Dyadic.TameBoundary
 import GQ2.Dyadic.MarkedCore.Cores
 import GQ2.Dyadic.Words.Alphabet
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Dyadic campaign, ticket WM0-a: the compact `M_α` branch word
@@ -138,10 +139,6 @@ through the list device `handleTailW`, also hoisted.
 
 /-! ## The exponent `m = 2^{α−1}` -/
 
-/-- The compact-`M` exponent **`m = 2^{α−1}`** (freeze row 4; the certificates carry it as the
-parameter `m`, with `two_m = 2m`).  The word uses `σ₂^{−m}` inside `A₀`, `σ₂^{2m}` as its third
-factor, and `σ₂^{m}`, `σ₂^{2m}` as the two conjugators of the `𝓔`-block. -/
-def mOf (α : ℕ) : ℕ := 2 ^ (α - 1)
 
 @[simp] theorem mOf_two : mOf 2 = 2 := rfl
 @[simp] theorem mOf_three : mOf 3 = 4 := rfl
@@ -169,58 +166,6 @@ Five blocks, in the certificate's order: `A₀²`, `[A₀,x₁]`, `σ₂^{2m}`, 
 handle tail.  Each block is its own definition, both because the certificate wraps each in an
 `auxiliary` node and because WM0-b's Fox rows are computed block by block. -/
 
-/-- The **`δ`-letter `δ_i = (x_iτ)^{ω₂} x_i⁻¹`** in the certificate's spelling: two nested
-`Multiply` nodes, hence two `prodList`s with their trailing `PWord.one`s.  `GQ2.Dyadic.deltaW`
-is the same letter written with binary `.mul`; `eval_deltaC_eq_deltaW` bridges them. -/
-noncomputable def deltaC (h : ℕ) (i : Fin 3) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [PWord.omega2Pow (PWord.prodList [.gen (coreLetter h i), .gen .tau]),
-    .inv (.gen (coreLetter h i))]
-
-/-- **`A₀ = x₀⁻¹ σ₂^{−m}`**, the compact-`M` Labute letter `A` (certificate `auxiliary "A0"`).
-It is the letter that carries the whole difference from the compact-`N` row: `N` has the bare
-`x₀` there, `M` has `x₀` twisted by a negative power of `σ₂`. -/
-noncomputable def a0W (α h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [.inv (.gen (coreLetter h 0)), .zpow sigma2W (-(mOf α : ℤ))]
-
-/-- **`J₂ = x₂^{-σ}(x₂τ)^{ω₂}`** (certificate `auxiliary "J2"`), the unramified block — the same
-two factors that stand third and fourth in the compact-`N` word, here bracketed together by the
-certificate's `auxiliary` node.  The conjugator is `σ`. -/
-noncomputable def j2W (h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [.inv (.conj (.gen (coreLetter h 2)) (.gen .sigma)),
-    PWord.omega2Pow (PWord.prodList [.gen (coreLetter h 2), .gen .tau])]
-
-/-- **The reversed `𝓔`-correction block**
-`E_m^rev = δ₁^{σ₂^{2m}} δ₁^{σ₂^{m}} δ₀^{σ₂^{m}} δ₀` (certificate `auxiliary "Erev"`).
-
-This is the expanded form of S1.9's `𝓔(σ₂^m, σ₂^m; δ₀, δ₁)`; `eval_eRevW_eq_eBlock` proves the
-identification at every marking, so the group-level `eBlock` API applies to it.  The **order**
-of the four factors is the R4 decision; see the mutant note at the end of this file. -/
-noncomputable def eRevW (α h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [.conj (deltaC h 1) (.zpow sigma2W (2 * (mOf α : ℤ))),
-     .conj (deltaC h 1) (.zpow sigma2W (mOf α : ℤ)),
-     .conj (deltaC h 0) (.zpow sigma2W (mOf α : ℤ)),
-     deltaC h 0]
-
-/-- The five non-handle factors of the compact-`M` word, in the certificate's order. -/
-noncomputable def mFactors (α h : ℕ) : List (PWord (Generator (2 + 2 * h))) :=
-  [.zpow (a0W α h) 2,
-   .comm (a0W α h) (.gen (coreLetter h 1)),
-   .zpow sigma2W (2 * (mOf α : ℤ)),
-   j2W h,
-   eRevW α h]
-
-/-- **The frozen compact-`M` branch word** (selection freeze row 4; draft eq. `Mcompact-word`)
-
-```
-R_{M,0} = A₀² [A₀, x₁] σ₂^{2m} · J₂ · E_m^rev · H_h,
-A₀ = x₀⁻¹σ₂⁻ᵐ,  J₂ = x₂^{-σ}(x₂τ)^{ω₂},  E_m^rev = 𝓔(σ₂^m, σ₂^m; δ₀, δ₁),  m = 2^{α−1}
-```
-
-with `α ≥ 2` (`BranchData.Valid (.M0 α)`) and `h` hyperbolic handles.  The handle block is a
-factor only when `h ≥ 1` — the certificate's shape, see deviation 1 in the module docstring. -/
-noncomputable def mCompactW (α h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList (mFactors α h ++ handleTailW h)
 
 /-! ## The certificate tree and the WW5 hash pins -/
 

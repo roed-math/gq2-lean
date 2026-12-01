@@ -7,6 +7,7 @@ module
 
 public import GQ2.Roe.Words
 public import GQ2.GammaA
+public import GQ2.Vocabulary.QTwo
 
 @[expose] public section
 
@@ -167,35 +168,6 @@ end Marking
 
 /-! ## `N_R` and `Γ_R` (Roe note Definition 1.1 ⟦def:GammaR⟧; same shape as paper §2.1 eq. (7)) -/
 
-/-- An open normal subgroup `U ≤ F₄` is **`R`-admissible** (note Definition 1.1 ⟦def:GammaR⟧) if
-the canonical finite quotient `F₄ ⧸ U` carries an `R`-admissible pushed marking: the images of
-`σ, τ, x₀, x₁` generate, satisfy the tame relation and the Roe wild relation — equivalently (by
-`map_tameRelator_eq_one_iff` / `map_wildRelatorR_eq_one_iff`) the profinite relator words die —
-and the normal closure of the images of `x₀, x₁` is a 2-group.  Roe counterpart of
-`GQ2.IsAdmissibleU`. -/
-def IsAdmissibleUR (U : OpenNormalSubgroup (FreeProfiniteGroup (Fin 4))) : Prop :=
-  (univMarking.map (QuotientGroup.mk' U.toSubgroup)).AdmissibleR
-
-/-- **`N_R`** (note Definition 1.1 ⟦def:GammaR⟧): the intersection of the kernels of all
-`R`-admissible finite quotients of `F₄`, encoded as the intersection of all `R`-admissible open
-normal subgroups.  Roe counterpart of `GQ2.NA`. -/
-noncomputable def NR : Subgroup (FreeProfiniteGroup (Fin 4)) :=
-  ⨅ U : {U : OpenNormalSubgroup (FreeProfiniteGroup (Fin 4)) // IsAdmissibleUR U}, U.1.toSubgroup
-
-instance NR_normal : NR.Normal :=
-  Subgroup.normal_iInf_normal fun U => U.1.isNormal'
-
-lemma NR_isClosed : IsClosed (NR : Set (FreeProfiniteGroup (Fin 4))) := by
-  unfold NR
-  rw [Subgroup.coe_iInf]
-  exact isClosed_iInter fun U => U.1.toOpenSubgroup.isClosed
-
-/-- **`Γ_R`** (note Definition 1.1 ⟦def:GammaR⟧): the marked quotient `F₄ ⧸ N_R` — the largest
-quotient of `F₄` all of whose finite quotients are `R`-admissible, constructed exactly as `Γ_A`
-but with the Roe wild relation.  Roe counterpart of `GQ2.GammaA`. -/
-noncomputable def GammaR : ProfiniteGrp :=
-  haveI : IsClosed (NR : Set (FreeProfiniteGroup (Fin 4))) := NR_isClosed
-  profiniteQuotient NR
 
 /-- **`N_R` is the note's intersection** (Definition 1.1 ⟦def:GammaR⟧): the kernel of *every*
 `R`-admissible continuous hom to a finite (discrete) group — not just the canonical quotients

@@ -7,6 +7,7 @@ module
 
 public import GQ2.Dyadic.Parameters
 public import GQ2.Zhat
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -91,56 +92,6 @@ section PadicExponent
 
 open PadicInt
 
-/-- The integer representative modulo `N` of the profinite exponent `z · ω₂` for `z : ℤ₂`:
-the unique residue that is `≡ z` on the `2`-part of `N` and `≡ 0` on its odd part.
-
-This is `GQ2.omega2Exp` scaled by (a lift of) `z`: `ω₂` is `≡ 1` on the `2`-part and `≡ 0` on the
-odd part, so multiplying by an integer congruent to `z` modulo `2^{v₂ N}` produces exactly the
-required residue, and only the `2`-part of the lift matters. -/
-noncomputable def padicOmega2Exp (z : ℤ_[2]) (N : ℕ) : ℕ :=
-  (toZModPow (N.factorization 2) z).val * omega2Exp N
-
-/-- The `2`-adic lift used by `padicOmega2Exp` is coherent across levels. -/
-private theorem val_toZModPow_modEq {α β : ℕ} (h : α ≤ β) (z : ℤ_[2]) :
-    (toZModPow β z).val ≡ (toZModPow α z).val [MOD 2 ^ α] := by
-  rw [← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val, ZMod.natCast_val]
-  have := congrArg (fun f => (f : ℤ_[2] →+* ZMod (2 ^ α)) z)
-    (zmod_cast_comp_toZModPow (p := 2) α β h)
-  simpa [ZMod.castHom_apply] using this
-
-/-- **Compatibility of the `z·ω₂` exponents across levels** — the exact analogue of
-`GQ2.omega2Exp_modEq`, and what makes `padicOmega2` a well-defined element of `ℤ̂`. -/
-theorem padicOmega2Exp_modEq {N M : ℕ} (hdvd : N ∣ M) (hM : M ≠ 0) (z : ℤ_[2]) :
-    padicOmega2Exp z M ≡ padicOmega2Exp z N [MOD N] := by
-  have hN : N ≠ 0 := ne_zero_of_dvd_ne_zero hM hdvd
-  have hle : N.factorization 2 ≤ M.factorization 2 :=
-    (Nat.factorization_le_iff_dvd hN hM).mpr hdvd 2
-  -- Congruent modulo the `2`-part `2 ^ v₂(N)`: there `ω₂ ≡ 1` at both levels.
-  have h2 : padicOmega2Exp z M ≡ padicOmega2Exp z N [MOD 2 ^ N.factorization 2] := by
-    by_cases hα : N.factorization 2 = 0
-    · rw [hα, pow_zero]; exact Nat.modEq_one
-    · have hoM : omega2Exp M ≡ 1 [MOD 2 ^ N.factorization 2] :=
-        (omega2Exp_modEq_one hM (by lia)).of_dvd (pow_dvd_pow 2 hle)
-      have hoN : omega2Exp N ≡ 1 [MOD 2 ^ N.factorization 2] := omega2Exp_modEq_one hN hα
-      calc padicOmega2Exp z M
-          ≡ (toZModPow (N.factorization 2) z).val * 1 [MOD 2 ^ N.factorization 2] :=
-            Nat.ModEq.mul (val_toZModPow_modEq hle z) hoM
-        _ ≡ (toZModPow (N.factorization 2) z).val * omega2Exp N [MOD 2 ^ N.factorization 2] :=
-            Nat.ModEq.mul_left _ hoN.symm
-  -- Congruent modulo the odd part `N / 2 ^ v₂(N)`: there both sides are `≡ 0`.
-  have hodd : padicOmega2Exp z M ≡ padicOmega2Exp z N [MOD N / 2 ^ N.factorization 2] := by
-    have e1 : (N / 2 ^ N.factorization 2) ∣ padicOmega2Exp z N :=
-      Dvd.dvd.mul_left (oddPart_dvd_omega2Exp N) _
-    have e2 : (N / 2 ^ N.factorization 2) ∣ padicOmega2Exp z M :=
-      Dvd.dvd.mul_left
-        ((Nat.ordCompl_dvd_ordCompl_of_dvd hdvd 2).trans (oddPart_dvd_omega2Exp M)) _
-    exact (Nat.modEq_zero_iff_dvd.mpr e2).trans (Nat.modEq_zero_iff_dvd.mpr e1).symm
-  -- CRT over the coprime factorisation `N = 2^{v₂ N} · (N / 2^{v₂ N})`.
-  have hcop : Nat.Coprime (2 ^ N.factorization 2) (N / 2 ^ N.factorization 2) :=
-    Nat.Coprime.pow_left _
-      ((Nat.prime_two.coprime_iff_not_dvd).mpr (Nat.not_dvd_ordCompl Nat.prime_two hN))
-  have hcrt := (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨h2, hodd⟩
-  rwa [Nat.ordProj_mul_ordCompl_eq_self N 2] at hcrt
 
 /-- `1 · ω₂ = ω₂`: the embedding is normalized so that the `2`-adic unit `1` recovers the
 idempotent of `GQ2/Zhat.lean`. -/
@@ -153,21 +104,6 @@ theorem padicOmega2Exp_one (N : ℕ) : padicOmega2Exp 1 N = omega2Exp N := by
       Nat.one_lt_two_pow_iff.mpr hα
     rw [map_one, ZMod.val_one_eq_one_mod, Nat.mod_eq_of_lt h1, one_mul]
 
-set_option backward.isDefEq.respectTransparency false in
-/-- **The canonical splitting `ℤ₂ ↪ ℤ̂`**, `z ↦ z·ω₂`: the element of `ℤ̂` whose `2`-component is
-`z` and whose odd-primary components vanish.  Constructed componentwise from `padicOmega2Exp`,
-exactly as `GQ2.omega2 = padicOmega2 1` is constructed from `GQ2.omega2Exp`; compatibility of the
-family is `padicOmega2Exp_modEq`. -/
-noncomputable def padicOmega2 (z : ℤ_[2]) : Zhat :=
-  ⟨fun H => QuotientGroup.mk (Multiplicative.ofAdd (padicOmega2Exp z H.toSubgroup.index : ℤ)),
-   fun H K π => by
-    show QuotientGroup.map H.toSubgroup K.toSubgroup (MonoidHom.id _) π.le
-        (QuotientGroup.mk (Multiplicative.ofAdd (padicOmega2Exp z H.toSubgroup.index : ℤ)))
-      = QuotientGroup.mk (Multiplicative.ofAdd (padicOmega2Exp z K.toSubgroup.index : ℤ))
-    rw [QuotientGroup.map_mk, MonoidHom.id_apply]
-    exact mk_ofAdd_eq_mk_ofAdd_iff.mpr
-      ((padicOmega2Exp_modEq (Subgroup.index_dvd_of_le π.le)
-        Subgroup.FiniteIndex.index_ne_zero z).dvd)⟩
 
 /-- The zero `2`-adic exponent embeds as the zero exponent in `Zhat` (whose multiplicative
 identity represents additive zero). -/
@@ -225,10 +161,6 @@ end Eval
 
 /-! ### `η̂`: the `ℤ̂`-exponent with `2`-component `η` and odd components `1` -/
 
-/-- **`η̂ ∈ ℤ̂`**: the profinite exponent with `2`-component `η` and *all* odd-primary components
-equal to `1` (draft §5.2/§5.3; Python `EtaHat`).  Written additively, `η̂ = 1 + (η − 1)·ω₂`:
-on the `2`-part `ω₂ ≡ 1` so the value is `η`, on every odd part `ω₂ ≡ 0` so the value is `1`. -/
-noncomputable def etaHatZ (η : ℤ_[2]) : Zhat := Zhat.ofInt 1 * padicOmega2 (η - 1)
 
 /-- The profinite lift of the `2`-adic unit `1` is the ordinary exponent `1`. -/
 @[simp] theorem etaHatZ_one : etaHatZ (1 : ℤ_[2]) = Zhat.ofInt 1 := by
@@ -255,16 +187,6 @@ end PadicExponent
 
 /-! ## The syntactic `η̂` datum and its canonical form -/
 
-/-- The syntactic data of a Python `EtaHat(num, den)` node: the pair of (intended odd) integers
-with `η = num · den⁻¹` read `2`-adically.  Kept as raw integers — oddness is a side condition
-of the *use*, exactly as `LabuteType.Valid` is a predicate rather than a constructor argument
-(`GQ2/Dyadic/Parameters.lean`). -/
-structure EtaData where
-  /-- The numerator of `η = num / den`. -/
-  num : ℤ
-  /-- The denominator of `η = num / den`; odd, hence a `2`-adic unit. -/
-  den : ℤ
-  deriving DecidableEq, Repr
 
 namespace EtaData
 
@@ -278,8 +200,6 @@ instance (e : EtaData) : Decidable e.IsCanonical := by unfold IsCanonical; infer
 canonicalization. -/
 def reduce (a b : ℤ) : EtaData := ⟨a / (Int.gcd a b : ℤ), b / (Int.gcd a b : ℤ)⟩
 
-/-- The `2`-adic unit denoted by an `EtaData` pair, `η = num · den⁻¹`. -/
-noncomputable def toPadic (e : EtaData) : ℤ_[2] := (e.num : ℤ_[2]) * PadicInt.inv (e.den : ℤ_[2])
 
 /-- The canonical syntactic pair `<1,1>` denotes the `2`-adic unit `1`. -/
 @[simp] theorem one_toPadic : (EtaData.mk 1 1).toPadic = 1 := by
@@ -288,8 +208,6 @@ noncomputable def toPadic (e : EtaData) : ℤ_[2] := (e.num : ℤ_[2]) * PadicIn
     simpa using PadicInt.mul_inv (z := (1 : ℤ_[2])) (norm_one : ‖(1 : ℤ_[2])‖ = 1)
   simp only [Int.cast_one, hinv, mul_one]
 
-/-- The `ℤ̂`-exponent denoted by an `EtaData` pair. -/
-noncomputable def toZhat (e : EtaData) : Zhat := etaHatZ e.toPadic
 
 /-- The canonical syntactic pair `<1,1>` denotes the ordinary profinite exponent `1`. -/
 @[simp] theorem one_toZhat : (EtaData.mk 1 1).toZhat = Zhat.ofInt 1 := by
@@ -461,36 +379,6 @@ end EtaData
 
 /-! ## The reflected word syntax -/
 
-/-- **The reflected word syntax** of plan §3 A1 over an alphabet `Gen`.
-
-`conj u g` is the paper's right conjugation `u^g = g⁻¹ u g` and `comm u v` the paper's commutator
-`[u,v] = u⁻¹v⁻¹uv` (campaign §3, `GQ2/Dyadic/Word/Blocks.lean`); they are primitive constructors
-rather than sugar because the Fox/Stokes/Hessian evaluators of the `WW` lane read them
-structurally.
-
-The three exponent constructors are kept apart on purpose (packet Rem. 2.3): `zpow` for genuine
-integers, `z2pow` for `ℤ₂`-exponents, `profPow` for `ℤ̂`-exponents.  There is deliberately **no**
-`x^{-g}` constructor — see `PWord.invConj`. -/
-inductive PWord (Gen : Type*) where
-  /-- The empty word. -/
-  | one : PWord Gen
-  /-- A generator letter. -/
-  | gen (g : Gen) : PWord Gen
-  /-- An ordered product `u · v`. -/
-  | mul (u v : PWord Gen) : PWord Gen
-  /-- The inverse `u⁻¹`. -/
-  | inv (u : PWord Gen) : PWord Gen
-  /-- Right conjugation `u ^ g = g⁻¹ u g`. -/
-  | conj (u g : PWord Gen) : PWord Gen
-  /-- The commutator `[u, v] = u⁻¹ v⁻¹ u v`. -/
-  | comm (u v : PWord Gen) : PWord Gen
-  /-- An integer power `u ^ k`. -/
-  | zpow (u : PWord Gen) (k : ℤ) : PWord Gen
-  /-- A `2`-adic power `u ^ z` (interpreted through `padicOmega2`, i.e. on the `2`-primary
-  part; on a pro-`2` element this is the honest `ℤ₂`-power). -/
-  | z2pow (u : PWord Gen) (z : ℤ_[2]) : PWord Gen
-  /-- A profinite power `u ^ γ`, `γ ∈ ℤ̂`. -/
-  | profPow (u : PWord Gen) (γ : Zhat) : PWord Gen
 
 namespace PWord
 
@@ -502,17 +390,10 @@ def invConj (u g : PWord Gen) : PWord Gen := .conj (.inv u) g
 
 @[inherit_doc] scoped notation:max u " ^⁻ " g => PWord.invConj u g
 
-/-- `u ^ ω₂`, the Python `Omega2Power` node ("semantically equal to `ZhatPower(word, Omega2())`;
-normalization canonicalizes the latter to this node"). -/
-noncomputable def omega2Pow (u : PWord Gen) : PWord Gen := .profPow u omega2
 
 /-- `u ^ η̂` for a `2`-adic unit `η`: the Python `ZhatPower(w, EtaHat(...))` node. -/
 noncomputable def etaPow (u : PWord Gen) (η : ℤ_[2]) : PWord Gen := .profPow u (etaHatZ η)
 
-/-- The `n`-ary product of the Python `Multiply` node, folded to the right. -/
-def prodList : List (PWord Gen) → PWord Gen
-  | [] => .one
-  | w :: ws => .mul w (prodList ws)
 
 @[simp] theorem prodList_nil : prodList ([] : List (PWord Gen)) = .one := rfl
 
@@ -521,19 +402,6 @@ def prodList : List (PWord Gen) → PWord Gen
 
 /-! ### Substitution -/
 
-/-- Substitution of generators by words — the Lean form of
-`dyadic_search.semantics.specialization.substitute_generators`.  Purely structural; profinite and
-`ℤ₂` exponents ride along untouched. -/
-def subst (f : Gen → PWord Gen') : PWord Gen → PWord Gen'
-  | .one => .one
-  | .gen g => f g
-  | .mul u v => .mul (subst f u) (subst f v)
-  | .inv u => .inv (subst f u)
-  | .conj u g => .conj (subst f u) (subst f g)
-  | .comm u v => .comm (subst f u) (subst f v)
-  | .zpow u k => .zpow (subst f u) k
-  | .z2pow u z => .z2pow (subst f u) z
-  | .profPow u γ => .profPow (subst f u) γ
 
 @[simp] theorem subst_one (f : Gen → PWord Gen') : subst f .one = .one := rfl
 @[simp] theorem subst_gen (f : Gen → PWord Gen') (g : Gen) : subst f (.gen g) = f g := rfl
@@ -596,8 +464,6 @@ section Letters
 
 variable {n : ℕ}
 
-/-- The letter **`σ₂ = σ^{ω₂}`** (packet Def. 2.1). -/
-noncomputable def sigma2W : PWord (Generator n) := (PWord.gen .sigma).omega2Pow
 
 /-- The **`δ`-letter `δ_i = (x_i τ)^{ω₂} x_i⁻¹`** (packet §10, `\delta_i` of Prop. 10.2), the
 degree-`n` generalisation of the `ℚ₂` ledger letter `d₀` of `GQ2/Words.lean`. -/

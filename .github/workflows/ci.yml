@@ -108,7 +108,9 @@ jobs:
 
       # `GQ2` includes the Tau Ceti route (`GQ2.TauCeti.Instance`, `GQ2.TauCeti.Main`).
       - name: Build Lean project
-        run: lake build GQ2 Challenge Solution ChallengePalomar SolutionPalomar
+        run: >-
+          lake build GQ2 Challenge Solution ChallengePalomar SolutionPalomar
+          ChallengeQTwo SolutionQTwo ChallengeDyadic SolutionDyadic
 
       # Keep degradation visible without turning a cache-service outage into a correctness failure.
       - name: Report Tau Ceti cache use
@@ -124,6 +126,16 @@ jobs:
           else
             echo "::notice::The build restored $count Tau Ceti artifact archive(s)"
           fi
+
+      # The Palomar challenges are copies of GQ2/Vocabulary/; the comparator needs them to agree
+      # with the library constant for constant.
+      - name: Check Palomar challenges
+        run: |
+          python3 scripts/palomar/make_challenge.py --check
+          lake env lean --run scripts/palomar/CompareConstants.lean ChallengeQTwo SolutionQTwo \
+            GQ2.gammaA_equiv_absGalQ2 GQ2.gammaR_equiv_absGalQ2
+          lake env lean --run scripts/palomar/CompareConstants.lean ChallengeDyadic SolutionDyadic \
+            GQ2.Dyadic.exists_gammaR_equiv_galK
 
       - name: Check axiom and placeholder hygiene
         run: bash scripts/check_axioms.sh

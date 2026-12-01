@@ -331,19 +331,19 @@ section WordRankThree
 
 -- The two instances `MarkedPro2.lean`'s `NuComposite` section installs locally for the same
 -- purpose; `local` does not export, so they are restated rather than imported.
-local instance : T2Space (FreeProfiniteGroup (Fin 4) ⧸ NR) :=
-  haveI : IsClosed (NR : Set (FreeProfiniteGroup (Fin 4))) := NR_isClosed
+local instance : T2Space (FreeProfiniteGroup (Fin 4) ⧸ GQ2.NR) :=
+  haveI : IsClosed (GQ2.NR : Set (FreeProfiniteGroup (Fin 4))) := GQ2.NR_isClosed
   inferInstance
 
-local instance : TotallyDisconnectedSpace (FreeProfiniteGroup (Fin 4) ⧸ NR) :=
-  haveI : IsClosed (NR : Set (FreeProfiniteGroup (Fin 4))) := NR_isClosed
+local instance : TotallyDisconnectedSpace (FreeProfiniteGroup (Fin 4) ⧸ GQ2.NR) :=
+  haveI : IsClosed (GQ2.NR : Set (FreeProfiniteGroup (Fin 4))) := GQ2.NR_isClosed
   inferInstance
 
 /-- **`Γ_R(2) ≅ D_sq(0)`**: the maximal pro-2 quotient of the degree-1 `L_sq` word is the SQ
 lane's own presented core at `h = 0`.  The `n = 1` word identification of memo §1.2, at the
 pro-2 level. -/
 noncomputable def gammaRPro2EquivDSqZero :
-    ContinuousMulEquiv (maxProPQuotient 2 (FreeProfiniteGroup (Fin 4) ⧸ NR)) (DSq 0 : Type) :=
+    ContinuousMulEquiv (maxProPQuotient 2 (FreeProfiniteGroup (Fin 4) ⧸ GQ2.NR)) (DSq 0 : Type) :=
   maxPro2Bridge.trans dsqEquivDR.symm
 
 end WordRankThree

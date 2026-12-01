@@ -8,6 +8,7 @@ import GQ2.Dyadic.TameBoundary
 import GQ2.Dyadic.MarkedCore.Cores
 import GQ2.Dyadic.Words.Npc
 import GQ2.Dyadic.Words.Alphabet
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Dyadic campaign, ticket WMP-a: the procyclic `M_α` branch word
@@ -314,71 +315,6 @@ section Word
 
 variable (h : ℕ)
 
-/-- `u_i = (x_iτ)^{ω₂}` on a core letter, in the certificate's `prodList` spelling. -/
-noncomputable def uW (i : Fin 3) : PWord (Generator (2 + 2 * h)) :=
-  PWord.omega2Pow (PWord.prodList [.gen (coreLetter h i), .gen .tau])
-
-/-- The δ-letter `δ_i = u_i x_i⁻¹` on a core letter, `prodList`-spelled. -/
-noncomputable def dW (i : Fin 3) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [uW h i, .inv (.gen (coreLetter h i))]
-
-/-- `σ₂^k` as displayed: bare `σ₂` at `k = 1`, an integer power otherwise (`k ≥ 2` in every
-use; the `k = 0` arm is never reachable from a frozen tree). -/
-noncomputable def sig2PowW : ℕ → PWord (Generator (2 + 2 * h))
-  | 1 => sigma2W
-  | k => .zpow sigma2W (k : ℤ)
-
-/-- `C₀ = x₂σ₂^s` (`s = 2^r ≥ 2`, so the power display is uniform). -/
-noncomputable def c0W (s : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [.gen (coreLetter h 2), .zpow sigma2W (s : ℤ)]
-
-/-- `A = x₀⁻¹C₀⁻ᵐ`. -/
-noncomputable def aW (s m : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [.inv (.gen (coreLetter h 0)), .zpow (c0W h s) (-(m : ℤ))]
-
-/-- `B = x₁σ₂^p`, collapsing to the bare `x₁` at `p = 0`. -/
-noncomputable def bW : ℕ → PWord (Generator (2 + 2 * h))
-  | 0 => .gen (coreLetter h 1)
-  | p => PWord.prodList [.gen (coreLetter h 1), sig2PowW h p]
-
-/-- `E₀₁^pc = 𝓔(σ₂^a, σ₂^b; δ₀, δ₁) = (δ₁^{σ₂^b}δ₁δ₀)^{σ₂^a}·δ₀` with `a = p + sm`,
-`b = sm` — the asymmetric procyclic conjugator pair (the compact row's `E_m^rev` is the
-symmetric `𝓔(σ₂^m, σ₂^m; ·)`; the `p`-shift on the outer conjugator is the `ε`-visible part
-of this block). -/
-noncomputable def e01W (a b : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [.conj (PWord.prodList [.conj (dW h 1) (.zpow sigma2W (b : ℤ)), dW h 1, dW h 0])
-      (.zpow sigma2W (a : ℤ)),
-     dW h 0]
-
-/-- The orbit-norm base `z = δ₂δ₂^{σ₂^p}`, displaying as `δ₂²` at `p = 0`. -/
-noncomputable def zW : ℕ → PWord (Generator (2 + 2 * h))
-  | 0 => .zpow (dW h 2) ((2 : ℕ) : ℤ)
-  | p => PWord.prodList [dW h 2, .conj (dW h 2) (sig2PowW h p)]
-
-/-- `E₂^pc = δ₂^U · 𝒩_{U,m}(z)^{U^m}` with `U = σ₂^s`: the orbit-norm node, whose denotation
-is the *expanded* product `Export.orbitNormFactors` (hash unaffected — it is of the unexpanded
-tree), and whose Lean-facing form rides S1.9's `orbitNorm_eq`.  The outer conjugator `U^m` is
-displayed as the single literal power `σ₂^{sm}`. -/
-noncomputable def e2W (s m p : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [.conj (dW h 2) (.zpow sigma2W (s : ℤ)),
-     .conj (PWord.prodList (Export.orbitNormFactors (zW h p) (.zpow sigma2W (s : ℤ)) m))
-       (.zpow sigma2W ((s * m : ℕ) : ℤ))]
-
-/-- `Ĉ₀ = σ₂^s`: the hat copy of `C₀` — `Sh_M` kills the `x₂` and the display is the bare
-power. -/
-noncomputable def c0HatW (s : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  .zpow sigma2W (s : ℤ)
-
-/-- `Â = δ₀⁻¹Ĉ₀⁻ᵐ`: the hat copy of `A` (`x₀ ↦ δ₀`, δ-letters atomic). -/
-noncomputable def aHatW (s m : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList [.inv (dW h 0), .zpow (c0HatW h s) (-(m : ℤ))]
-
-/-- `B̂ = δ₁σ₂^p`: the hat copy of `B`, collapsing to the bare `δ₁` at `p = 0`. -/
-noncomputable def bHatW : ℕ → PWord (Generator (2 + 2 * h))
-  | 0 => dW h 1
-  | p => PWord.prodList [dW h 1, sig2PowW h p]
 
 end Word
 

@@ -6,6 +6,7 @@ Authors: David Roe, roed@mit.edu, using Claude Opus-5
 import GQ2.Dyadic.Word.Eval
 import GQ2.AdmissibleLimit
 import GQ2.BoundaryFrame
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # `Γ_R` as an admissible limit (dyadic campaign, ticket GR1)
@@ -124,28 +125,10 @@ section Relators
 
 variable {n q : ℕ}
 
-/-- The tautological marking of the free profinite group on the general alphabet. -/
-noncomputable def freeMarking (n : ℕ) : Marking n ((FreeProfiniteGroup (Generator n)) : Type) :=
-  ⟨FreeProfiniteGroup.of⟩
 
 @[simp] theorem freeMarking_apply (n : ℕ) (g : Generator n) :
     freeMarking n g = FreeProfiniteGroup.of g := rfl
 
-/-- The tame relator `τ^σ · (τ^q)⁻¹` on the alphabet `{σ, τ, x₀, …, x_n}`. -/
-noncomputable def tameRelatorGen (n q : ℕ) : FreeProfiniteGroup (Generator n) :=
-  conjP (FreeProfiniteGroup.of (Generator.tau (n := n)))
-      (FreeProfiniteGroup.of (Generator.sigma (n := n)))
-    * ((FreeProfiniteGroup.of (Generator.tau (n := n))) ^ q)⁻¹
-
-/-- The relator set of `Γ_R`: the tame relation at `q` and the wild word `R`. -/
-noncomputable def gammaRelators (n q : ℕ) (R : PWord (Generator n)) :
-    Set (FreeProfiniteGroup (Generator n)) :=
-  {tameRelatorGen n q, (freeMarking n).eval R}
-
-/-- The wild letters `x₀, …, x_n`, upstairs in the free profinite group.  Their normal closure is
-what the pro-`2` clause of the definition constrains. -/
-noncomputable def wildFree (n : ℕ) : Set (FreeProfiniteGroup (Generator n)) :=
-  Set.range fun i : Fin (n + 1) => FreeProfiniteGroup.of (Generator.wild i)
 
 theorem image_wildFree {H : Type*} [Group H] (f : ((FreeProfiniteGroup (Generator n)) : Type) →* H) :
     f '' wildFree n = Set.range fun i : Fin (n + 1) => f (FreeProfiniteGroup.of (Generator.wild i)) := by
@@ -172,15 +155,6 @@ section Admissible
 
 variable {n q : ℕ} {R : PWord (Generator n)}
 
-/-- An open normal subgroup `U ≤ F` is **`R`-admissible** if the canonical finite quotient
-`F ⧸ U` satisfies the two relations of `Γ_R` *and* the normal closure of the images of the wild
-letters is a `2`-group.  Open normal subgroups are exactly the kernels of continuous homs to
-finite discrete groups, so this encodes the class of admissible finite quotients of the packet's
-`Γ_R`; `NR_le_ker` is the certificate. -/
-def IsAdmissibleU (n q : ℕ) (R : PWord (Generator n))
-    (U : OpenNormalSubgroup (FreeProfiniteGroup (Generator n))) : Prop :=
-  (∀ r ∈ gammaRelators n q R, r ∈ U.toSubgroup) ∧
-    IsPGroup 2 ((Subgroup.normalClosure (wildFree n)).map (QuotientGroup.mk' U.toSubgroup))
 
 /-- The pro-`2` clause in the `ℚ₂` file's `Marking.Pro2Core` shape. -/
 theorem isAdmissibleU_iff (U : OpenNormalSubgroup (FreeProfiniteGroup (Generator n))) :
@@ -190,22 +164,6 @@ theorem isAdmissibleU_iff (U : OpenNormalSubgroup (FreeProfiniteGroup (Generator
           ((QuotientGroup.mk' U.toSubgroup) '' wildFree n)) := by
   rw [IsAdmissibleU, Subgroup.map_normalClosure _ _ (QuotientGroup.mk'_surjective _)]
 
-/-- **`N_R`**: the intersection of the kernels of all `R`-admissible finite quotients of `F`,
-encoded as the intersection of all `R`-admissible open normal subgroups.  The `ℚ₂` precedent is
-`GQ2.NA` (`GQ2/GammaA.lean:211`). -/
-noncomputable def NR (n q : ℕ) (R : PWord (Generator n)) :
-    Subgroup (FreeProfiniteGroup (Generator n)) :=
-  ⨅ U : {U : OpenNormalSubgroup (FreeProfiniteGroup (Generator n)) // IsAdmissibleU n q R U},
-    U.1.toSubgroup
-
-instance NR_normal (n q : ℕ) (R : PWord (Generator n)) : (NR n q R).Normal :=
-  Subgroup.normal_iInf_normal fun U => U.1.isNormal'
-
-theorem NR_isClosed (n q : ℕ) (R : PWord (Generator n)) :
-    IsClosed ((NR n q R) : Set (FreeProfiniteGroup (Generator n))) := by
-  unfold NR
-  rw [Subgroup.coe_iInf]
-  exact isClosed_iInter fun U => U.1.toOpenSubgroup.isClosed
 
 theorem NR_le_of_isAdmissibleU {U : OpenNormalSubgroup (FreeProfiniteGroup (Generator n))}
     (hU : IsAdmissibleU n q R U) : NR n q R ≤ U.toSubgroup :=
@@ -220,16 +178,6 @@ section GammaRDef
 
 variable {n q : ℕ} {R : PWord (Generator n)}
 
-/-- **`Γ_R = ⟨σ, τ, x₀, …, x_n ∣ τ^σ = τ^{q_K}, R = 1, ⟪x₀,…,x_n⟫ pro-2⟩_prof`** (plan §1,
-draft eq. 1.1): the marked quotient `F ⧸ N_R` — the largest quotient of the free profinite group
-on the alphabet all of whose finite quotients are `R`-admissible.
-
-⚠ The pro-`2` clause is **part of the definition**, exactly as for `Γ_A` (`GQ2/GammaA.lean:226`).
-The bare two-relator presentation is `GammaBare` (§6), and it is a *different* group: CB-W's
-`Count.not_isProP_two_wildPartBare` shows its wild part is never pro-`2`. -/
-noncomputable def GammaR (n q : ℕ) (R : PWord (Generator n)) : ProfiniteGrp :=
-  haveI : IsClosed ((NR n q R) : Set (FreeProfiniteGroup (Generator n))) := NR_isClosed n q R
-  profiniteQuotient (NR n q R)
 
 /-- The projection `F(σ, τ, x₀, …, x_n) ↠ Γ_R`, typed at the bundled carrier. -/
 noncomputable def gammaMk (n q : ℕ) (R : PWord (Generator n)) :

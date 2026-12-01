@@ -6,6 +6,7 @@ Authors: David Roe, roed@mit.edu, using Claude Opus-5
 import GQ2.Dyadic.Word.Export
 import GQ2.Dyadic.TameBoundary
 import GQ2.Dyadic.MarkedCore.Cores
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Dyadic campaign, ticket WAH: the shared branch-word alphabet toolkit
@@ -152,17 +153,6 @@ every lane's `denote` bridge out of reach of `rfl`.  Handle letters never come t
 they come through `wildGen` — which is why the table stops at `x₂`.
 -/
 
-/-- The core wild letters `x₀, x₁, x₂`, present at every handle count. -/
-def coreLetter (h : ℕ) (i : Fin 3) : Generator (2 + 2 * h) :=
-  .wild ⟨(i : ℕ), by have := i.isLt; omega⟩
-
-/-- The first letter `x_{3+2j}` of the `j`-th handle pair. -/
-def handleU {h : ℕ} (j : Fin h) : Generator (2 + 2 * h) :=
-  .wild ⟨3 + 2 * (j : ℕ), by have := j.isLt; omega⟩
-
-/-- The second letter `x_{4+2j}` of the `j`-th handle pair. -/
-def handleV {h : ℕ} (j : Fin h) : Generator (2 + 2 * h) :=
-  .wild ⟨4 + 2 * (j : ℕ), by have := j.isLt; omega⟩
 
 /-- The wild letter `x_i`, or `none` when `i` is past the alphabet.  This is the `handleGen`
 field of the denotation context: `Export.handleFactors` indexes handle letters by a plain `ℕ`,
@@ -199,19 +189,9 @@ lanes need (see the three handle shapes in the module docstring).  Both orders a
 below is structural rather than a reindexing argument.
 -/
 
-/-- `H_h = ∏_{j<h} [x_{3+2j}, x_{4+2j}]`, the block the certificates write as
-`HyperbolicHandles 3 h`. -/
-def handlesW (h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList ((List.finRange h).map fun j => .comm (.gen (handleU j)) (.gen (handleV j)))
 
 @[simp] theorem handlesW_zero : handlesW 0 = .one := rfl
 
-/-- The handle **tail** of the factor list: empty at `h = 0`, a one-element list otherwise —
-the shape the `MCompact` and `Mpc` certificate trees need, which carry no `HyperbolicHandles`
-child at all at `h = 0`. -/
-noncomputable def handleTailW : (h : ℕ) → List (PWord (Generator (2 + 2 * h)))
-  | 0 => []
-  | h + 1 => [handlesW (h + 1)]
 
 @[simp] theorem isOmega2Only_handlesW (h : ℕ) : (handlesW h).IsOmega2Only := by
   unfold handlesW

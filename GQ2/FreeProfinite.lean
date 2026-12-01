@@ -8,6 +8,7 @@ module
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
+public import GQ2.Vocabulary.Base
 
 @[expose] public section
 
@@ -33,14 +34,6 @@ namespace GQ2
 
 universe u
 
-/-- The **free profinite group** on a type `X`: the profinite completion of the discrete free
-group `FreeGroup X`. -/
-noncomputable def FreeProfiniteGroup (X : Type u) : ProfiniteGrp.{u} :=
-  ProfiniteGrp.profiniteCompletion.obj (GrpCat.of (FreeGroup X))
-
-/-- The canonical inclusion of the generators `X → FreeProfiniteGroup X`. -/
-noncomputable def FreeProfiniteGroup.of {X : Type u} (x : X) : FreeProfiniteGroup X :=
-  ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of (FreeGroup X)) (FreeGroup.of x)
 
 /-- `GrpCat` morphisms between `of`-objects are exactly monoid homs. -/
 def grpCatHomEquiv (A : Type u) [Group A] (P : ProfiniteGrp.{u}) :

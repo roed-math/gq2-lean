@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengeDyadic",
+  "solution_module": "SolutionDyadic",
+  "theorem_names": ["GQ2.Dyadic.exists_gammaR_equiv_galK"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

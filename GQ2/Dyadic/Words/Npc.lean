@@ -8,6 +8,7 @@ import GQ2.Dyadic.TameBoundary
 import GQ2.Dyadic.MarkedCore.Cores
 import GQ2.Dyadic.NpcJet.Defs
 import GQ2.Dyadic.Words.Alphabet
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Dyadic campaign, ticket WNP-a: the corrected noncompact (procyclic-`N`) branch word
@@ -144,73 +145,6 @@ shape**: `HyperbolicHandles 3 0` at `h = 0`, and `handlesW 0 = .one` in the word
 Built bottom-up in the certificate's order: `δ₀`, the two conjugators `A` and `B`, the compressed
 `D`-block, the correction `E`, the handle block, and the relator. -/
 
-/-- **The `δ`-letter `δ₀ = (x₀τ)^{ω₂} x₀⁻¹`** in the certificate's spelling.
-
-The tree carries it as `Auxiliary "d0"` wrapping an `Auxiliary "u0"` — display and complexity
-bookkeeping which `Export.denote` inlines — so what it denotes to is this two-element `prodList`.
-Semantically this is F2's `deltaW 0`; syntactically it is not, because F2 uses binary `.mul`.  See
-§4, divergence (D1). -/
-noncomputable def deltaZeroW (h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [PWord.omega2Pow (PWord.prodList [.gen (coreLetter h 0), .gen .tau]),
-     .inv (.gen (coreLetter h 0))]
-
-/-- **The conjugator `A = σ^{η̂}`**, the profinite `η̂`-power of `σ`.
-
-`η` is carried as the syntactic `EtaData` pair `⟨num, den⟩` of the certificate's `etahat` spec,
-and `EtaData.toZhat ⟨num, den⟩` is *by definition* `etaHatZ (num · den⁻¹)` — which is why the NC
-lane's `PWord.etaPow` shape and this one agree on the nose (§4, non-divergence (D5)). -/
-noncomputable def aW (h : ℕ) (e : EtaData) : PWord (Generator (2 + 2 * h)) :=
-  .profPow (.gen .sigma) e.toZhat
-
-/-- **The conjugator `B = σ^{2^r}`**, a genuine `ℤ`-power.  `r ≥ 1` is the noncompact condition;
-nothing below needs it, and `r = 0` would give back a compact-shaped conjugator. -/
-def bW (h r : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  .zpow (.gen .sigma) (2 ^ r)
-
-/-- **The compressed `D`-block** `D_{r,η} = δ₀^A (δ₀ δ₀^A)^{B⁻¹}` (selection-freeze row 3).
-
-The second conjugator is `.inv (bW h r)` — the certificate's `Inverse ∘ IntegerPower`, i.e.
-`(σ^{2^r})⁻¹` and **not** `σ^{−2^r}`.  Both denote the same group element (`zpow_neg`), only one
-of them hashes; see §4, divergence (D3). -/
-noncomputable def dBlockW (h r : ℕ) (e : EtaData) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [.conj (deltaZeroW h) (aW h e),
-     .conj (PWord.prodList [deltaZeroW h, .conj (deltaZeroW h) (aW h e)]) (.inv (bW h r))]
-
-/-- **The correction block** `E_{r,η} = [D_{r,η}, x₁]`.
-
-This is the entire content of the S3.2 correction.  `E_{r,η}` is invisible at the tame boundary
-(§5), invisible at the marked pro-`2` boundary (§6) and invisible at first Fox order, and it is
-what makes the second-order cross operator `L_c = A⁻¹ + B + B·A⁻¹` rather than the draft's
-`A⁻¹`: the three conjugators `A`, `1`, `B⁻¹` of the expanded `D`-block contribute the three
-summands (NC lane, memo §3.2). -/
-noncomputable def eBlockW (h r : ℕ) (e : EtaData) : PWord (Generator (2 + 2 * h)) :=
-  .comm (dBlockW h r e) (.gen (coreLetter h 1))
-
-/-- **The frozen corrected noncompact-`N` branch word** (selection freeze row 3; draft
-eq. `Npc-word`, as corrected by S3.2)
-
-```
-R_{N,α,r,η} = x₀^{2+2^α} · [x₀, A] · x₂^{-g} · (x₂τ)^{ω₂} · E_{r,η} · H_h
-```
-
-with `α ≥ 2`, `r ≥ 1`, `η ∈ ℤ₂ˣ`, `A = σ^{η̂}`, `g = x₁σ^{2^r}`, and `h` hyperbolic handles.  The
-**six** factors are the six children of the certificate's `Multiply` node, in order; the compact
-row has five, and the extra one is `E_{r,η}`.
-
-Two conjugator choices distinguish this word from the compact row and both are load-bearing:
-the commutator's right argument is `A = σ^{η̂}` rather than `x₁`, and the boundary conjugator is
-`g = x₁σ^{2^r}` rather than `σ`.  Together they are what turns the pro-`2` value into MC2's `N`
-core *at twisted Labute letters* (§6). -/
-noncomputable def npcW (α r h : ℕ) (e : EtaData) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [.zpow (.gen (coreLetter h 0)) (2 + 2 ^ α),
-     .comm (.gen (coreLetter h 0)) (aW h e),
-     .inv (.conj (.gen (coreLetter h 2)) (PWord.prodList [.gen (coreLetter h 1), bW h r])),
-     PWord.omega2Pow (PWord.prodList [.gen (coreLetter h 2), .gen .tau]),
-     eBlockW h r e,
-     handlesW h]
 
 /-! ## §2. The certificate tree and the WW5 hash pins -/
 

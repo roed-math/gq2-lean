@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengeQTwo",
+  "solution_module": "SolutionQTwo",
+  "theorem_names": ["GQ2.gammaA_equiv_absGalQ2", "GQ2.gammaR_equiv_absGalQ2"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

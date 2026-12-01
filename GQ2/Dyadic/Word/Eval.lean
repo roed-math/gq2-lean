@@ -8,6 +8,7 @@ module
 public import GQ2.Dyadic.Word.Syntax
 public import GQ2.Dyadic.Word.Blocks
 public import GQ2.GammaA
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -297,20 +298,6 @@ section Eval
 variable {X : Type*} {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- The **profinite denotation** of a reflected word: `ℤ̂`-exponents are evaluated by
-`GQ2.zpowHat`, and a `ℤ₂`-exponent `z` through the canonical splitting `padicOmega2 : ℤ₂ ↪ ℤ̂`
-(so `z2pow u z` is the honest `ℤ₂`-power whenever the value of `u` is a pro-`2` element, and its
-`2`-primary truncation in general). -/
-noncomputable def eval (μ : X → G) : PWord X → G
-  | .one => 1
-  | .gen g => μ g
-  | .mul u v => eval μ u * eval μ v
-  | .inv u => (eval μ u)⁻¹
-  | .conj u g => conjR (eval μ u) (eval μ g)
-  | .comm u v => commR (eval μ u) (eval μ v)
-  | .zpow u k => eval μ u ^ k
-  | .z2pow u z => eval μ u ^ᶻ padicOmega2 z
-  | .profPow u γ => eval μ u ^ᶻ γ
 
 variable (μ : X → G)
 
@@ -606,8 +593,6 @@ end Plain
 variable {n : ℕ} {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- The profinite denotation at a marking. -/
-noncomputable def eval (t : Marking n G) (w : PWord (Generator n)) : G := PWord.eval ⇑t w
 
 theorem eval_def (t : Marking n G) (w : PWord (Generator n)) : t.eval w = PWord.eval ⇑t w := rfl
 

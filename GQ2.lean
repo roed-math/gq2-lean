@@ -3,6 +3,9 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
+import GQ2.Vocabulary.Base
+import GQ2.Vocabulary.QTwo
+import GQ2.Vocabulary.Dyadic
 import GQ2.Sanity
 import GQ2.Words
 import GQ2.Omega2
@@ -1345,6 +1348,8 @@ import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
 import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWord
 import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWordFinal
 import GQ2.Dyadic.GeneralMain
+import GQ2.Dyadic.ResidueCard
+import GQ2.Dyadic.Presentation
 import GQ2.Dyadic.SigmaNormalFoxElimination
 import GQ2.Dyadic.SigmaNormalFoxRows
 import GQ2.Dyadic.SigmaNormalSpliceFox

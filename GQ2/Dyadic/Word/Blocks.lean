@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.Algebra.Group.Hom.Defs
 public import Mathlib.Tactic.Group
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -68,9 +69,6 @@ variable {G H : Type*} [Group G] [Group H]
 
 /-! ### Right conjugation `x ^ g = g⁻¹ x g` -/
 
-/-- Right conjugation `x ^ g = g⁻¹ * x * g` (campaign §3 / paper convention; note this is the
-opposite handedness from mathlib's `MulAut.conj`). -/
-def conjR (x g : G) : G := g⁻¹ * x * g
 
 @[simp] theorem conjR_one (x : G) : conjR x 1 = x := by simp [conjR]
 
@@ -110,9 +108,6 @@ theorem conjR_eq_self_of_comm {K : Type*} [CommGroup K] (x g : K) : conjR x g = 
 
 /-! ### The paper's commutator `[x, y] = x⁻¹ y⁻¹ x y` -/
 
-/-- Commutator `[x, y] = x⁻¹ * y⁻¹ * x * y` (campaign §3 / paper convention).  Mathlib's
-`⁅·,·⁆` is the other convention; see `commR_eq_commutatorElement`. -/
-def commR (x y : G) : G := x⁻¹ * y⁻¹ * x * y
 
 /-- Bridge to mathlib's `commutatorElement`, which uses the opposite convention
 `⁅g₁, g₂⁆ = g₁ g₂ g₁⁻¹ g₂⁻¹`. -/

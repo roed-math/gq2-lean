@@ -1753,11 +1753,11 @@ theorem stress_heisEps_eq_expMod2 {m : ℕ} (i : Fin m) :
 exponent vector vanishes.  Pins `IsStokesEndpoint` against `expMod2_fgTame` and
 `expMod2_wildValueExp`. -/
 theorem stress_endpoint_gammaA :
-    IsStokesEndpoint ![fgTame, wildValueExp freeMarking 3] := by
+    IsStokesEndpoint ![fgTame, wildValueExp FoxH.freeMarking 3] := by
   intro i
   rw [Fin.sum_univ_two]
   show Multiplicative.toAdd (expMod2 i fgTame)
-      + Multiplicative.toAdd (expMod2 i (wildValueExp freeMarking 3)) = 0
+      + Multiplicative.toAdd (expMod2 i (wildValueExp FoxH.freeMarking 3)) = 0
   rw [congrFun expMod2_fgTame i, congrFun (expMod2_wildValueExp 3) i]
   fin_cases i <;> decide
 

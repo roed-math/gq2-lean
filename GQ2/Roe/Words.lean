@@ -6,6 +6,7 @@ Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 module
 
 public import GQ2.Subdirect
+public import GQ2.Vocabulary.QTwo
 
 @[expose] public section
 
@@ -70,42 +71,10 @@ variable {G : Type*} [Group G] (t : Marking G)
 -- The auxiliary words use `powOmega2`, hence are noncomputable.
 noncomputable section
 
-/-- `a = (x₀⁻³ τ)^ω₂` — note eq. (1.1) ⟦eq:defwords⟧, verbatim `a=(x_0^{-3}\tau)^{\omegaTwo}`.
-Here `x₀⁻³ = (x₀³)⁻¹`.  (The `R` suffix avoids clashing with variables named `a`.) -/
-def aR : G := powOmega2 ((t.x₀ ^ 3)⁻¹ * t.τ)
-
-/-- `y₁ = x₁ ^ σ₂` — note eq. (1.1) ⟦eq:defwords⟧, verbatim `y_1=x_1^{\sigma_2}`, with
-`σ₂ = σ^ω₂ = Marking.sigma2` (shared with `Γ_A`) and the conjugation convention
-`x ^c g = g⁻¹xg`. -/
-def y1R : G := conjP t.x₁ t.sigma2
-
-/-- `c = [x₁, y₁]` — note eq. (1.1) ⟦eq:defwords⟧, verbatim `c=[x_1,y_1]`, with the commutator
-convention `[x, y] = x⁻¹y⁻¹xy`. -/
-def cR : G := commP t.x₁ t.y1R
-
-/-- The **Roe wild relator value** `r_R` at a marking — note eq. (1.2) ⟦eq:relators⟧, verbatim
-`\rR=(x_0^\sigma)^{-1}a\,x_1^2c`, i.e.
-
-  `r_R = (x₀ ^c σ)⁻¹ · a · x₁² · c`   **in exactly this order**,
-
-with `a = Marking.aR` and `c = Marking.cR`.  The `Γ_A` analogue is `Marking.wildValue`.  The two
-`ω₂`-powers sit inside `aR` and inside `cR`'s `sigma2`; the finite-exponent form (for a concrete
-integer representative of `ω₂`) is `wildValueExpR`. -/
-def wildValueR : G := (conjP t.x₀ t.σ)⁻¹ * t.aR * t.x₁ ^ 2 * t.cR
-
-/-- The **Roe wild relation** `r_R = 1` (note eq. (1.2) ⟦eq:relators⟧ / Definition 1.1
-⟦def:GammaR⟧) — the Roe-candidate counterpart of `Marking.WildRel`. -/
-def WildRelR : Prop := t.wildValueR = 1
 
 /-- The Roe wild relator dies iff the Roe wild relation holds. -/
 @[simp] theorem wildValueR_eq_one_iff : t.wildValueR = 1 ↔ t.WildRelR := Iff.rfl
 
-/-- A marking is **`R`-admissible** if it generates, satisfies the tame relation and the Roe wild
-relation, and its wild generators have 2-group normal closure — note Definition 1.1 ⟦def:GammaR⟧:
-"the distinguished tuple generates the quotient, the two words in eq. (1.2) vanish, and the normal
-closure of the images of `x₀, x₁` is a 2-group".  `Generates`, `TameRel` and `Pro2Core` are reused
-verbatim from the `Γ_A` development (`GQ2.Words`); only the wild relation differs. -/
-def AdmissibleR : Prop := t.Generates ∧ t.TameRel ∧ t.WildRelR ∧ t.Pro2Core
 
 end -- noncomputable section
 

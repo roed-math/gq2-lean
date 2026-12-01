@@ -48,3 +48,17 @@ name = "ChallengePalomar"
 
 [[lean_lib]]
 name = "SolutionPalomar"
+
+# Palomar challenges: Mathlib-only statements generated from GQ2/Vocabulary/ by
+# scripts/palomar/make_challenge.py, with their solutions.
+[[lean_lib]]
+name = "ChallengeQTwo"
+
+[[lean_lib]]
+name = "SolutionQTwo"
+
+[[lean_lib]]
+name = "ChallengeDyadic"
+
+[[lean_lib]]
+name = "SolutionDyadic"

@@ -7,6 +7,7 @@ import GQ2.Dyadic.Word.Export
 import GQ2.Dyadic.TameBoundary
 import GQ2.Dyadic.MarkedCore.Cores
 import GQ2.Dyadic.Words.Alphabet
+import GQ2.Vocabulary.Dyadic
 
 /-!
 # Dyadic campaign, ticket WN0-a: the compact `N_α` branch word
@@ -99,26 +100,6 @@ carries `HyperbolicHandles 3 0` at `h = 0` and the word carries `handlesW 0 = .o
 
 /-! ## The word -/
 
-/-- **The frozen compact-`N` branch word** (selection freeze row 2; draft eq. `Ncompact-word`)
-
-```
-R_{N,α,0} = x₀^{2+2^α} · [x₀,x₁] · x₂^{-σ} · (x₂τ)^{ω₂} · H_h
-```
-
-with `α ≥ 2` (`BranchData.Valid (.N0 α)`) and `h` hyperbolic handles.  The five factors are the
-five children of the certificate's `Multiply` node, in order, and `x₂^{-σ}` is
-`.inv (.conj …)` — the certificate's association, see the module docstring.
-
-The conjugator is **`σ`**, not `σ₂`: at the marked pro-`2` boundary this is what turns the third
-and fourth factors into the single commutator `[σ, x₂]` of MC2's core, and it is what gives
-WN0-b its invertible `1 − S⁻¹` unramified block. -/
-noncomputable def nCompactW (α h : ℕ) : PWord (Generator (2 + 2 * h)) :=
-  PWord.prodList
-    [.zpow (.gen (coreLetter h 0)) (2 + 2 ^ α),
-     .comm (.gen (coreLetter h 0)) (.gen (coreLetter h 1)),
-     .inv (.conj (.gen (coreLetter h 2)) (.gen .sigma)),
-     PWord.omega2Pow (PWord.prodList [.gen (coreLetter h 2), .gen .tau]),
-     handlesW h]
 
 /-! ## The certificate tree and the WW5 hash pins -/
 

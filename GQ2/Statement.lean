@@ -9,6 +9,7 @@ public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import GQ2.Words
 public import GQ2.Reconstruction
+public import GQ2.Vocabulary.Base
 
 @[expose] public section
 
@@ -36,8 +37,6 @@ namespace GQ2
 
 open scoped Classical
 
-/-- `G_{ℚ₂}`, the absolute Galois group of the 2-adic numbers, as a topological group. -/
-noncomputable abbrev AbsGalQ2 : Type := Field.absoluteGaloisGroup ℚ_[2]
 
 /-- The number of continuous surjections `G_{ℚ₂} ↠ G` onto a finite discrete group `G`. -/
 noncomputable def contSurjCount (G : Type) [Group G] [TopologicalSpace G]

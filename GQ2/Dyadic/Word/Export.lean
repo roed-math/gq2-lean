@@ -6,6 +6,7 @@ Authors: David Roe, roed@mit.edu, using Claude Opus-5
 module
 
 public import GQ2.Dyadic.Word.Syntax
+public import GQ2.Vocabulary.Dyadic
 
 @[expose] public section
 
@@ -563,10 +564,6 @@ noncomputable def RawSpec.toZhat : RawSpec → Zhat
   | .omega2 => GQ2.omega2
   | .etahat num den => EtaData.toZhat ⟨num, den⟩
 
-/-- `ast.expand_orbit_norm`: the displayed product `z^{U^1} · z^{U^2} ⋯ z^{U^m}`.
-`m = 0` gives the empty product. -/
-def orbitNormFactors (z u : PWord Gen) (m : Nat) : List (PWord Gen) :=
-  (List.range m).map fun j => .conj z (.zpow u (j + 1 : ℤ))
 
 /-- `ast.expand_handles`: `[x_s, x_{s+1}] · [x_{s+2}, x_{s+3}] ⋯`, over the handle
 generators supplied by the context. -/
