@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Certificates.LFox
-import GQ2.Dyadic.Certificates.N0Fox
+module
+
+public import GQ2.Dyadic.Certificates.LFox
+public import GQ2.Dyadic.Certificates.N0Fox
+
+@[expose] public section
 
 /-!
 # The full L Jacobian, uniformly in the handle rank
@@ -90,7 +94,7 @@ def lSqJacobianCertUnram (hV2 : ∀ v : V, v+v=0)
         hV2, zero_add]
 
 omit [Finite C] [Finite V] in
-private theorem lSigmaAtom_mul (pi : AddMonoid.End V) {k l : ℤ} (hkl : k+l=0) :
+theorem lSigmaAtom_mul (pi : AddMonoid.End V) {k l : ℤ} (hkl : k+l=0) :
     (FoxCoeff.atom (TameSym.gen (Generator.sigma (n := 2*h+1)) k)).eval
         (TameSym.toEnd t pi) *
       (FoxCoeff.atom (TameSym.gen (Generator.sigma (n := 2*h+1)) l)).eval

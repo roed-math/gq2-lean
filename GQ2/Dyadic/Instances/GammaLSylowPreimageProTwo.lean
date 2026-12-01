@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H2MaxProTwoTransport
-import GQ2.Dyadic.Instances.GammaLReconstruction
-import GQ2.Dyadic.Instances.GammaLSylowPreimageDevissage
+module
+
+public import GQ2.Dyadic.Count.H2MaxProTwoTransport
+public import GQ2.Dyadic.Instances.GammaLReconstruction
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageDevissage
+
+@[expose] public section
 
 /-!
 # The maximal pro-2 endpoint for the `GammaL` Sylow preimages

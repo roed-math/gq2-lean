@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.CentralObstruction
-import GQ2.LocalLiftingDuality
-import GQ2.WordCohBridge
-import GQ2.DualityAssembly
-import GQ2.RadicalEdge.Local
+module
+
+public import GQ2.CentralObstruction
+public import GQ2.LocalLiftingDuality
+public import GQ2.WordCohBridge
+public import GQ2.DualityAssembly
+public import GQ2.RadicalEdge.Local
+
+@[expose] public section
 
 /-!
 # Lemma 8.6, `Γ_A` source: the duality half via `prop_5_15`
@@ -65,7 +69,7 @@ theorem cactFun_eq (c : Bg ⧸ D.M) {b : Bg} (hb : QuotientGroup.mk b = c) (t : 
   conj_eq_of_mk_eq D (by rw [QuotientGroup.out_eq' c, hb]) t
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem cactFun_one (t : ↥D.T) : cactFun D 1 t = t := by
+theorem cactFun_one (t : ↥D.T) : cactFun D 1 t = t := by
   apply Subtype.ext
   rw [cactFun_eq D 1 (by rw [QuotientGroup.mk_one]) t]; group
 
@@ -83,7 +87,7 @@ theorem cactFun_mul (c c' : Bg ⧸ D.M) (t : ↥D.T) :
   group
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem cactFun_mul' (c : Bg ⧸ D.M) (t t' : ↥D.T) :
+theorem cactFun_mul' (c : Bg ⧸ D.M) (t t' : ↥D.T) :
     cactFun D c (t * t') = cactFun D c t * cactFun D c t' := by
   apply Subtype.ext
   show Quotient.out c * (t.1 * t'.1) * (Quotient.out c)⁻¹
@@ -92,7 +96,7 @@ private theorem cactFun_mul' (c : Bg ⧸ D.M) (t t' : ↥D.T) :
   group
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem cactFun_one_elt (c : Bg ⧸ D.M) : cactFun D c 1 = 1 := by
+theorem cactFun_one_elt (c : Bg ⧸ D.M) : cactFun D c 1 = 1 := by
   apply Subtype.ext
   show Quotient.out c * (1 : Bg) * (Quotient.out c)⁻¹ = 1; group
 

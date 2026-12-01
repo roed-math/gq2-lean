@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateOddRootFrobeniusConjugacy
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueAlgebraicClosure
-import Mathlib.RingTheory.Henselian
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddRootFrobeniusConjugacy
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueAlgebraicClosure
+public import Mathlib.RingTheory.Henselian
+
+@[expose] public section
 
 /-!
 # Odd cyclotomic local conjugacy and the absolute residue Frobenius lift

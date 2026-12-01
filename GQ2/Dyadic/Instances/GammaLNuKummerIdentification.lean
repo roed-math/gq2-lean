@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLUnramifiedHilbertValue
-import GQ2.Dyadic.OddDegreeRamifiedI
-import GQ2.UnitNormIndex
+module
+
+public import GQ2.Dyadic.Instances.GammaLUnramifiedHilbertValue
+public import GQ2.Dyadic.OddDegreeRamifiedI
+public import GQ2.UnitNormIndex
+
+@[expose] public section
 
 /-!
 # `ν̄ = [−3]` — the Artin ⟷ Kummer identification of the unramified class

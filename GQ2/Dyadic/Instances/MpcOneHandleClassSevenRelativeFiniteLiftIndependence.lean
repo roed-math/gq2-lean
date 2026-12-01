@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeLiftIndependence
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeLiftIndependence
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+
+@[expose] public section
 
 /-!
 # Finite lift independence of the class-seven relative obstruction
@@ -45,13 +49,13 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeEquation
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 def SameCompactLevelSeven (E F : OneHandleC7RelativeLift) : Prop :=
   ∀ i, levelMk (DM 2 0 : Type) 7 (E.compactFactors i) =
     levelMk (DM 2 0 : Type) 7 (F.compactFactors i)
 
-private theorem factorRatio_mem_relative
+theorem factorRatio_mem_relative
     (E F : OneHandleC7RelativeLift) (hlevel : SameCompactLevelSeven E F)
     (i : Fin (coreRank 1)) :
     levelMk H 7 ((E.factors i)⁻¹ * F.factors i) ∈

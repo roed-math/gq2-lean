@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCoreRankOne
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
-import GQ2.Roe.Labute.StageLemma.StageTwo
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCoreRankOne
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
+public import GQ2.Roe.Labute.StageLemma.StageTwo
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # Rank-one regression for the variable-rank Labute stage

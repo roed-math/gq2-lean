@@ -1,7 +1,11 @@
-import GQ2.Dyadic.MarkedCore.NPlaneUnitaryShadow
-import Mathlib.RingTheory.PowerSeries.Evaluation
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.MvPowerSeries.LinearTopology
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneUnitaryShadow
+public import Mathlib.RingTheory.PowerSeries.Evaluation
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.MvPowerSeries.LinearTopology
+
+@[expose] public section
 /-!
 # Completed-ring unitary plane scaling, uniformly in the handle rank
 
@@ -16,7 +20,7 @@ namespace GQ2.Dyadic.MarkedCore
 noncomputable section
 open Filter Topology
 
-private def ballIdeal (r : ℝ) (hr : 0 < r) : Ideal ℤ_[2] where
+def ballIdeal (r : ℝ) (hr : 0 < r) : Ideal ℤ_[2] where
   carrier := {z | ‖z‖ < r}
   zero_mem' := by simpa using hr
   add_mem' := by

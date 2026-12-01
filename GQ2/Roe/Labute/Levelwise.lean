@@ -3,15 +3,19 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.Labute.TwoCentralTower
-import GQ2.Roe.DRPresentation
-import GQ2.Roe.Words
-import GQ2.DyadicPresentation
-import GQ2.SectionThree
-import GQ2.Roe.ChiR
-import GQ2.ZtwoPowering
-import GQ2.Roe.DRAbelianization
-import GQ2.DyadicNielsen
+module
+
+public import GQ2.Roe.Labute.TwoCentralTower
+public import GQ2.Roe.DRPresentation
+public import GQ2.Roe.Words
+public import GQ2.DyadicPresentation
+public import GQ2.SectionThree
+public import GQ2.Roe.ChiR
+public import GQ2.ZtwoPowering
+public import GQ2.Roe.DRAbelianization
+public import GQ2.DyadicNielsen
+
+@[expose] public section
 
 /-!
 # Levelwise triple sets, the invariant `P`, the defect, and the `k₀ = 3` base cases
@@ -534,10 +538,10 @@ private theorem commP_mul_right (a b c : H) :
 private theorem commP_inv (a b : H) : (commP a b)⁻¹ = commP b a := by
   simp only [commP]; group
 
-@[simp] private theorem commP_self (a : H) : commP a a = 1 := by
+@[simp] theorem commP_self (a : H) : commP a a = 1 := by
   simp only [commP]; group
 
-@[simp] private theorem conjP_one_left (g : H) : conjP (1 : H) g = 1 := by
+@[simp] theorem conjP_one_left (g : H) : conjP (1 : H) g = 1 := by
   simp only [conjP]; group
 
 /-- A `commP` against a commuting element is trivial. -/
@@ -629,10 +633,10 @@ theorem sq_mem_zLayer_two (p : levelQuot G 3) : p ^ 2 ∈ zLayer G 2 := by
   obtain ⟨a, rfl⟩ := levelMk_surjective G 3 p
   exact levelMk_sq_mem_zLayer a
 
-@[simp] private theorem commP_one_left3 (p : levelQuot G 3) : commP 1 p = 1 := by
+@[simp] theorem commP_one_left3 (p : levelQuot G 3) : commP 1 p = 1 := by
   simp only [commP]; group
 
-@[simp] private theorem commP_one_right3 (p : levelQuot G 3) : commP p 1 = 1 := by
+@[simp] theorem commP_one_right3 (p : levelQuot G 3) : commP p 1 = 1 := by
   simp only [commP]; group
 
 /-- **`commP` is multiplicative in the left slot** (class 2: the conjugation in
@@ -1306,7 +1310,7 @@ standard basis. -/
 
 /-- Carrier of the order-256 model: `𝔽₂³` (exponents of `s, x, y`) times `𝔽₂⁵` (the
 `Z₂`-coordinates `s², x², [s,x], [s,y], [x,y]`). -/
-private structure MR where
+structure MR where
   /-- `s`-exponent. -/
   a0 : ZMod 2
   /-- `x`-exponent. -/
@@ -1326,7 +1330,7 @@ private structure MR where
 deriving DecidableEq
 
 /-- Coordinates of the model, as a plain `𝔽₂⁸`. -/
-private def mrEquiv :
+def mrEquiv :
     MR ≃ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 where
   toFun m := (m.a0, m.a1, m.a2, m.z0, m.z1, m.z2, m.z3, m.z4)
   invFun t := ⟨t.1, t.2.1, t.2.2.1, t.2.2.2.1, t.2.2.2.2.1, t.2.2.2.2.2.1, t.2.2.2.2.2.2.1,
@@ -1334,31 +1338,31 @@ private def mrEquiv :
   left_inv m := by cases m; rfl
   right_inv t := rfl
 
-private instance : Fintype MR := Fintype.ofEquiv _ mrEquiv.symm
+instance : Fintype MR := Fintype.ofEquiv _ mrEquiv.symm
 
-private instance : Mul MR :=
+instance : Mul MR :=
   ⟨fun m n => ⟨m.a0 + n.a0, m.a1 + n.a1, m.a2 + n.a2, m.z0 + n.z0 + m.a0 * n.a0,
     m.z1 + n.z1 + m.a1 * n.a1, m.z2 + n.z2 + (m.a0 * n.a1 + m.a2 * n.a2),
     m.z3 + n.z3 + m.a0 * n.a2, m.z4 + n.z4 + m.a1 * n.a2⟩⟩
 
-private instance : One MR := ⟨⟨0, 0, 0, 0, 0, 0, 0, 0⟩⟩
+instance : One MR := ⟨⟨0, 0, 0, 0, 0, 0, 0, 0⟩⟩
 
-private instance : Inv MR :=
+instance : Inv MR :=
   ⟨fun m => ⟨m.a0, m.a1, m.a2, m.z0 + m.a0 * m.a0, m.z1 + m.a1 * m.a1,
     m.z2 + (m.a0 * m.a1 + m.a2 * m.a2), m.z3 + m.a0 * m.a2, m.z4 + m.a1 * m.a2⟩⟩
 
-@[simp] private theorem mrMul_def (m n : MR) : m * n =
+@[simp] theorem mrMul_def (m n : MR) : m * n =
     ⟨m.a0 + n.a0, m.a1 + n.a1, m.a2 + n.a2, m.z0 + n.z0 + m.a0 * n.a0,
       m.z1 + n.z1 + m.a1 * n.a1, m.z2 + n.z2 + (m.a0 * n.a1 + m.a2 * n.a2),
       m.z3 + n.z3 + m.a0 * n.a2, m.z4 + n.z4 + m.a1 * n.a2⟩ := rfl
 
-@[simp] private theorem mrOne_def : (1 : MR) = ⟨0, 0, 0, 0, 0, 0, 0, 0⟩ := rfl
+@[simp] theorem mrOne_def : (1 : MR) = ⟨0, 0, 0, 0, 0, 0, 0, 0⟩ := rfl
 
-@[simp] private theorem mrInv_def (m : MR) : m⁻¹ =
+@[simp] theorem mrInv_def (m : MR) : m⁻¹ =
     ⟨m.a0, m.a1, m.a2, m.z0 + m.a0 * m.a0, m.z1 + m.a1 * m.a1,
       m.z2 + (m.a0 * m.a1 + m.a2 * m.a2), m.z3 + m.a0 * m.a2, m.z4 + m.a1 * m.a2⟩ := rfl
 
-private instance : Group MR where
+instance : Group MR where
   mul_assoc a b c := by
     cases a; cases b; cases c
     simp only [mrMul_def, MR.mk.injEq]
@@ -1370,9 +1374,9 @@ private instance : Group MR where
     revert a0 a1 a2 z0 z1 z2 z3 z4
     decide
 
-private instance : TopologicalSpace MR := ⊥
-private instance : DiscreteTopology MR := ⟨rfl⟩
-private instance : IsTopologicalGroup MR where
+instance : TopologicalSpace MR := ⊥
+instance : DiscreteTopology MR := ⟨rfl⟩
+instance : IsTopologicalGroup MR where
   continuous_mul := continuous_of_discreteTopology
   continuous_inv := continuous_of_discreteTopology
 

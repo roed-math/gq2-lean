@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameSplicePolynomialFoxCertificates
+module
+
+public import GQ2.Dyadic.Instances.TameSplicePolynomialFoxCertificates
+
+@[expose] public section
 
 /-!
 # Full ramified identity-pivot Fox records with literal inverse polynomials
@@ -224,7 +228,7 @@ theorem ramifiedIdentityRowOps_replay
     (ramifiedPivotCoeff_eval t 0 hA2 hfpf hodd _).2.2.2,
     AddEquiv.symm_apply_apply]
 
-private def certificateOfRows {q : ℕ}
+def certificateOfRows {q : ℕ}
     (t : Marking n C) (R : PWord (Generator n)) (j : Fin (n+1))
     (hA2 : ∀ a : A, a+a=0) (hfpf : ∀ a : A, t.τ • a=a → a=0)
     (hodd : ∀ a : A, powOmega2 t.τ • a=a)

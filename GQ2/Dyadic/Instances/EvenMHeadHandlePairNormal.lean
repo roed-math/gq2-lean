@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
-import GQ2.Dyadic.Instances.EvenTwistedNormalStokes
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
+public import GQ2.Dyadic.Instances.EvenTwistedNormalStokes
+
+@[expose] public section
 
 /-!
 # Normal coordinates for the all-rank ramified head-handle pair row

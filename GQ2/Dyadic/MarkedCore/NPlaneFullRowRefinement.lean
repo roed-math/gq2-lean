@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NPlaneKernelAllRows
-import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelAllRows
+public import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
+
+@[expose] public section
 
 /-!
 # Simultaneous removal of every ordinary N correction row

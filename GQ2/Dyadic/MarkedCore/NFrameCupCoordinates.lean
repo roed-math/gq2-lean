@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NFrameMatrixLift
-import GQ2.Dyadic.MarkedCore.NInitialCupDepth
-import GQ2.Dyadic.Instances.DNAutomorphismCup
+module
+
+public import GQ2.Dyadic.MarkedCore.NFrameMatrixLift
+public import GQ2.Dyadic.MarkedCore.NInitialCupDepth
+public import GQ2.Dyadic.Instances.DNAutomorphismCup
+
+@[expose] public section
 
 /-!
 # The full frame cup condition and actual free reduced coordinates
@@ -36,7 +40,7 @@ def NFrameCupIsometry {alpha h : ℕ} (ha : 2 ≤ alpha)
       evenCupForm (fun i => toAdd (c (nFrameCanonicalMark ha h i)))
         (fun i => toAdd (d (nFrameCanonicalMark ha h i)))
 
-private theorem nFrameCoordinate_head_relation {alpha h : ℕ} (ha : 2 ≤ alpha)
+theorem nFrameCoordinate_head_relation {alpha h : ℕ} (ha : 2 ≤ alpha)
     (i : Fin (coreRank h)) :
     (ofAdd (if (0 : Fin (coreRank h)) = i then (1 : ZMod 2) else 0)) ^
       (2 + 2 ^ alpha) = 1 := by

@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.NScalingAudit
+module
+
+public import GQ2.Dyadic.MarkedCore.NScalingAudit
+
+@[expose] public section
 
 /-!
 # Central plane-defect absorption for N, uniformly in the handle tail

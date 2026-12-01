@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.CohomologyDevissage
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import GQ2.CohomologyDevissage
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
 
 /-!
 # The split part of degree-two coefficient right exactness
@@ -262,7 +266,7 @@ theorem H2RightExactAt.of_odd_finite_action
     (hgCeq : ∀ (c : C) (a : A), g (c • a) = c • g a)
     (hA₂ : ∀ a : A, a + a = 0) (hB₂ : ∀ b : B, b + b = 0)
     (hodd : Odd (Fintype.card C)) (hsurj : Function.Surjective g) :
-    H2RightExactAt g hgC
+    H2RightExactAt (G := G) g hgC
       (fun x a ↦ by rw [hcompatA, hgCeq, hcompatB]) := by
   let S0 : EquivariantAddSection (G := C) g :=
     equivariantAddSection_of_odd_card g hgCeq hA₂ hB₂ hodd hsurj

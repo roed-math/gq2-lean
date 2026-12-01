@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.RStage.GammaA
+module
+
+public import GQ2.RStage.GammaA
+
+@[expose] public section
 
 /-!
 # `#H²(Γ_A, 𝔽₂) = 2`, unconditionally
@@ -156,7 +160,7 @@ theorem quotient_cases (b : Base) :
       = QuotientGroup.mk (r 1) := by
   revert b; decide
 
-private theorem qmark_admissible : qmark.Admissible := by
+theorem qmark_admissible : qmark.Admissible := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Generates: `[r̄]` alone generates the order-2 quotient
     show Subgroup.closure {qmark.σ, qmark.τ, qmark.x₀, qmark.x₁} = ⊤

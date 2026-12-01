@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.RecordBlocks
+module
+
+public import GQ2.Dyadic.Instances.RecordBlocks
+
+@[expose] public section
 
 /-!
 # Scalar certificates for procyclic-M candidates

@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificate
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyClosed
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificate
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyClosed
+
+@[expose] public section
 
 /-!
 # Corrected procyclic-M certificates at flexible cores

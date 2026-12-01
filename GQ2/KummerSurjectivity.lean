@@ -58,7 +58,7 @@ noncomputable def zHom (z : Z1 (↥k.fixingSubgroup) (ZMod 2)) :
 
 variable {k}
 
-@[simp] private lemma zHom_apply (z : Z1 (↥k.fixingSubgroup) (ZMod 2)) (g : ↥k.fixingSubgroup) :
+@[simp] lemma zHom_apply (z : Z1 (↥k.fixingSubgroup) (ZMod 2)) (g : ↥k.fixingSubgroup) :
     zHom k z g = Multiplicative.ofAdd (z.1 g) := rfl
 
 /-- The kernel of `zHom` is exactly the zero-set of the cocycle. -/

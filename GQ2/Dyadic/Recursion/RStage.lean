@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.Recursion
-import GQ2.RStage.ObstructionBuild
+module
+
+public import GQ2.Dyadic.Recursion.Recursion
+public import GQ2.RStage.ObstructionBuild
+
+@[expose] public section
 
 /-!
 # The `R`-stage obstruction module at the `K`-boundary (dyadic campaign, ticket SD-R3)
@@ -257,7 +261,7 @@ omit [IsTopologicalGroup Γ] [CompactSpace Γ] [TotallyDisconnectedSpace Γ] [To
 /-- Copy of the `private` `GQ2.SectionEight.RCocycle.twistHom_apply`
 (`GQ2/RStage/ObstructionBuild.lean:566`); `rfl`, and the only private-helper copy in this
 file. -/
-@[simp] private theorem twistHomK_apply {f₀ : ContinuousMonoidHom Γ Y}
+@[simp] theorem twistHomK_apply {f₀ : ContinuousMonoidHom Γ Y}
     (c : RCocycle RF f₀) (γ : Γ) : c.twistHom γ = c.u γ * f₀ γ := rfl
 
 /-- **The R-stage fibre torsor** at the `K`-boundary.  Clone of

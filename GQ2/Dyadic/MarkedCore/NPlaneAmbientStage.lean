@@ -1,7 +1,11 @@
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
-import GQ2.Dyadic.MarkedCore.NPlaneCrossedDefect
-import GQ2.Dyadic.Instances.EvenFamilyConstruct
-import GQ2.Dyadic.Instances.StageAbstractionEvenDerivKer
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+public import GQ2.Dyadic.MarkedCore.NPlaneCrossedDefect
+public import GQ2.Dyadic.Instances.EvenFamilyConstruct
+public import GQ2.Dyadic.Instances.StageAbstractionEvenDerivKer
+
+@[expose] public section
 
 /-!
 # Unrestricted actual free-N stages in arbitrary rank

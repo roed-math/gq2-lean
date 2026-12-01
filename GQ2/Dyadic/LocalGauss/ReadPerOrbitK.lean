@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.LocalGauss.DeepPackage
-import GQ2.Dyadic.LocalGauss.OrbitVanishK
-import GQ2.Shapiro.Read
+module
+
+public import GQ2.Dyadic.LocalGauss.DeepPackage
+public import GQ2.Dyadic.LocalGauss.OrbitVanishK
+public import GQ2.Shapiro.Read
+
+@[expose] public section
 
 /-!
 # The per-orbit Shapiro read over a general local source (LG4c, part 2)

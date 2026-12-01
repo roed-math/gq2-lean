@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.NpcRamifiedDiagonal
-import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
-import GQ2.Dyadic.Instances.NpcWordPhaseSeam
-import GQ2.Dyadic.Instances.KappaResolverTransport
+module
+
+public import GQ2.Dyadic.Instances.NpcRamifiedDiagonal
+public import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
+public import GQ2.Dyadic.Instances.NpcWordPhaseSeam
+public import GQ2.Dyadic.Instances.KappaResolverTransport
+
+@[expose] public section
 
 /-!
 # Ramified procyclic-N source/word comparison
@@ -36,7 +40,7 @@ open GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
 open GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
 open GQ2.Dyadic.Instances.NpcRamifiedDiagonal
 
-private theorem isTwoEntryRamifiedRow_npc_at
+theorem isTwoEntryRamifiedRow_npc_at
     {alpha r h q N : ℕ} {d : EtaData}
     {C A : Type*} [Group C] [Finite C] [AddCommGroup A] [Finite A]
     [DistribMulAction C A]

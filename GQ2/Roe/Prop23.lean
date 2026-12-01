@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Prop23
-import GQ2.Roe.AdmissibleLimit
+module
+
+public import GQ2.Prop23
+public import GQ2.Roe.AdmissibleLimit
+
+@[expose] public section
 
 /-!
 # Proposition 2.3 for `Γ_R`: `|Sur(Γ_R, G)| = admissibleCountR G`  (Roe note Definition 1.1)
@@ -117,7 +121,7 @@ theorem Marking.pushR_admissible
 
 /-- The kernel certificate of an `R`-admissible marking's classified hom (Roe twin of the private
 `GQ2.Marking.classify_ker`; `Marking.classify` itself is word-independent and reused). -/
-private lemma Marking.classifyR_ker (t : Marking G) (ht : t.AdmissibleR) :
+lemma Marking.classifyR_ker (t : Marking G) (ht : t.AdmissibleR) :
     NR ≤ (Marking.classify t).toMonoidHom.ker := by
   refine NR_le_ker _ ?_
   rwa [Marking.classify, univMarking_map_toHom]
@@ -128,7 +132,7 @@ noncomputable def Marking.descendR (t : Marking G) (ht : t.AdmissibleR) :
     ContinuousMonoidHom (FreeProfiniteGroup (Fin 4) ⧸ NR) G :=
   quotientLift NR (Marking.classify t) (Marking.classifyR_ker t ht)
 
-@[simp] private lemma Marking.descendR_quotientMk (t : Marking G) (ht : t.AdmissibleR)
+@[simp] lemma Marking.descendR_quotientMk (t : Marking G) (ht : t.AdmissibleR)
     (x : FreeProfiniteGroup (Fin 4)) :
     Marking.descendR t ht (quotientMk NR x) = Marking.classify t x := rfl
 

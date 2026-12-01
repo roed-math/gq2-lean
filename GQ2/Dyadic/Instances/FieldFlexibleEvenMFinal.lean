@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.MCompactFlexibleCertificate
-import GQ2.Dyadic.Instances.MpcFlexibleCertificate
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
+module
+
+public import GQ2.Dyadic.Instances.MCompactFlexibleCertificate
+public import GQ2.Dyadic.Instances.MpcFlexibleCertificate
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
+
+@[expose] public section
 
 /-!
 # Field-facing flexible even-M assembly

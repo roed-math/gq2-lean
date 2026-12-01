@@ -3,7 +3,10 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5.5
 -/
-import GQ2.TauCeti.Main
+module
+
+public import GQ2.TauCeti.Main
+public import Lean
 
 /-!
 # Axiom audit for the Tau Ceti route

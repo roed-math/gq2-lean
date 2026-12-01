@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.SqModelCupForm
-import GQ2.Dyadic.Instances.GammaLOddDegreePresentingFrame
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Instances.SqModelCupForm
+public import GQ2.Dyadic.Instances.GammaLOddDegreePresentingFrame
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The presenting frame is cup-adapted, unconditionally

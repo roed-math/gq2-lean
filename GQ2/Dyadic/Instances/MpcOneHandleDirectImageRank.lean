@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRankTest
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRankTest
+
+@[expose] public section
 
 /-!
 # The image-rank form of the direct one-handle obstruction
@@ -32,7 +36,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectRankTest
 open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 private theorem rangeCard_mul_kernelCard
     {A B : Type*} [AddCommGroup A] [AddCommGroup B] [Finite A]

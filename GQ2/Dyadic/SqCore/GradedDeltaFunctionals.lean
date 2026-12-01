@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedClassFourCompose
-import GQ2.Dyadic.SqCore.GradedLimit
-import GQ2.Roe.CrossedDerivation
-import GQ2.PropOneOne
+module
+
+public import GQ2.Dyadic.SqCore.GradedClassFourCompose
+public import GQ2.Dyadic.SqCore.GradedLimit
+public import GQ2.Roe.CrossedDerivation
+public import GQ2.PropOneOne
+
+@[expose] public section
 
 /-!
 # W74-FUNC: the graded delta functionals (Labute's Lemma 4 for the sq core)

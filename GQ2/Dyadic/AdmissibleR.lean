@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Word.Eval
-import GQ2.AdmissibleLimit
-import GQ2.BoundaryFrame
-import GQ2.Vocabulary.Dyadic
+module
+
+public import GQ2.Dyadic.Word.Eval
+public import GQ2.AdmissibleLimit
+public import GQ2.BoundaryFrame
+public import GQ2.Vocabulary.Dyadic
+
+@[expose] public section
 
 /-!
 # `Γ_R` as an admissible limit (dyadic campaign, ticket GR1)

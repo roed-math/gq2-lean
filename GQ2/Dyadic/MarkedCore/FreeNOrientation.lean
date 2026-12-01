@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoUnitPower
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoUnitPower
+
+@[expose] public section
 
 /-!
 # The ordinary b-coordinate of the free N orientation

@@ -3,10 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import Mathlib.RingTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.Valuation.Extension
-import Mathlib.NumberTheory.Padics.RingHoms
-import GQ2.Dyadic.ResidueLocalFieldBridge
+module
+
+public import Mathlib.RingTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.Finiteness.Quotient
+public import Mathlib.RingTheory.Valuation.Extension
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import GQ2.Dyadic.ResidueLocalFieldBridge
+
+@[expose] public section
 
 /-!
 # The extension-level ramification/inertia interface

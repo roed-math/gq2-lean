@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.RamifiedPackPow
-import GQ2.Dyadic.TameQuotientK
-import GQ2.GaussZ.FinalGammaA.Action
+module
+
+public import GQ2.Dyadic.RamifiedPackPow
+public import GQ2.Dyadic.TameQuotientK
+public import GQ2.GaussZ.FinalGammaA.Action
+
+@[expose] public section
 
 /-!
 # The ramified candidate zero count at a general two-power tame relation

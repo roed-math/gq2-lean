@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionNine
-import GQ2.Block.Enrichment
-import GQ2.Prop89Close
-import GQ2.GaussZ.GammaAD
-import GQ2.SourceData
+module
+
+public import GQ2.SectionNine
+public import GQ2.Block.Enrichment
+public import GQ2.Prop89Close
+public import GQ2.GaussZ.GammaAD
+public import GQ2.SourceData
+
+@[expose] public section
 
 /-!
 # Theorem 4.2 — the §9 sink

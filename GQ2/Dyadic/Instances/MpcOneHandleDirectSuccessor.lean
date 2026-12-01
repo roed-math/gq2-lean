@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
+
+@[expose] public section
 
 /-!
 # A direct correction criterion for the one-handle successor
@@ -32,7 +36,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
 open GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 def oneHandleDirectModify
     (m e : Fin (coreRank 1) → H) : Fin (coreRank 1) → H :=

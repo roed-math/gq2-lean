@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.TameQuotientK
-import GQ2.Dyadic.Word.Eval
-import GQ2.Dyadic.AdmissibleR
-import GQ2.BoundaryMapsWitness
+module
+
+public import GQ2.Dyadic.TameQuotientK
+public import GQ2.Dyadic.Word.Eval
+public import GQ2.Dyadic.AdmissibleR
+public import GQ2.BoundaryMapsWitness
+
+@[expose] public section
 
 /-!
 # The common boundary at a general residue cardinality (dyadic campaign, ticket F3)
@@ -686,11 +690,11 @@ noncomputable def chiBaseR (n q : ℕ) (R : PWord (Generator n)) :
   (FreeProfiniteGroup.homEquiv (Fin 2) (TameGammaR n q R)).symm
     ![tameGammaMk n q R (gammaGen n q R .sigma), tameGammaMk n q R (gammaGen n q R .tau)]
 
-@[simp] private theorem chiBaseR_of_zero : (chiBaseR n q R).hom.toMonoidHom
+@[simp] theorem chiBaseR_of_zero : (chiBaseR n q R).hom.toMonoidHom
     (FreeProfiniteGroup.of 0) = tameGammaMk n q R (gammaGen n q R .sigma) :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private theorem chiBaseR_of_one : (chiBaseR n q R).hom.toMonoidHom
+@[simp] theorem chiBaseR_of_one : (chiBaseR n q R).hom.toMonoidHom
     (FreeProfiniteGroup.of 1) = tameGammaMk n q R (gammaGen n q R .tau) :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
@@ -707,11 +711,11 @@ noncomputable def chiR (n q : ℕ) (R : PWord (Generator n)) :
     rcases hr with rfl
     exact chiBaseR_tameWordQ
 
-@[simp] private theorem chiR_tqSigma :
+@[simp] theorem chiR_tqSigma :
     chiR n q R (tqSigma q) = tameGammaMk n q R (gammaGen n q R .sigma) :=
   (presentationLift_mk _ _ _ _).trans chiBaseR_of_zero
 
-@[simp] private theorem chiR_tqTau :
+@[simp] theorem chiR_tqTau :
     chiR n q R (tqTau q) = tameGammaMk n q R (gammaGen n q R .tau) :=
   (presentationLift_mk _ _ _ _).trans chiBaseR_of_one
 
@@ -830,7 +834,7 @@ noncomputable def psiR (n q : ℕ) (R : PWord (Generator n)) (hadm : KillsWild R
     ContinuousMonoidHom ((TameGammaR n q R) : Type) (Tq q) :=
   TameSpec.psiOfSpec n q R (TameSpec.tameSpecializes_of_killsWild hadm)
 
-@[simp] private theorem psiR_mk (hadm : KillsWild R) (g : Generator n) :
+@[simp] theorem psiR_mk (hadm : KillsWild R) (g : Generator n) :
     psiR n q R hadm (tameGammaMk n q R (gammaGen n q R g)) = tameMarking n q g :=
   TameSpec.psiOfSpec_mk _ g
 

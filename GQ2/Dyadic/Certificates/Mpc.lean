@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Certificates.MpcFox
-import GQ2.Dyadic.Certificates.M0
-import GQ2.Dyadic.Word.Hessian
+module
+
+public import GQ2.Dyadic.Certificates.MpcFox
+public import GQ2.Dyadic.Certificates.M0
+public import GQ2.Dyadic.Word.Hessian
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket WMP-c: the procyclic `M_α` closer

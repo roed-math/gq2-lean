@@ -131,13 +131,10 @@ explicit-hypothesis (`_of_inputs`) capstones are unchanged.
 legacy capstone at exactly the standard three, with twin pairs identical, plus the four Tau Ceti
 capstones; check 7 runs `GQ2/TauCetiAxiomAudit.lean`); `GQ2/AxiomLedger.lean` (at C2 it scanned
 7486 declarations under `GQ2`, all at the standard three, with empty gap map and ALARM and 12
-capstones certified); `GQ2/PalomarAxiomAudit.lean`; `GQ2/TauCetiAxiomAudit.lean`.  The legacy
-Comparator pair (`Challenge`/`Solution`, `comparator-config.json`) now permits only the standard
-three axioms.  The Palomar pair (`comparator-config-palomar.json`), which takes the literature
-inputs as an explicit hypothesis, is unchanged.
+capstones certified); `GQ2/PalomarAxiomAudit.lean`; `GQ2/TauCetiAxiomAudit.lean`.  The Comparator
+pairs (`comparator-qtwo.json`, `comparator-dyadic.json`) permit only the standard three axioms.
 
-**Still open.** Owner gate G2 decides whether to keep or retire the legacy `Challenge`/`Solution`
-pair (`Challenge.lean`'s docstring still mentions the nine axioms, pending G2).  The B3c adapter
+**Still open.** The B3c adapter
 carries private copies of P1 dictionary pieces (dedupe pending).  `scripts/AxiomClosureProbe.lean`
 and `docs/axiom-closure.md` still describe the nine axioms.  Many gq2 source docstrings, including
 the per-declaration docstrings kept in `TauCetiInstance.lean` (for example "The B5 axiom"), still

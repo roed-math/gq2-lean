@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.TameShadowHessianRamified
-import GQ2.Dyadic.HessianPinnedResolverTransport
-import GQ2.Dyadic.Instances.TameSpliceRamifiedSupply
-import GQ2.Dyadic.Instances.WordPhaseCompactMHandleComparison
-import GQ2.Dyadic.Instances.GammaRUniformProjectedPhaseSeam
+module
+
+public import GQ2.Dyadic.TameShadowHessianRamified
+public import GQ2.Dyadic.HessianPinnedResolverTransport
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedSupply
+public import GQ2.Dyadic.Instances.WordPhaseCompactMHandleComparison
+public import GQ2.Dyadic.Instances.GammaRUniformProjectedPhaseSeam
+
+@[expose] public section
 
 /-!
 # Ramified extraspecial phase for an arbitrary structural tame splice

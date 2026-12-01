@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectSuccessor
-import GQ2.Dyadic.Instances.MpcBalancedFiniteCore
-import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectSuccessor
+public import GQ2.Dyadic.Instances.MpcBalancedFiniteCore
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
+
+@[expose] public section
 
 /-!
 # The direct one-handle successor as a finite range problem
@@ -34,7 +38,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
 open GQ2.Dyadic.Instances.MpcOneHandleDirectSuccessor
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 /-! ## Exact finite coordinate images -/
 

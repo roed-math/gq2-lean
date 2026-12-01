@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMarkedSupply
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedSupply
+
+@[expose] public section
 
 /-!
 # The explicit full-marked class-six certificate
@@ -37,10 +41,10 @@ open GQ2.Roe.Labute GQ2.Dyadic.SqCore
 
 noncomputable section
 
-private abbrev A : (DM 2 0 : Type) := dmA 2 0
-private abbrev B : (DM 2 0 : Type) := dmB 2 0
-private abbrev C : (DM 2 0 : Type) := dmC 2 0
-private abbrev D : (DM 2 0 : Type) := dmD 2 0
+abbrev A : (DM 2 0 : Type) := dmA 2 0
+abbrev B : (DM 2 0 : Type) := dmB 2 0
+abbrev C : (DM 2 0 : Type) := dmC 2 0
+abbrev D : (DM 2 0 : Type) := dmD 2 0
 
 /-! ## 1. The four words -/
 

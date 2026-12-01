@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.MarkedCore.NFrameAlphaOne
-import GQ2.Dyadic.Instances.EvenAlphaOne
+module
+
+public import GQ2.Dyadic.MarkedCore.NFrameAlphaOne
+public import GQ2.Dyadic.Instances.EvenAlphaOne
+
+@[expose] public section
 
 /-!
 # W70-NFRAME4, second half: the `α = 1` `N`-row invariant package

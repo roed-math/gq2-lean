@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcCandidateRN
-import GQ2.Dyadic.Instances.CanonicalRecords
-import GQ2.Dyadic.Instances.MpcPivot
+module
+
+public import GQ2.Dyadic.Instances.MpcCandidateRN
+public import GQ2.Dyadic.Instances.CanonicalRecords
+public import GQ2.Dyadic.Instances.MpcPivot
+
+@[expose] public section
 
 /-!
 # Corrected procyclic-M final endpoints

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.MpcWord
-import GQ2.Dyadic.SqCore.GradedClassFour
+module
+
+public import GQ2.Dyadic.Instances.MpcWord
+public import GQ2.Dyadic.SqCore.GradedClassFour
+
+@[expose] public section
 
 /-!
 # W85-M6BUILD: the `M6` ansatz at class four, and the widened shape

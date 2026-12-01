@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedFiveLive
-import GQ2.Dyadic.SqCore.GradedGammaTwoCentral
-import GQ2.Dyadic.SqCore.GradedGammaTwoCensus
+module
+
+public import GQ2.Dyadic.SqCore.GradedFiveLive
+public import GQ2.Dyadic.SqCore.GradedGammaTwoCentral
+public import GQ2.Dyadic.SqCore.GradedGammaTwoCensus
+
+@[expose] public section
 
 /-!
 # W64-VERIFY task B: W63-CENTRAL2's `gamma_2` kill DOES apply at W63-LIVE5's point

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedSigmaFour
-import GQ2.Dyadic.SqCore.GradedContainFour
+module
+
+public import GQ2.Dyadic.SqCore.GradedSigmaFour
+public import GQ2.Dyadic.SqCore.GradedContainFour
+
+@[expose] public section
 
 /-!
 # W54-HOM: the class-four layer as a layer of continuous homomorphisms

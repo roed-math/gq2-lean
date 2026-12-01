@@ -1,12 +1,16 @@
 /-
-Copyright (c) 2026 Geoffrey Roe. All rights reserved.
+Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Geoffrey Roe
+Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.GammaLTateDirect
-import GQ2.Dyadic.Instances.LEvenQStokes
-import GQ2.Dyadic.Instances.LRoeStokesDuality
-import GQ2.Dyadic.Instances.LRamifiedStokes
+module
+
+public import GQ2.Dyadic.Instances.GammaLTateDirect
+public import GQ2.Dyadic.Instances.LEvenQStokes
+public import GQ2.Dyadic.Instances.LRoeStokesDuality
+public import GQ2.Dyadic.Instances.LRamifiedStokes
+
+@[expose] public section
 
 /-!
 # The finite action image of a `GammaL` coefficient

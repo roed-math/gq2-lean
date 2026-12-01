@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgression
-import GQ2.Dyadic.Count.H3CompletedQuadraticRelation
-import GQ2.Transgression
-import Mathlib.Data.Finset.Sym
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgression
+public import GQ2.Dyadic.Count.H3CompletedQuadraticRelation
+public import GQ2.Transgression
+public import Mathlib.Data.Finset.Sym
+
+@[expose] public section
 
 /-!
 # Degree-two cohomology of finite elementary abelian two-groups
@@ -80,7 +84,7 @@ variable (V : Type) [CommGroup V] [TopologicalSpace V] [IsTopologicalGroup V]
 local instance : DistribMulAction V (ZMod 2) := scalarActionZmodTwo V
 local instance : ContinuousSMul V (ZMod 2) := scalarActionZmodTwo_continuousSMul V
 
-private theorem additive_exponent_two (v : Additive V) : v + v = 0 := by
+theorem additive_exponent_two (v : Additive V) : v + v = 0 := by
   apply Additive.toMul.injective
   change v.toMul * v.toMul = 1
   simpa [pow_two] using (Fact.out : ∀ x : V, x ^ 2 = 1) v.toMul

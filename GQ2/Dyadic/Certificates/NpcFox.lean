@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Words.Npc
-import GQ2.Dyadic.Word.FoxCert
-import GQ2.Dyadic.NpcJet.Handles
+module
+
+public import GQ2.Dyadic.Words.Npc
+public import GQ2.Dyadic.Word.FoxCert
+public import GQ2.Dyadic.NpcJet.Handles
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket WNP-b: the Fox certificate of the corrected noncompact-`N` word

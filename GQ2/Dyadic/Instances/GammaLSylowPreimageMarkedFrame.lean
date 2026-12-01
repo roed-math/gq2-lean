@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimagePivotNu
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimagePivotNu
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
+
+@[expose] public section
 
 /-!
 # P3-frame — placing the unramified mod-two row inside the Frattini frame

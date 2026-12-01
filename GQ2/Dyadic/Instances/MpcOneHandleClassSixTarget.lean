@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
-import GQ2.Dyadic.Instances.MpcSix
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
+public import GQ2.Dyadic.Instances.MpcSix
+
+@[expose] public section
 
 /-!
 # The exact class-six target at one handle
@@ -43,7 +47,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassFourSeed
 open GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 def oneHandleW5Mark : Fin (coreRank 1) → H :=
   oneHandleDirectModify oneHandleW4Mark oneHandleW5Factors

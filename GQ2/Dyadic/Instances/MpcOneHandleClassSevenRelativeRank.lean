@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
+
+@[expose] public section
 
 /-!
 # Rank test for the ordinary class-seven relative target
@@ -31,10 +35,10 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
 open GQ2.FoxH
 open scoped IsMulCommutative
 
-private abbrev RelativeSource :=
+abbrev RelativeSource :=
   Additive (oneHandleRelativeLambdaImage 5 7)
 
-private abbrev RelativeTransposeTarget :=
+abbrev RelativeTransposeTarget :=
   (RelativeSource →+ ZMod 2) ×
     (RelativeSource →+ ZMod 2) ×
       (RelativeSource →+ ZMod 2) × (RelativeSource →+ ZMod 2)
@@ -148,7 +152,7 @@ theorem standardRelativeTarget_mem_relaxed_iff_rangeCard_eq
 private theorem zmodTwo_add_self (x : ZMod 2) : x + x = 0 := by
   rw [← two_smul (R := ZMod 2), show (2 : ZMod 2) = 0 by decide, zero_smul]
 
-private theorem relativeTransposeTarget_add_self
+theorem relativeTransposeTarget_add_self
     (v : RelativeTransposeTarget) : v + v = 0 := by
   apply Prod.ext
   · ext x
@@ -162,7 +166,7 @@ private theorem relativeTransposeTarget_add_self
       · ext x
         exact zmodTwo_add_self _
 
-private theorem relativeAugmentedTarget_add_self
+theorem relativeAugmentedTarget_add_self
     (v : RelativeTransposeTarget × ZMod 2) : v + v = 0 := by
   apply Prod.ext
   · exact relativeTransposeTarget_add_self v.1

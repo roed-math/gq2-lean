@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedCensusHorn
-import GQ2.Dyadic.SqCore.GradedForceSharp
+module
+
+public import GQ2.Dyadic.SqCore.GradedCensusHorn
+public import GQ2.Dyadic.SqCore.GradedForceSharp
+
+@[expose] public section
 
 /-!
 # W66-ACHIEVE: the census endgame - achievability DISCHARGED, horn 2 refuted, the gauge settled

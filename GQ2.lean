@@ -3,1465 +3,1469 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Vocabulary.Base
-import GQ2.Vocabulary.QTwo
-import GQ2.Vocabulary.Dyadic
-import GQ2.Sanity
-import GQ2.Words
-import GQ2.Omega2
-import GQ2.AppendixB
-import GQ2.Zhat
-import GQ2.DiscreteModule
-import GQ2.Cohomology
-import GQ2.CohomologyDevissage
-import GQ2.CupProduct
-import GQ2.CupSymmetry
-import GQ2.FreeProfinite
-import GQ2.ProfiniteQuotient
-import GQ2.ProfinitePresentation
-import GQ2.Tame
-import GQ2.FiniteGroupLemmas
-import GQ2.Subdirect
-import GQ2.Reconstruction
-import GQ2.Statement
-import GQ2.GammaA
-import GQ2.Foundations
-import GQ2.Foundations.LiteratureInputs
-import GQ2.Foundations.TauCetiInstance
-import GQ2.Foundations.Interfaces
-import GQ2.EulerCharacteristic
-import GQ2.MaxProP
-import GQ2.MaxProPCohomology
-import GQ2.Demushkin
-import GQ2.HilbertSymbol
-import GQ2.DyadicSquares
-import GQ2.HilbertSymbolDyadic
-import GQ2.HilbertSymbolNecessity
-import GQ2.HilbertSymbolSufficiency
-import GQ2.HilbertSymbolDyadicClose
-import GQ2.Kummer
-import GQ2.Reciprocity
-import GQ2.MuN
-import GQ2.TateDuality
-import GQ2.EvensKahn
-import GQ2.KummerSurjectivity
-import GQ2.Orientation
-import GQ2.FinitelyGenerated
-import GQ2.BoundaryFrame
-import GQ2.TameQuotient
-import GQ2.SectionThree
-import GQ2.ProPAbelianization
-import GQ2.Prop32
-import GQ2.TameTwoQuotient
-import GQ2.TameOrientationWitness
-import GQ2.SectionThreeMarked
-import GQ2.AdmissibleLimit
-import GQ2.Prop23
-import GQ2.FoxHeisenberg
-import GQ2.FoxHeisenberg.Basic
-import GQ2.FoxHeisenberg.Heisenberg
-import GQ2.FoxHeisenberg.Traced
-import GQ2.FoxHeisenberg.WildRow
-import GQ2.FoxHeisenberg.HessianRow
-import GQ2.Devissage
-import GQ2.Devissage.Naturality
-import GQ2.Devissage.ElemDualPack
-import GQ2.Devissage.EvalPairings
-import GQ2.Devissage.Chi1
-import GQ2.Devissage.SelfDual
-import GQ2.Devissage.LESCore
-import GQ2.Devissage.LESExact
-import GQ2.Devissage.LESMaster
-import GQ2.Devissage.GeneratesBridge
-import GQ2.QuadraticFp2
-import GQ2.GaussCount
-import GQ2.GaussSigns
-import GQ2.GaussSignsRamified
-import GQ2.TameSimple
-import GQ2.Corestriction
-import GQ2.OrbitData
-import GQ2.Block.Module
-import GQ2.SectionSix
-import GQ2.HilbertLedger
-import GQ2.Transgression
-import GQ2.LocalLiftingDuality
-import GQ2.SectionSeven
-import GQ2.SectionSeven.Basic
-import GQ2.SectionSeven.Decorations
-import GQ2.SectionSeven.Prop74Step1
-import GQ2.SectionSeven.ModuleCore
-import GQ2.SectionSeven.Prop74
-import GQ2.SectionEight
-import GQ2.SectionEight.Fourier
-import GQ2.SectionEight.Covers
-import GQ2.SectionEight.ScalarCount
-import GQ2.SectionEight.Partition
-import GQ2.SectionEight.Recursion
-import GQ2.AffineTLift
-import GQ2.VCocycle
-import GQ2.RadicalEdge.Bridge
-import GQ2.Phase140.Obstruction
-import GQ2.VLiftCount
-import GQ2.KeystoneDelta
-import GQ2.KeystoneDelta.AtomCalculus
-import GQ2.KeystoneDelta.ThetaExtraction
-import GQ2.KeystoneDelta.AffineAssembly
-import GQ2.KeystoneDelta.Keystone
-import GQ2.GaussZ.Reduction
-import GQ2.GaussZ.Local
-import GQ2.Shapiro.Deepness
-import GQ2.Phase140.Assembly
-import GQ2.Prop89Close
-import GQ2.MStageCount
-import GQ2.MStageCountGammaA
-import GQ2.MStageCountGammaR
-import GQ2.SectionNine
-import GQ2.Block.Enrichment
-import GQ2.Block.HeadDat
-import GQ2.GaussZ.FinalD
-import GQ2.SourceData
-import GQ2.ThmFourTwo
-import GQ2.DeepPart
-import GQ2.DeepPart.QuadraticFp2
-import GQ2.DeepPart.MuTwoPolarDual
-import GQ2.DeepPart.Q0locLayer
-import GQ2.DeepPart.HermitianCount
-import GQ2.LocalKummer
-import GQ2.RegularSummand
-import GQ2.KappaNormalForm
-import GQ2.HomCounting
-import GQ2.UnitFiltration
-import GQ2.UnitFiltrationTop
-import GQ2.KummerFiltration
-import GQ2.AdmissibleCount
-import GQ2.DeepDuality
-import GQ2.DeepDualityK
-import GQ2.DeepCount
-import GQ2.UnramifiedNorm
-import GQ2.GaloisCosetNorm
-import GQ2.UnitNormIndex
-import GQ2.DimAssembly
-import GQ2.DimClose
-import GQ2.ResidueLift
-import GQ2.UnramifiedBridge
-import GQ2.CorestrictionCohomology
-import GQ2.OrbitVanish
-import GQ2.RegularIsometry
-import GQ2.OrbitDecomp
-import GQ2.Shapiro.Read
-import GQ2.VanishClose
-import GQ2.DetRamified
-import GQ2.PropOneOne
-import GQ2.ZtwoPowering
-import GQ2.FrattiniCriterion
-import GQ2.AnabelianBridge
-import GQ2.PropOneOneAssembly
-import GQ2.Shapiro.Ledger
-import GQ2.WordCohBridge
-import GQ2.RadicalEdge.GammaA
-import GQ2.SectionTen
-import GQ2.SectionTenSources
-import GQ2.PresentationLiteral
-import GQ2.RStage.GammaA
-import GQ2.CardH2GammaA
-import GQ2.Phase140.GammaA
-import GQ2.QuadraticAdjoin
-import GQ2.InvolutionVanish
-import GQ2.InvolutionSplice
-import GQ2.GaussZ.Final
-import GQ2.GaussZ.CoordGammaA
-import GQ2.IotaBridge
-import GQ2.IotaGammaA
-import GQ2.GaussZ.RelatorGammaA
-import GQ2.GaussZ.FinalGammaA
-import GQ2.GaussZ.GammaAD
-import GQ2.RamifiedPack
-import GQ2.UnramifiedQuadraticNorms
-import GQ2.UnitFiltrationCounts
+module
+
+public import GQ2.Vocabulary.Base
+public import GQ2.Vocabulary.QTwo
+public import GQ2.Vocabulary.Dyadic
+public import GQ2.Sanity
+public import GQ2.Words
+public import GQ2.Omega2
+public import GQ2.AppendixB
+public import GQ2.Zhat
+public import GQ2.DiscreteModule
+public import GQ2.Cohomology
+public import GQ2.CohomologyDevissage
+public import GQ2.CupProduct
+public import GQ2.CupSymmetry
+public import GQ2.FreeProfinite
+public import GQ2.ProfiniteQuotient
+public import GQ2.ProfinitePresentation
+public import GQ2.Tame
+public import GQ2.FiniteGroupLemmas
+public import GQ2.Subdirect
+public import GQ2.Reconstruction
+public import GQ2.Statement
+public import GQ2.GammaA
+public import GQ2.Foundations
+public import GQ2.Foundations.LiteratureInputs
+public import GQ2.Foundations.TauCetiInstance
+public import GQ2.Foundations.Interfaces
+public import GQ2.EulerCharacteristic
+public import GQ2.MaxProP
+public import GQ2.MaxProPCohomology
+public import GQ2.Demushkin
+public import GQ2.HilbertSymbol
+public import GQ2.DyadicSquares
+public import GQ2.HilbertSymbolDyadic
+public import GQ2.HilbertSymbolNecessity
+public import GQ2.HilbertSymbolSufficiency
+public import GQ2.HilbertSymbolDyadicClose
+public import GQ2.Kummer
+public import GQ2.Reciprocity
+public import GQ2.MuN
+public import GQ2.TateDuality
+public import GQ2.EvensKahn
+public import GQ2.KummerSurjectivity
+public import GQ2.Orientation
+public import GQ2.FinitelyGenerated
+public import GQ2.BoundaryFrame
+public import GQ2.TameQuotient
+public import GQ2.SectionThree
+public import GQ2.ProPAbelianization
+public import GQ2.Prop32
+public import GQ2.TameTwoQuotient
+public import GQ2.TameOrientationWitness
+public import GQ2.SectionThreeMarked
+public import GQ2.AdmissibleLimit
+public import GQ2.Prop23
+public import GQ2.FoxHeisenberg
+public import GQ2.FoxHeisenberg.Basic
+public import GQ2.FoxHeisenberg.Heisenberg
+public import GQ2.FoxHeisenberg.Traced
+public import GQ2.FoxHeisenberg.WildRow
+public import GQ2.FoxHeisenberg.HessianRow
+public import GQ2.Devissage
+public import GQ2.Devissage.Naturality
+public import GQ2.Devissage.ElemDualPack
+public import GQ2.Devissage.EvalPairings
+public import GQ2.Devissage.Chi1
+public import GQ2.Devissage.SelfDual
+public import GQ2.Devissage.LESCore
+public import GQ2.Devissage.LESExact
+public import GQ2.Devissage.LESMaster
+public import GQ2.Devissage.GeneratesBridge
+public import GQ2.QuadraticFp2
+public import GQ2.GaussCount
+public import GQ2.GaussSigns
+public import GQ2.GaussSignsRamified
+public import GQ2.TameSimple
+public import GQ2.Corestriction
+public import GQ2.OrbitData
+public import GQ2.Block.Module
+public import GQ2.SectionSix
+public import GQ2.HilbertLedger
+public import GQ2.Transgression
+public import GQ2.LocalLiftingDuality
+public import GQ2.SectionSeven
+public import GQ2.SectionSeven.Basic
+public import GQ2.SectionSeven.Decorations
+public import GQ2.SectionSeven.Prop74Step1
+public import GQ2.SectionSeven.ModuleCore
+public import GQ2.SectionSeven.Prop74
+public import GQ2.SectionEight
+public import GQ2.SectionEight.Fourier
+public import GQ2.SectionEight.Covers
+public import GQ2.SectionEight.ScalarCount
+public import GQ2.SectionEight.Partition
+public import GQ2.SectionEight.Recursion
+public import GQ2.AffineTLift
+public import GQ2.VCocycle
+public import GQ2.RadicalEdge.Bridge
+public import GQ2.Phase140.Obstruction
+public import GQ2.VLiftCount
+public import GQ2.KeystoneDelta
+public import GQ2.KeystoneDelta.AtomCalculus
+public import GQ2.KeystoneDelta.ThetaExtraction
+public import GQ2.KeystoneDelta.AffineAssembly
+public import GQ2.KeystoneDelta.Keystone
+public import GQ2.GaussZ.Reduction
+public import GQ2.GaussZ.Local
+public import GQ2.Shapiro.Deepness
+public import GQ2.Phase140.Assembly
+public import GQ2.Prop89Close
+public import GQ2.MStageCount
+public import GQ2.MStageCountGammaA
+public import GQ2.MStageCountGammaR
+public import GQ2.SectionNine
+public import GQ2.Block.Enrichment
+public import GQ2.Block.HeadDat
+public import GQ2.GaussZ.FinalD
+public import GQ2.SourceData
+public import GQ2.ThmFourTwo
+public import GQ2.DeepPart
+public import GQ2.DeepPart.QuadraticFp2
+public import GQ2.DeepPart.MuTwoPolarDual
+public import GQ2.DeepPart.Q0locLayer
+public import GQ2.DeepPart.HermitianCount
+public import GQ2.LocalKummer
+public import GQ2.RegularSummand
+public import GQ2.KappaNormalForm
+public import GQ2.HomCounting
+public import GQ2.UnitFiltration
+public import GQ2.UnitFiltrationTop
+public import GQ2.KummerFiltration
+public import GQ2.AdmissibleCount
+public import GQ2.DeepDuality
+public import GQ2.DeepDualityK
+public import GQ2.DeepCount
+public import GQ2.UnramifiedNorm
+public import GQ2.GaloisCosetNorm
+public import GQ2.UnitNormIndex
+public import GQ2.DimAssembly
+public import GQ2.DimClose
+public import GQ2.ResidueLift
+public import GQ2.UnramifiedBridge
+public import GQ2.CorestrictionCohomology
+public import GQ2.OrbitVanish
+public import GQ2.RegularIsometry
+public import GQ2.OrbitDecomp
+public import GQ2.Shapiro.Read
+public import GQ2.VanishClose
+public import GQ2.DetRamified
+public import GQ2.PropOneOne
+public import GQ2.ZtwoPowering
+public import GQ2.FrattiniCriterion
+public import GQ2.AnabelianBridge
+public import GQ2.PropOneOneAssembly
+public import GQ2.Shapiro.Ledger
+public import GQ2.WordCohBridge
+public import GQ2.RadicalEdge.GammaA
+public import GQ2.SectionTen
+public import GQ2.SectionTenSources
+public import GQ2.PresentationLiteral
+public import GQ2.RStage.GammaA
+public import GQ2.CardH2GammaA
+public import GQ2.Phase140.GammaA
+public import GQ2.QuadraticAdjoin
+public import GQ2.InvolutionVanish
+public import GQ2.InvolutionSplice
+public import GQ2.GaussZ.Final
+public import GQ2.GaussZ.CoordGammaA
+public import GQ2.IotaBridge
+public import GQ2.IotaGammaA
+public import GQ2.GaussZ.RelatorGammaA
+public import GQ2.GaussZ.FinalGammaA
+public import GQ2.GaussZ.GammaAD
+public import GQ2.RamifiedPack
+public import GQ2.UnramifiedQuadraticNorms
+public import GQ2.UnitFiltrationCounts
 -- Roe-candidate verification (GQ2/Roe/, see docs/orchestration/roe-verification-plan.md)
-import GQ2.Roe.Words
-import GQ2.Roe.GammaR
-import GQ2.Roe.AdmissibleLimit
-import GQ2.Roe.Tame
-import GQ2.Roe.Prop23
-import GQ2.Roe.Stokes
-import GQ2.Roe.OrientationRoot
-import GQ2.Roe.Sanity
-import GQ2.Roe.DRPresentation
-import GQ2.Roe.DRAbelianization
-import GQ2.Roe.CrossedDerivation
-import GQ2.Roe.DRWordCoh
-import GQ2.Roe.DRDemushkin
-import GQ2.Roe.MarkedMatching
-import GQ2.Roe.MarkedPro2
-import GQ2.Roe.MaxPro2Bridge
-import GQ2.Roe.FoxBasic
-import GQ2.Roe.WildRow
-import GQ2.Roe.NormalForms
-import GQ2.Roe.Hessian
-import GQ2.Roe.ChiR
-import GQ2.Roe.Labute.TwoCentralTower
-import GQ2.Roe.Labute.Levelwise
-import GQ2.Roe.Labute.SpanFoundation
-import GQ2.Roe.Labute.GradedLie.SpanIdentities
-import GQ2.Roe.Labute.GradedLie.SpanStep
-import GQ2.Roe.Labute.GradedLie.SpanBase
-import GQ2.Roe.Labute.GradedLie.SpanAssembly
-import GQ2.Roe.Labute.GradedLie.Magnus
-import GQ2.Roe.Labute.StageLemma.Congruence
-import GQ2.Roe.Labute.StageLemma.Defect
-import GQ2.Roe.Labute.StageLemma.DigitToolkit
-import GQ2.Roe.Labute.StageLemma.CrossedDerivation
-import GQ2.Roe.Labute.StageLemma.StageOne
-import GQ2.Roe.Labute.StageLemma.StageTwo
-import GQ2.Roe.Labute.StageLemma
-import GQ2.Roe.Labute.Assembly
-import GQ2.Roe.Gauss
-import GQ2.Roe.TrivialSelfDual
-import GQ2.Roe.Devissage.TracedRows
-import GQ2.Roe.Devissage.Naturality
-import GQ2.Roe.Devissage.EvalPairings
-import GQ2.Roe.Devissage.Chi1
-import GQ2.Roe.Devissage.SelfDual
-import GQ2.Roe.Devissage.LESCore
-import GQ2.Roe.Devissage.LESExact
-import GQ2.Roe.Devissage.LESMaster
-import GQ2.Roe.Devissage.GeneratesBridge
-import GQ2.Roe.Devissage
-import GQ2.Roe.DevissageInduction
-import GQ2.Roe.DualityAssembly
-import GQ2.Roe.Supply
-import GQ2.RStage.GammaR
-import GQ2.WordCohBridgeR
-import GQ2.Roe.CorrectionR
-import GQ2.Roe.CoverLiftR
-import GQ2.WordCoh2R
-import GQ2.MixedBObsR
-import GQ2.IotaGammaR
-import GQ2.LedgerGammaR
-import GQ2.HalfTorsorGammaR
-import GQ2.Phase140.GammaR
-import GQ2.GaussZ.KappaR
-import GQ2.GaussZ.RelatorGammaR
-import GQ2.GaussZ.CoordGammaR
-import GQ2.GaussZ.GammaRD
-import GQ2.Roe.Main
+public import GQ2.Roe.Words
+public import GQ2.Roe.GammaR
+public import GQ2.Roe.AdmissibleLimit
+public import GQ2.Roe.Tame
+public import GQ2.Roe.Prop23
+public import GQ2.Roe.Stokes
+public import GQ2.Roe.OrientationRoot
+public import GQ2.Roe.Sanity
+public import GQ2.Roe.DRPresentation
+public import GQ2.Roe.DRAbelianization
+public import GQ2.Roe.CrossedDerivation
+public import GQ2.Roe.DRWordCoh
+public import GQ2.Roe.DRDemushkin
+public import GQ2.Roe.MarkedMatching
+public import GQ2.Roe.MarkedPro2
+public import GQ2.Roe.MaxPro2Bridge
+public import GQ2.Roe.FoxBasic
+public import GQ2.Roe.WildRow
+public import GQ2.Roe.NormalForms
+public import GQ2.Roe.Hessian
+public import GQ2.Roe.ChiR
+public import GQ2.Roe.Labute.TwoCentralTower
+public import GQ2.Roe.Labute.Levelwise
+public import GQ2.Roe.Labute.SpanFoundation
+public import GQ2.Roe.Labute.GradedLie.SpanIdentities
+public import GQ2.Roe.Labute.GradedLie.SpanStep
+public import GQ2.Roe.Labute.GradedLie.SpanBase
+public import GQ2.Roe.Labute.GradedLie.SpanAssembly
+public import GQ2.Roe.Labute.GradedLie.Magnus
+public import GQ2.Roe.Labute.StageLemma.Congruence
+public import GQ2.Roe.Labute.StageLemma.Defect
+public import GQ2.Roe.Labute.StageLemma.DigitToolkit
+public import GQ2.Roe.Labute.StageLemma.CrossedDerivation
+public import GQ2.Roe.Labute.StageLemma.StageOne
+public import GQ2.Roe.Labute.StageLemma.StageTwo
+public import GQ2.Roe.Labute.StageLemma
+public import GQ2.Roe.Labute.Assembly
+public import GQ2.Roe.Gauss
+public import GQ2.Roe.TrivialSelfDual
+public import GQ2.Roe.Devissage.TracedRows
+public import GQ2.Roe.Devissage.Naturality
+public import GQ2.Roe.Devissage.EvalPairings
+public import GQ2.Roe.Devissage.Chi1
+public import GQ2.Roe.Devissage.SelfDual
+public import GQ2.Roe.Devissage.LESCore
+public import GQ2.Roe.Devissage.LESExact
+public import GQ2.Roe.Devissage.LESMaster
+public import GQ2.Roe.Devissage.GeneratesBridge
+public import GQ2.Roe.Devissage
+public import GQ2.Roe.DevissageInduction
+public import GQ2.Roe.DualityAssembly
+public import GQ2.Roe.Supply
+public import GQ2.RStage.GammaR
+public import GQ2.WordCohBridgeR
+public import GQ2.Roe.CorrectionR
+public import GQ2.Roe.CoverLiftR
+public import GQ2.WordCoh2R
+public import GQ2.MixedBObsR
+public import GQ2.IotaGammaR
+public import GQ2.LedgerGammaR
+public import GQ2.HalfTorsorGammaR
+public import GQ2.Phase140.GammaR
+public import GQ2.GaussZ.KappaR
+public import GQ2.GaussZ.RelatorGammaR
+public import GQ2.GaussZ.CoordGammaR
+public import GQ2.GaussZ.GammaRD
+public import GQ2.Roe.Main
 
 -- Dyadic campaign (general 2-adic fields) — see docs/dyadic/
-import GQ2.Dyadic.Word.Blocks
-import GQ2.Dyadic.Word.Syntax
-import GQ2.Dyadic.Word.Eval
-import GQ2.Dyadic.Word.WordCoh
-import GQ2.Dyadic.Word.Fox
-import GQ2.Dyadic.Word.FoxCert
-import GQ2.Dyadic.Word.Stokes
-import GQ2.Dyadic.Word.StokesDual
-import GQ2.Dyadic.Word.Hessian
-import GQ2.Dyadic.Word.Phase
-import GQ2.Dyadic.Word.NpcBridge
-import GQ2.Dyadic.Certificates.MpcJet
-import GQ2.Dyadic.Word.Export
-import GQ2.Dyadic.Branches
-import GQ2.Dyadic.Words.Alphabet
-import GQ2.Dyadic.Words.N0
-import GQ2.Dyadic.Words.Npc
-import GQ2.Dyadic.Words.M0
-import GQ2.Dyadic.Words.L
-import GQ2.Dyadic.Words.Mpc
-import GQ2.Dyadic.SelectedWords
-import GQ2.Dyadic.SelectedEta
-import GQ2.Dyadic.SemanticSelected
-import GQ2.Dyadic.FieldBranchSelector
-import GQ2.Dyadic.RamifiedI
-import GQ2.Dyadic.Certificates.N0Fox
-import GQ2.Dyadic.Certificates.N0
-import GQ2.Dyadic.Certificates.LFox
-import GQ2.Dyadic.Certificates.M0Fox
-import GQ2.Dyadic.Certificates.NpcFox
-import GQ2.Dyadic.Certificates.MpcFox
-import GQ2.Dyadic.Certificates.FoxDeltaRows
-import GQ2.Dyadic.Certificates.M0
-import GQ2.Dyadic.Certificates.L
-import GQ2.Dyadic.Certificates.Npc
-import GQ2.Dyadic.Certificates.M0Assembly
-import GQ2.Dyadic.Certificates.M0Ramified
-import GQ2.Dyadic.Certificates.Mpc
-import GQ2.Dyadic.Certificates.MpcStokes
-import GQ2.Dyadic.FieldData
-import GQ2.Dyadic.FieldDataEven
-import GQ2.Dyadic.CertificateMain
-import GQ2.Dyadic.SourceDataRN
-import GQ2.Dyadic.Count.Spike
-import GQ2.Dyadic.Count.Routine
-import GQ2.Dyadic.Count.ProTwo
-import GQ2.Dyadic.Count.Wild
-import GQ2.Dyadic.Count.WildDischarge
-import GQ2.Dyadic.Count.Compare
-import GQ2.Dyadic.Count.RStage
-import GQ2.Dyadic.Count.LocalDuality
-import GQ2.Dyadic.Count.Presentation
-import GQ2.Dyadic.Count.Resolve
-import GQ2.Dyadic.Count.Frozen
-import GQ2.Dyadic.Count.Scalar
-import GQ2.Dyadic.Count.HTwo
-import GQ2.Dyadic.Count.HTwoModule
-import GQ2.Dyadic.Count.HTwoModuleGlobal
-import GQ2.Dyadic.Count.HTwoModuleNaturality
-import GQ2.Dyadic.Count.HTwoModuleHeisenberg
-import GQ2.Dyadic.Count.HTwoModuleMixed
-import GQ2.Dyadic.Count.HTwoModuleReflection
-import GQ2.Dyadic.Count.HTwoModuleAssembly
-import GQ2.Dyadic.Count.HTwoModuleFlexible
-import GQ2.Dyadic.Count.HTwoModuleEquiv
-import GQ2.Dyadic.Instances.KSupply
-import GQ2.Dyadic.Instances.KAnalytic
-import GQ2.Dyadic.Instances.KExactLifting
-import GQ2.Dyadic.Instances.KExactLiftingVar
-import GQ2.Dyadic.Instances.KExactLiftingGalK
-import GQ2.Dyadic.Instances.QTwo
-import GQ2.Dyadic.Instances.NpcCore
-import GQ2.Dyadic.Instances.Cores
-import GQ2.Dyadic.Instances.MpcCoreUnit
-import GQ2.Dyadic.Instances.Sqrt2
-import GQ2.Dyadic.Instances.Sqrt5
-import GQ2.Dyadic.Instances.Sqrt10
-import GQ2.Dyadic.Instances.SqrtNeg2
-import GQ2.Dyadic.Instances.N0Exact
-import GQ2.Dyadic.Instances.LExact
-import GQ2.Dyadic.Instances.M0Exact
-import GQ2.Dyadic.Instances.NpcExact
-import GQ2.Dyadic.Instances.MpcExact
-import GQ2.Dyadic.Instances.Fields
-import GQ2.Dyadic.ResidueNormBridge
-import GQ2.Dyadic.ResidueLocalFieldBridge
-import GQ2.Dyadic.RamificationInertiaBridge
-import GQ2.Dyadic.Instances.SqrtNeg10
-import GQ2.Dyadic.LiftingDualityG
-import GQ2.Dyadic.Instances.LSourceComparison
-import GQ2.Dyadic.Instances.LSourceComparisonCard
-import GQ2.Dyadic.Instances.LFlexibleH2
-import GQ2.Dyadic.Instances.LFlexibleH2Naturality
-import GQ2.Dyadic.Instances.LWordDelta
-import GQ2.Dyadic.Instances.LWordExact
-import GQ2.Dyadic.Instances.LDeltaComparison
-import GQ2.Dyadic.Instances.LH2ComparisonDevissage
-import GQ2.Dyadic.Instances.GammaLH2RightExact
-import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
-import GQ2.Dyadic.Instances.LComparisonSquares
-import GQ2.Dyadic.Instances.LSourceEulerCard
-import GQ2.Dyadic.Instances.LSourceDualityAdapter
-import GQ2.Dyadic.Instances.LSourceComposition
-import GQ2.Dyadic.Instances.LScalarTrace
-import GQ2.Dyadic.Instances.GammaLUniversalFox
-import GQ2.Dyadic.Instances.LTrivialTargetFox
-import GQ2.Dyadic.Instances.LHeisenbergResolver
-import GQ2.Dyadic.Instances.LUniformHeisenbergResolver
-import GQ2.Dyadic.Instances.LRoeStokesBridge
-import GQ2.Dyadic.Instances.LRoeStokesDuality
-import GQ2.Dyadic.Instances.LEvenQStokes
-import GQ2.Dyadic.Instances.LRamifiedHessian
-import GQ2.Dyadic.Instances.LRamifiedStokes
-import GQ2.Dyadic.Instances.GammaLActionImage
-import GQ2.Dyadic.Instances.GammaLSimpleSource
-import GQ2.Dyadic.Instances.GammaLH2Surjectivity
-import GQ2.Dyadic.Instances.GammaLSimpleDualReduction
-import GQ2.Dyadic.Instances.GammaLSimpleDualSurjectivity
-import GQ2.Dyadic.Count.HTwoModuleAsphericity
-import GQ2.Dyadic.Count.HTwoRelationModule
-import GQ2.Dyadic.Count.HTwoRelationModuleCokernel
-import GQ2.Dyadic.Count.HTwoRelationModuleCokernelCounterexample
-import GQ2.Dyadic.Count.HTwoRelationModuleGlobal
-import GQ2.Dyadic.Count.HTwoRelationModuleRefined
-import GQ2.Dyadic.Count.HTwoRelationModuleVectorwise
-import GQ2.Dyadic.Count.HTwoRelationModuleInverse
-import GQ2.Dyadic.Count.HTwoRelationBasis
-import GQ2.Dyadic.Count.HTwoStronglyFree
-import GQ2.Dyadic.Count.HTwoRelationFox
-import GQ2.Dyadic.Count.HTwoFoxStronglyFree
-import GQ2.Dyadic.Instances.GammaLRelatorRealization
-import GQ2.Dyadic.Instances.GammaLRelatorRealizationQTwo
-import GQ2.Dyadic.Instances.GammaLTateDirect
-import GQ2.Dyadic.Instances.GammaLTateProviderCore
-import GQ2.Dyadic.Instances.GammaLTateRightExact
-import GQ2.Dyadic.Instances.GammaLScalarH2Surjectivity
-import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
-import GQ2.Dyadic.Instances.GammaLActionImageDevissage
-import GQ2.Dyadic.Instances.GammaLAnalyticLeaves
-import GQ2.Dyadic.Instances.GammaLDeterminantBridge
-import GQ2.Dyadic.Instances.GammaLUnramifiedPhase
-import GQ2.Dyadic.Instances.GammaLGraphHessian
-import GQ2.Dyadic.Instances.GammaLGraphNormalForm
-import GQ2.Dyadic.Instances.GammaLDeterminantUnramified
-import GQ2.Dyadic.Instances.GammaLDeterminantRamified
-import GQ2.Dyadic.Instances.GammaLRamifiedPhase
-import GQ2.Dyadic.Instances.GammaLRamifiedGraphPhase
-import GQ2.Dyadic.Instances.GammaLRelationModuleResolver
-import GQ2.Dyadic.Instances.GammaLRelationModuleGlobal
-import GQ2.Dyadic.Instances.GammaLRelationModuleRefined
-import GQ2.Dyadic.Instances.GammaLRelationBasis
-import GQ2.Dyadic.Instances.GammaLStronglyFree
-import GQ2.Dyadic.Count.H2SplitRightExact
-import GQ2.Dyadic.Count.H2SylowTransfer
-import GQ2.Dyadic.Count.H2MaxProTwoTransport
-import GQ2.Dyadic.Count.MaxProTwoSubgroupCriterion
-import GQ2.Dyadic.Count.H2MaxProTwoInflationCriterion
-import GQ2.Dyadic.Count.H2ProTwoScalarCDTwo
-import GQ2.Dyadic.Count.H3OneRelatorAsphericity
-import GQ2.Dyadic.Count.H3FiniteLevelFoxBoundary
-import GQ2.Dyadic.Count.ContinuousCochainFiniteLevel
-import GQ2.Dyadic.Count.CompletedModTwoGroupAlgebra
-import GQ2.Dyadic.Count.CompletedModTwoFoxBoundary
-import GQ2.Dyadic.Count.CompletedRankOneFox
-import GQ2.Dyadic.Count.H3FiniteBarFoxAssembly
-import GQ2.Dyadic.Count.H3FiniteBarFoxComparison
-import GQ2.Dyadic.Count.H3FiniteBarFoxReverse
-import GQ2.Dyadic.Count.H3SectionRefinementCoordinates
-import GQ2.Dyadic.Count.H3FiniteBarFoxChainHomotopy
-import GQ2.Dyadic.Count.H3FiniteBarFoxAdjoint
-import GQ2.Dyadic.Count.H3UniversalRelationLift
-import GQ2.Dyadic.Count.H3SqEventualRelationGeneration
-import GQ2.Dyadic.Count.H3FiniteUniversalDegreeThreeComparison
-import GQ2.Dyadic.Count.H3SqUnconditionalDegreeThree
-import GQ2.Dyadic.Count.H3SqCofinalTransitionDetector
-import GQ2.Dyadic.Count.H3SqCofinalTransitionNoGo
-import GQ2.Dyadic.Count.H3RelationCharacterTransition
-import GQ2.Dyadic.Count.H3CorrectedCocycleFiber
-import GQ2.Dyadic.Count.H3CompatibleFoxInjectivity
-import GQ2.Dyadic.Count.H3AugmentationFiltration
-import GQ2.Dyadic.Count.H3FiniteStronglyFreeNoGo
-import GQ2.Dyadic.Count.H3CompletedFoxReduction
-import GQ2.Dyadic.Count.H3AugmentationSeparation
-import GQ2.Dyadic.Count.FiniteTwoGroupAugmentationNilpotence
-import GQ2.Dyadic.Count.H3SqRowInitialForms
-import GQ2.Dyadic.Count.H3FoxMagnusJet
-import GQ2.Dyadic.Count.H3SqQuadraticPBW
-import GQ2.Dyadic.Count.H3SqQuadraticDiamond
-import GQ2.Dyadic.Count.H3CompletedMagnusGradedBridge
-import GQ2.Dyadic.Count.H3CompletedAugmentationGenerators
-import GQ2.Dyadic.Count.H3CompletedAugmentationPowers
-import GQ2.Dyadic.Count.H3CompletedMagnusKernelIdentity
-import GQ2.Dyadic.Count.H3CompletedQuadraticRelation
-import GQ2.Dyadic.Count.H3CompletedMagnusPropagation
-import GQ2.Dyadic.Count.H3SqRelationReconstructionTransport
-import GQ2.Dyadic.Count.H3CompletedCubicObstruction
-import GQ2.Dyadic.Count.H3CompletedCubicAlgebraDetector
-import GQ2.Dyadic.Count.H3CompletedCubicPBWColumnSound
-import GQ2.Dyadic.Count.H3CompletedCubicFiniteOperator
-import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeThree
-import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeOneReverse
-import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeTwoReverse
-import GQ2.Dyadic.Count.H3SqAdjointReconstructionDefect
-import GQ2.Dyadic.Count.H3SqReconstructionFiniteDetector
-import GQ2.Dyadic.Count.H3SqReconstructionCoordinateDetector
-import GQ2.Dyadic.Count.H3SqReconstructionJointLift
-import GQ2.Dyadic.Count.H3SqReconstructionJointLiftObstruction
-import GQ2.Dyadic.Count.H3SqReconstructionJointLiftScalarCertificate
-import GQ2.Dyadic.Count.H3SqFiniteResidualCapstone
-import GQ2.Dyadic.Count.H3SqReconstructionJointLiftCapstone
-import GQ2.Dyadic.Instances.GammaLSylowRightExact
-import GQ2.Dyadic.Count.DemushkinCDTwoCounterexample
-import GQ2.Dyadic.Count.DemushkinEpimorphismRigidity
-import GQ2.Dyadic.Instances.GammaLSylowPreimageDevissage
-import GQ2.Dyadic.Instances.GammaLDirectAsphericity
-import GQ2.Dyadic.Instances.GammaLImageAsphericity
-import GQ2.Dyadic.Instances.GammaLDirectRegression
-import GQ2.Dyadic.Instances.GammaLDualityBoundary
-import GQ2.Dyadic.Instances.GammaLEulerH2Surjectivity
-import GQ2.Dyadic.Instances.GammaLRealizationRoute
-import GQ2.Dyadic.Instances.GammaLReconstruction
-import GQ2.Dyadic.Instances.GammaLSylowPreimageProTwo
-import GQ2.Dyadic.Instances.GammaLSylowPreimageSchreier
-import GQ2.Dyadic.Instances.GammaLSylowPreimageBurnside
-import GQ2.Dyadic.Instances.GammaLSylowPreimageInflationCriterion
-import GQ2.Dyadic.Instances.GammaLSylowPreimageInflationKernel
-import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
-import GQ2.Dyadic.Instances.GalKMaxProTwoOpenDescent
-import GQ2.Dyadic.Count.H3SqTateDualityCapstone
-import GQ2.Dyadic.Count.H3SqTateDualityVariableCoreCapstone
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFixedCoreCounterexample
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFinite
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
-import GQ2.Dyadic.Instances.GammaLFieldPresentationRightExact
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageHandles
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteForwardSpanAudit
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSpan
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCharacterBoundary
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpan
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpanStep
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpanObstruction
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgression
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHigherTransgression
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCyclotomicBockstein
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgressionAtoms
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteSharpInflationKernelBoundary
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteElementaryH2
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHilbertTail
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRealizationCore
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldVariableCoreRigidity
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldVariableCoreTate
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldKernelDescent
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCoreRankOne
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageRankOne
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeSeed
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeTransgression
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeBase
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageRegression
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStage
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCharacterRefinementObstruction
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStageOne
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStageTwo
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteForwardCapstone
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteKummerArtinRecon
-import GQ2.Dyadic.Instances.GammaLSylowPreimagePivotNu
-import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkedFrame
-import GQ2.Dyadic.Instances.GammaLUnramifiedHilbertValue
-import GQ2.Dyadic.Instances.GammaLNuKummerIdentification
-import GQ2.Dyadic.Instances.GammaLSylowPreimageRealizationBypass
-import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkingAudit
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionals
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteKernelAdaptedSupply
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionalsModel
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDigitFlip
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDigitFlipNeutral
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDigitFlipDamage
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDerivationCocycle
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSquareNeutral
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageKummerCocycle
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageKummerParity
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCubicNeutral
-import GQ2.Dyadic.Instances.GammaLDeterminantHeadPhase
-import GQ2.Dyadic.Instances.GammaLDeterminantUnramifiedData
-import GQ2.Dyadic.Instances.GammaLDeterminantRamifiedData
-import GQ2.Dyadic.Instances.GammaLDeterminantResidue
-import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
-import GQ2.Dyadic.Instances.CandidateEquivGalKRN
-import GQ2.Dyadic.Instances.OddDegreeFieldWitness
-import GQ2.Dyadic.Instances.NpcJetGeneral
-import GQ2.Dyadic.Instances.MpcJetGeneral
-import GQ2.Dyadic.Instances.GammaRActionImage
-import GQ2.Dyadic.Instances.EvenHandleCoordinates
-import GQ2.Dyadic.Instances.N0M0UniformHeisenbergResolver
-import GQ2.Dyadic.Instances.N0M0PushedHsimp
-import GQ2.Dyadic.Instances.N0ActionImageDevissage
-import GQ2.Dyadic.Instances.M0ActionImageDevissage
-import GQ2.Dyadic.Instances.NpcActionImageDevissage
-import GQ2.Dyadic.Instances.MpcActionImageDevissage
-import GQ2.Dyadic.Instances.N0RamifiedStokes
-import GQ2.Dyadic.Instances.N0M0UnramifiedStokes
-import GQ2.Dyadic.Instances.N0M0ScalarStokes
-import GQ2.Dyadic.Instances.N0M0CompactBranches
-import GQ2.Dyadic.Instances.M0RamifiedStokes
-import GQ2.Dyadic.Instances.M0RamifiedBranch
-import GQ2.Dyadic.Instances.EvenHeisPure
-import GQ2.Dyadic.Instances.EvenMRamifiedRow
-import GQ2.Dyadic.Instances.EvenMRamifiedPairing
-import GQ2.Dyadic.Instances.EvenTwistedNormalStokes
-import GQ2.Dyadic.Instances.NpcTwoEntryRamifiedRow
-import GQ2.Dyadic.Instances.NpcRamifiedBranch
-import GQ2.Dyadic.Instances.NpcRamifiedRow
-import GQ2.Dyadic.Instances.NpcRamifiedPairing
-import GQ2.Dyadic.Instances.EvenPhiNormalStokes
-import GQ2.Dyadic.Instances.NpcUnramifiedProcyclic
-import GQ2.Dyadic.Instances.NpcUnramifiedPairing
-import GQ2.Dyadic.Instances.NpcUnramifiedBranch
-import GQ2.Dyadic.Instances.NpcScalarRow
-import GQ2.Dyadic.Instances.EvenScalarSeparation
-import GQ2.Dyadic.Instances.NpcUnramifiedScalar
-import GQ2.Dyadic.Instances.MpcUnramifiedBranch
-import GQ2.Dyadic.Instances.MpcPairings
-import GQ2.Dyadic.Instances.MpcRamifiedPairing
-import GQ2.Dyadic.Instances.MpcRamifiedRow
-import GQ2.Dyadic.Instances.EvenForwardRouteSkeleton
-import GQ2.Dyadic.Instances.EvenDemushkinQ
-import GQ2.Dyadic.Instances.EvenModelH2
-import GQ2.Dyadic.Instances.EvenModelDemushkin
-import GQ2.Dyadic.Instances.EvenModelCupForm
-import GQ2.Dyadic.Instances.EvenNLabWitness
-import GQ2.Dyadic.Instances.GammaLSylowPreimageArithmeticResidual
-import GQ2.Dyadic.GammaRHom
-import GQ2.Dyadic.SourceTransport
-import GQ2.Dyadic.Count.Lifts
-import GQ2.Dyadic.Count.Variation
-import GQ2.Dyadic.Count.Separation
-import GQ2.Dyadic.GaussZ.FinalDK
-import GQ2.Dyadic.Count.Separating
-import GQ2.Dyadic.Count.Marking
-import GQ2.Dyadic.TameQuotientK
-import GQ2.Dyadic.TameBoundary
-import GQ2.Dyadic.MarkedCore.Cores
-import GQ2.Dyadic.MarkedCore.HandleMix
-import GQ2.Dyadic.MarkedCore.HandleMixEquiv
-import GQ2.Dyadic.MarkedCore.HandleMixFrame
-import GQ2.Dyadic.MarkedCore.HandleMixClear
-import GQ2.Dyadic.MarkedCore.HandleMixInst
-import GQ2.Dyadic.MarkedCore.CoreMix
-import GQ2.Dyadic.MarkedCore.ClearWide
-import GQ2.Dyadic.MarkedCore.Variance
-import GQ2.Dyadic.MarkedCore.CoreMixM
-import GQ2.Dyadic.MarkedCore.MScaling
-import GQ2.Dyadic.MarkedCore.MScalingHandles
-import GQ2.Dyadic.MarkedCore.M
-import GQ2.Dyadic.MarkedCore.N
-import GQ2.Dyadic.MarkedCore.MFrame
-import GQ2.Dyadic.MarkedCore.MFrameExists
-import GQ2.Dyadic.MarkedCore.NFrameExists
-import GQ2.Dyadic.MarkedCore.MFrameApi
-import GQ2.Dyadic.MarkedCore.NFrameAlphaOne
-import GQ2.Dyadic.MarkedCore.CoVDischarge
-import GQ2.Dyadic.MarkedCore.Certificate
-import GQ2.Dyadic.MarkedCore.CompactCoV
-import GQ2.Dyadic.MarkedMaxProTwo
-import GQ2.Dyadic.CyclotomicKummerBridge
-import GQ2.Dyadic.CyclotomicKummerBridgeModEight
-import GQ2.Dyadic.ProTwoReciprocity
-import GQ2.Dyadic.FiniteTwoLocalReciprocity
-import GQ2.Dyadic.FiniteTwoLocalReciprocityKummer
-import GQ2.Dyadic.FiniteTwoLocalReciprocityTateKummer
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummer
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherMuNDual
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummerExact
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherHilbert90
-import GQ2.Dyadic.PrincipalUnitTorsion
-import GQ2.Dyadic.PrincipalUnitCompletion
-import GQ2.Dyadic.DepthPower
-import GQ2.Dyadic.DemushkinQRamifiedI
-import GQ2.Dyadic.Instances.GammaLSylowPreimageDemushkinQSupply
-import GQ2.Dyadic.OddDegreeRamifiedI
-import GQ2.Dyadic.MultiplicativeDecomposition
-import GQ2.ProPCompletionFunctor
-import GQ2.ProPCompletionOddIndex
-import GQ2.Dyadic.ProTwoCompletionDecomposition
-import GQ2.Dyadic.RamifiedPackPow
-import GQ2.Dyadic.RamifiedCountPow
-import GQ2.Dyadic.MaxProTwoCohomology
-import GQ2.Dyadic.MarkedRecipBundle
-import GQ2.Dyadic.OrientedTameBundle
-import GQ2.Dyadic.Recursion.Frame
-import GQ2.Dyadic.Recursion.Numerics
-import GQ2.Dyadic.Recursion.Covers
-import GQ2.Dyadic.Recursion.Partition
-import GQ2.Dyadic.Recursion.Recursion
-import GQ2.Dyadic.Recursion.InputsRN
-import GQ2.Dyadic.Recursion.Block
-import GQ2.Dyadic.Recursion.PropSevenFour
-import GQ2.Dyadic.Recursion.BlockFormFields
-import GQ2.Dyadic.Recursion.BlockEnrichment
-import GQ2.Dyadic.Recursion.BlockHeadDat
-import GQ2.Dyadic.Recursion.Kappa
-import GQ2.Dyadic.Recursion.Terminal
-import GQ2.Dyadic.Recursion.Induction
-import GQ2.Dyadic.Recursion.MStageCount
-import GQ2.Dyadic.Recursion.MasterCount
-import GQ2.Dyadic.Recursion.Bridge
-import GQ2.Dyadic.Recursion.RStage
-import GQ2.Dyadic.Recursion.BlockRStage
-import GQ2.Dyadic.Recursion.Splice
-import GQ2.Dyadic.Recursion.Phase140
-import GQ2.Dyadic.Recursion.Phase140Assembly
-import GQ2.Dyadic.Recursion.Prop89Close
-import GQ2.Dyadic.Recursion.ClosedRN
-import GQ2.Dyadic.SourceDataN
-import GQ2.Dyadic.ThmFourTwoN
-import GQ2.Dyadic.ThmFourTwoRN
-import GQ2.Dyadic.CertificateSupplyRN
-import GQ2.Dyadic.CertificateSupplyFamilyRN
-import GQ2.Dyadic.Instances.MpcSelectedScalar
-import GQ2.Dyadic.Instances.MpcSelectedRamified
-import GQ2.Dyadic.Parameters
-import GQ2.Dyadic.FinitelyGeneratedK
-import GQ2.Dyadic.Projectivity
-import GQ2.Dyadic.LocalGauss.EulerShapiro
-import GQ2.Dyadic.LocalGauss.Q0
-import GQ2.Dyadic.LocalGauss.PairingK
-import GQ2.Dyadic.LocalGauss.Unramified
-import GQ2.Dyadic.LocalGauss.DeepPackage
-import GQ2.Dyadic.LocalGauss.OrbitVanishK
-import GQ2.Dyadic.LocalGauss.ReadPerOrbitK
-import GQ2.Dyadic.LocalGauss.InvolutionSpliceK
-import GQ2.Dyadic.LocalGauss.VanishCloseK
-import GQ2.Dyadic.LocalGauss.Ramified
-import GQ2.Dyadic.LocalGauss.Main
-import GQ2.Dyadic.SqCore.Cores
-import GQ2.Dyadic.SqCore.InitialForm
-import GQ2.Dyadic.SqCore.Rank3
-import GQ2.Dyadic.SqCore.PivotLemma
-import GQ2.Dyadic.SqCore.Certificate
-import GQ2.Dyadic.SqCore.HandleMixFixesCore
-import GQ2.Dyadic.SqCore.EichlerReduction
-import GQ2.Dyadic.SqCore.EichlerSeeds
-import GQ2.Dyadic.SqCore.ChiFreeClearing
-import GQ2.Dyadic.SqCore.NuSeeds
-import GQ2.Dyadic.SqCore.NuSeedWide
-import GQ2.Dyadic.SqCore.JointClearing
-import GQ2.Dyadic.SqCore.PivotCoreMoves
-import GQ2.Dyadic.SqCore.PivotUnitizer
-import GQ2.Dyadic.SqCore.PivotSeedTransport
-import GQ2.Dyadic.SqCore.PivotClimb
-import GQ2.Dyadic.SqCore.PivotSeedD0
-import GQ2.Dyadic.SqCore.HandleEichler
-import GQ2.Dyadic.SqCore.DsqDemushkin
-import GQ2.Dyadic.SqCore.LamFrames
-import GQ2.Dyadic.SqCore.UVFrames
-import GQ2.Dyadic.SqCore.ArbFrames
-import GQ2.Dyadic.SqCore.CommFrames
-import GQ2.Dyadic.SqCore.EichRefutation
-import GQ2.Dyadic.SqCore.GradedTwo
-import GQ2.Dyadic.SqCore.GradedThree
-import GQ2.Dyadic.SqCore.GradedSelect
-import GQ2.Dyadic.SqCore.GradedContain
-import GQ2.Dyadic.SqCore.GradedSigma
-import GQ2.Dyadic.SqCore.GradedVanish
-import GQ2.Dyadic.SqCore.GradedFour
-import GQ2.Dyadic.SqCore.GradedLift
-import GQ2.Dyadic.SqCore.GradedContainFour
-import GQ2.Dyadic.SqCore.GradedGammaTwo
-import GQ2.Dyadic.SqCore.GradedObstructionPlus
-import GQ2.Dyadic.SqCore.GradedSigmaFour
-import GQ2.Dyadic.SqCore.GradedFourHom
-import GQ2.Dyadic.SqCore.GradedFourRow
-import GQ2.Dyadic.SqCore.GradedFourMirror
-import GQ2.Dyadic.SqCore.GradedLatticeWide
-import GQ2.Dyadic.SqCore.GradedFourCleared
-import GQ2.Dyadic.SqCore.GradedFourTwoLive
-import GQ2.Dyadic.SqCore.GradedFrameNecessity
-import GQ2.Dyadic.SqCore.GradedFourSharp
-import GQ2.Dyadic.SqCore.GradedFive
-import GQ2.Dyadic.SqCore.GradedFiveDefect
-import GQ2.Dyadic.SqCore.GradedSigmaFive
-import GQ2.Dyadic.SqCore.GradedFiveBlind
-import GQ2.Dyadic.SqCore.GradedFiveForce
-import GQ2.Dyadic.SqCore.GradedFiveFrame
-import GQ2.Dyadic.SqCore.GradedFiveNecessity
-import GQ2.Dyadic.SqCore.GradedFiveStageFour
-import GQ2.Dyadic.SqCore.GradedBlockRead
-import GQ2.Dyadic.SqCore.GradedStageFrame
-import GQ2.Dyadic.SqCore.GradedFiveGammaTwo
-import GQ2.Dyadic.SqCore.GradedStageNecessity
-import GQ2.Dyadic.SqCore.GradedStageSharp
-import GQ2.Dyadic.SqCore.GradedBlockFrame
-import GQ2.Dyadic.SqCore.GradedGammaTwoPoint
-import GQ2.Dyadic.SqCore.GradedStageSeparate
-import GQ2.Dyadic.SqCore.GradedGammaTwoCentral
-import GQ2.Dyadic.SqCore.GradedBlockSecond
-import GQ2.Dyadic.SqCore.GradedFiveLive
-import GQ2.Dyadic.SqCore.GradedStageFour
-import GQ2.Dyadic.SqCore.GradedStageFourClosed
-import GQ2.Dyadic.SqCore.GradedLcsGens
-import GQ2.Dyadic.SqCore.GradedLiveGammaTwo
-import GQ2.Dyadic.SqCore.GradedFiveSepZero
-import GQ2.Dyadic.SqCore.GradedGammaTwoCensus
-import GQ2.Dyadic.SqCore.GradedForceSharp
-import GQ2.Dyadic.SqCore.GradedConsolShift
-import GQ2.Dyadic.SqCore.GradedConsolLegal
-import GQ2.Dyadic.SqCore.GradedSeven
-import GQ2.Dyadic.SqCore.GradedSepSix
-import GQ2.Dyadic.SqCore.GradedCensusHorn
-import GQ2.Dyadic.SqCore.GradedCensusAchieve
-import GQ2.Dyadic.SqCore.GradedConsolLegalPoints
-import GQ2.Dyadic.SqCore.TwoCentralFacts
-import GQ2.Dyadic.SqCore.GradedLimit
-import GQ2.Dyadic.SqCore.GradedBridge
-import GQ2.Dyadic.SqCore.GradedClassFour
-import GQ2.Dyadic.SqCore.GradedGammaThreeFour
-import GQ2.Dyadic.SqCore.GradedClassFourIdentity
-import GQ2.Dyadic.SqCore.GradedRelatorBase
-import GQ2.Dyadic.SqCore.GradedClassFive
-import GQ2.Dyadic.SqCore.GradedClassFourKnob
-import GQ2.Dyadic.SqCore.GradedGammaFourFive
-import GQ2.Dyadic.SqCore.GradedClassFiveKnob
-import GQ2.Dyadic.SqCore.GradedClassFourDefect
-import GQ2.Dyadic.SqCore.GradedClassFiveJoin
-import GQ2.Dyadic.SqCore.GradedClassFourCompose
-import GQ2.Dyadic.SqCore.GradedUniformTower
-import GQ2.Dyadic.SqCore.GradedDeltaFunctionals
-import GQ2.Dyadic.SqCore.GradedUniformJoin
-import GQ2.Dyadic.SqCore.GradedJoinBase
-import GQ2.Dyadic.SqCore.GradedBaseDecide
-import GQ2.Dyadic.SqCore.GradedAbsorption
-import GQ2.Dyadic.SqCore.GradedDepthThree
-import GQ2.Dyadic.SqCore.GradedExtraction
-import GQ2.Dyadic.SqCore.GradedXFree
-import GQ2.Dyadic.SqCore.GradedUniformGen
-import GQ2.Dyadic.SqCore.GradedOddClose
-import GQ2.Dyadic.SqCore.GradedClearing
-import GQ2.Dyadic.SqCore.GradedRowMove
-import GQ2.Dyadic.SqCore.GradedRowLadder
-import GQ2.Dyadic.SqCore.GradedRowResidue
-import GQ2.Dyadic.SqCore.GradedRowUniform
-import GQ2.Dyadic.LabuteInterface
-import GQ2.Dyadic.OrientationCorrection
-import GQ2.Dyadic.NpcJet.Defs
-import GQ2.Dyadic.NpcJet.Omega
-import GQ2.Dyadic.NpcJet.Seams
-import GQ2.Dyadic.NpcJet.Main
-import GQ2.Dyadic.NpcJet.Handles
-import GQ2.Dyadic.Instances.GammaLFoxCounterexample
-import GQ2.Dyadic.Instances.GammaLRelationCharacterVectorwise
-import GQ2.Dyadic.Instances.GammaLRelationCharacterTrivialAction
-import GQ2.Dyadic.Instances.GammaLScalarKernelRelationStep
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteDegreeThree
-import GQ2.Dyadic.Instances.GammaLOddDegreeRealization
-import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
-import GQ2.Dyadic.Instances.GammaLSqCupAdaptedFrameGeneration
-import GQ2.Dyadic.Instances.GammaLOddDegreeSingleResidual
-import GQ2.Dyadic.Instances.GammaLOddDegreePresentingFrame
-import GQ2.Dyadic.Instances.GammaLOddDegreeJointClearing
-import GQ2.Dyadic.Instances.GammaLNuAdaptedPlacement
-import GQ2.Dyadic.Instances.GammaLNuAdaptedKappaValue
-import GQ2.Dyadic.Instances.GammaLNuAdaptedFrame
-import GQ2.Dyadic.Instances.SqModelCupForm
-import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
-import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
-import GQ2.Dyadic.Instances.GammaLOddDegreeBridgePivot
-import GQ2.Dyadic.Instances.DegreeOneNesting
-import GQ2.Dyadic.Instances.StageAbstraction
-import GQ2.Dyadic.Instances.StageAbstractionLSq
-import GQ2.Dyadic.Instances.StageAbstractionEvenWords
-import GQ2.Dyadic.Instances.StageAbstractionEvenModel
-import GQ2.Dyadic.Instances.StageAbstractionEvenRowSupply
-import GQ2.Dyadic.Instances.StageAbstractionDeepCorrections
-import GQ2.Dyadic.Instances.StageAbstractionEvenFinite
-import GQ2.Dyadic.Instances.StageAbstractionEvenTransgression
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrameCore
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameN
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameM
-import GQ2.Dyadic.Instances.StageAbstractionEvenLevelThree
-import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
-import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpanStep
-import GQ2.Dyadic.Instances.StageAbstractionEvenSharpHandles
-import GQ2.Dyadic.Instances.StageAbstractionEvenBracketSpan
-import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
-import GQ2.Dyadic.Instances.StageAbstractionEvenKernelAdapted
-import GQ2.Dyadic.Instances.StageAbstractionEvenAssembly
-import GQ2.Dyadic.Instances.StageAbstractionEvenDerivKer
-import GQ2.Dyadic.Instances.StageAbstractionEvenRawToBracket
-import GQ2.Dyadic.Instances.StageAbstractionEvenClimbFinal
-import GQ2.Dyadic.Instances.EvenDemushkin
-import GQ2.Dyadic.Instances.EvenCyclotomicRange
-import GQ2.Dyadic.Instances.StageAbstractionEvenPerK
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrameDeep
-import GQ2.Dyadic.Instances.StageAbstractionEvenDigit
-import GQ2.Dyadic.Instances.StageAbstractionEvenEndpoint
-import GQ2.Dyadic.Instances.EvenDeepIsotropy
-import GQ2.Dyadic.Instances.EvenRouteWitness
-import GQ2.Dyadic.Instances.StageAbstractionEvenFlip
-import GQ2.Dyadic.Instances.EvenRouteCarried
-import GQ2.Dyadic.Instances.EvenAlphaTwo
-import GQ2.Dyadic.Instances.EvenSlotZero
-import GQ2.Dyadic.Instances.EvenResidual
-import GQ2.Dyadic.Instances.EvenRouteModel
-import GQ2.Dyadic.Instances.EvenRouteAudit
-import GQ2.Dyadic.Instances.EvenRouteFinal
-import GQ2.Dyadic.Instances.EvenFamilyConstruct
-import GQ2.Dyadic.Instances.EvenFamilyStatus
-import GQ2.Dyadic.Instances.EvenParityKummer
-import GQ2.Dyadic.Instances.EvenParityModel
-import GQ2.Dyadic.Instances.EvenRangeModelFields
-import GQ2.Dyadic.Instances.EvenRangePolish
-import GQ2.Dyadic.Instances.EvenParityFlags
-import GQ2.Dyadic.Instances.EvenUnramified
-import GQ2.Dyadic.Instances.EvenAlphaOne
-import GQ2.Dyadic.Instances.NFrameAlphaOneInvariants
-import GQ2.Dyadic.Instances.EvenStratumPoint
-import GQ2.Dyadic.Instances.EvenStratumFrame
-import GQ2.Dyadic.Instances.EvenStratumShift
-import GQ2.Dyadic.Instances.EvenStratumRowFrame
-import GQ2.Dyadic.Main
-import GQ2.Dyadic.GeneralAssembly
-import GQ2.Dyadic.GeneralCertificates
-import GQ2.Dyadic.Instances.FieldBranchIdentification
-import GQ2.Dyadic.Instances.FieldBranchIdentificationTied
-import GQ2.Dyadic.Instances.FieldUnimodularity
-import GQ2.Dyadic.Instances.FieldSqrtFiveUnramified
-import GQ2.Dyadic.Instances.MpcCertificate
-import GQ2.Dyadic.Instances.MpcRowData
-import GQ2.Dyadic.Instances.AskCounting
-import GQ2.Dyadic.Instances.OddIdentification
-import GQ2.Dyadic.Instances.MpcNormValues
-import GQ2.Dyadic.Instances.CanonicalRecords
-import GQ2.Dyadic.Instances.MpcOrbit
-import GQ2.Dyadic.Instances.RowClauses
-import GQ2.Dyadic.Instances.MpcWord
-import GQ2.Dyadic.Instances.RecordBlocks
-import GQ2.Dyadic.Instances.MpcBuild
-import GQ2.Dyadic.Instances.MpcLadder
-import GQ2.Dyadic.Instances.WordPhase
-import GQ2.Dyadic.Instances.WordPhaseModel
-import GQ2.Dyadic.Instances.WordPhaseSeam
-import GQ2.Dyadic.Instances.GaussPhaseValues
-import GQ2.Dyadic.Instances.MpcWordPhaseSeam
-import GQ2.Dyadic.Instances.MpcUnramifiedHessian
-import GQ2.Dyadic.Instances.PlusFormLinearShift
-import GQ2.Dyadic.Instances.MpcWordPhaseData
-import GQ2.Dyadic.Instances.MpcSqrtTenDeterminant
-import GQ2.Dyadic.Instances.MpcSqrtNegTenWordPhaseData
-import GQ2.Dyadic.Instances.MpcSqrtNegTenDeterminant
-import GQ2.Dyadic.Instances.WordPhaseCompactNData
-import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
-import GQ2.Dyadic.Instances.WordPhaseCompactNGeneric
-import GQ2.Dyadic.Instances.N0GeneralLevelZero
-import GQ2.Dyadic.Instances.N0FamilyFinal
-import GQ2.Dyadic.Instances.WordPhaseCompactMUnramifiedBoundary
-import GQ2.Dyadic.Instances.M0FamilyField
-import GQ2.Dyadic.Instances.M0C0PivotAudit
-import GQ2.Dyadic.Instances.M0C0PivotAutomorphism
-import GQ2.Dyadic.Instances.M0FieldPivotInvariant
-import GQ2.Dyadic.Instances.M0FieldPivotCup
-import GQ2.Dyadic.Instances.M0FieldPivotHilbert
-import GQ2.Dyadic.Instances.M0FieldPivotUniformizer
-import GQ2.Dyadic.Instances.M0FieldPivotArtin
-import GQ2.Dyadic.Instances.M0FieldPivotArtinValue
-import GQ2.Dyadic.Instances.M0FieldPivotArtinExact
-import GQ2.Dyadic.Instances.M0FieldUniformizerDInvariant
-import GQ2.Dyadic.Instances.M0FieldUniformizerDeepClass
-import GQ2.Dyadic.Instances.M0FieldPivotParityNoGo
-import GQ2.Dyadic.Instances.M0FieldNuUnramifiedBridge
-import GQ2.Dyadic.Instances.M0FieldNuOddResidue
-import GQ2.Dyadic.Instances.M0FieldNuOddResidueSpectral
-import GQ2.Dyadic.Instances.KappaResolverTransport
-import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
-import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedComparison
-import GQ2.Dyadic.Instances.WordPhaseCompactMBoundary
-import GQ2.Dyadic.Instances.WordPhaseCompactMFinalBase
-import GQ2.Dyadic.Instances.WordPhaseCompactMFinal
-import GQ2.Dyadic.Instances.WordPhaseCompactMHandleData
-import GQ2.Dyadic.Instances.WordPhaseCompactMHandleComparison
-import GQ2.Dyadic.Instances.WordPhaseCompactMHandleBoundary
-import GQ2.Dyadic.Instances.M0FamilyFinal
-import GQ2.Dyadic.Instances.NpcCandidateScalar
-import GQ2.Dyadic.Instances.NpcCandidateStokes
-import GQ2.Dyadic.Instances.NpcCandidateRN
-import GQ2.Dyadic.Instances.NpcCandidateFinal
-import GQ2.Dyadic.Instances.NpcCertificate
-import GQ2.Dyadic.Instances.NpcCertificateLevel
-import GQ2.Dyadic.Instances.NpcPlanePrimitive
-import GQ2.Dyadic.Instances.NpcFamilyFinal
-import GQ2.Dyadic.Instances.NpcPlanePrimitiveField
-import GQ2.Dyadic.Instances.NpcFieldSelectorAudit
-import GQ2.Dyadic.Instances.NpcWordPhaseModel
-import GQ2.Dyadic.Instances.NpcDeterminantBase
-import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
-import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
-import GQ2.Dyadic.Instances.NpcRamifiedPowCharge
-import GQ2.Dyadic.Instances.NpcRamifiedDiagonal
-import GQ2.Dyadic.Instances.NpcRamifiedComparison
-import GQ2.Dyadic.Instances.NpcBoundaryFinal
-import GQ2.Dyadic.Instances.NpcDeterminantFinal
-import GQ2.Dyadic.Instances.NpcWordPhaseTrace
-import GQ2.Dyadic.Instances.NpcWordPhaseSeam
-import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
-import GQ2.Dyadic.Instances.NpcUnramifiedDiagonal
-import GQ2.Dyadic.Instances.NpcUnramifiedComparison
-import GQ2.Dyadic.Instances.MpcCandidateScalar
-import GQ2.Dyadic.Instances.MpcCandidateStokes
-import GQ2.Dyadic.Instances.MpcCandidateRN
-import GQ2.Dyadic.Instances.MpcCandidateFinal
-import GQ2.Dyadic.Instances.MpcHandlePhaseData
-import GQ2.Dyadic.Instances.MpcUnramifiedHandleHessian
-import GQ2.Dyadic.Instances.MpcUnramifiedHandleComparison
-import GQ2.Dyadic.Instances.MpcGeneralHandleRealization
-import GQ2.Dyadic.Instances.MpcGeneralHandleCertificate
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamily
-import GQ2.Dyadic.Instances.MpcUnramifiedProjectedData
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyFinal
-import GQ2.Dyadic.Instances.MpcUnramifiedProjectedComparison
-import GQ2.Dyadic.Instances.MpcRamifiedProjectedComparison
-import GQ2.Dyadic.Instances.MpcHandleBoundary
-import GQ2.Dyadic.Instances.MpcHandleDeterminant
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyClosed
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyCanonical
-import GQ2.Dyadic.Instances.MpcFieldPivotFiltered
-import GQ2.Dyadic.Instances.MpcFieldPivotDigitProducer
-import GQ2.Dyadic.Instances.MpcTrueFilteredPlacement
-import GQ2.Dyadic.Instances.MpcFalseRankFourResidual
-import GQ2.Dyadic.Instances.MpcTrueRankFourResidual
-import GQ2.Dyadic.Instances.MpcGeneralHandlePivotBoundary
-import GQ2.Dyadic.Instances.MpcGeneralHandleShiftRecipe
-import GQ2.Dyadic.Instances.MpcGeneralHandleStandardStabilization
-import GQ2.Dyadic.Instances.MpcGeneralHandleDefectAbsorption
-import GQ2.Dyadic.Instances.MpcOneHandleDefectObstruction
-import GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
-import GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
-import GQ2.Dyadic.Instances.MpcFixedCNeutralBracketObstruction
-import GQ2.Dyadic.Instances.MpcBalancedRowLift
-import GQ2.Dyadic.Instances.MpcBalancedBase
-import GQ2.Dyadic.Instances.MpcBalancedLevelThree
-import GQ2.Dyadic.Instances.MpcCupAdaptedSeed
-import GQ2.Dyadic.Instances.MpcBalancedClimb
-import GQ2.Dyadic.Instances.MpcBalancedStageShift
-import GQ2.Dyadic.Instances.MpcBalancedCoreShift
-import GQ2.Dyadic.Instances.MpcBalancedRelativeLift
-import GQ2.Dyadic.Instances.MpcBalancedFiniteCore
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityTorsionRow
-import GQ2.Dyadic.Instances.MpcBalancedFiniteSpan
-import GQ2.Dyadic.Instances.MpcBalancedRelativeSpan
-import GQ2.Dyadic.Instances.MpcBalancedCoordinateSpan
-import GQ2.Dyadic.Instances.MpcBalancedCoordinateCokernel
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityCokernel
-import GQ2.Dyadic.Instances.MpcBalancedNeutralitySpan
-import GQ2.Dyadic.Instances.MpcBalancedNeutralitySourceQuotient
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleZModFour
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleCoordinates
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateCokernel
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateGenerators
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityParity
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityDual
-import GQ2.Dyadic.Instances.MpcBalancedSelectableCharacters
-import GQ2.Dyadic.Instances.MpcBalancedTargetCharacters
-import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterObstruction
-import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterCoordinates
-import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterDot
-import GQ2.Dyadic.Instances.MpcBalancedTargetDirectionCases
-import GQ2.Dyadic.Instances.MpcBalancedTargetParityDirections
-import GQ2.Dyadic.Instances.MpcBalancedTargetParityCoverage
-import GQ2.Dyadic.Instances.MpcBalancedTargetParityObstruction
-import GQ2.Dyadic.Instances.MpcBalancedTargetParityDual
-import GQ2.Dyadic.Instances.MpcBalancedTargetParityCABD
-import GQ2.Dyadic.Instances.MpcBalancedTargetPrimitiveCABD
-import GQ2.Dyadic.Instances.MpcBalancedTargetCABDSelectable
-import GQ2.Dyadic.Instances.MpcBalancedTargetCABDObstruction
-import GQ2.Dyadic.Instances.MpcOneHandleClassFourSeed
-import GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
-import GQ2.Dyadic.Instances.MpcOneHandleDirectSuccessor
-import GQ2.Dyadic.Instances.MpcOneHandleDirectFiniteSpan
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCharacters
-import GQ2.Dyadic.Instances.MpcOneHandleDirectF2Dual
-import GQ2.Dyadic.Instances.MpcOneHandleDirectAmbientF2
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateF2
-import GQ2.Dyadic.Instances.MpcOneHandleDirectTranspose
-import GQ2.Dyadic.Instances.MpcOneHandleDirectAugmentedTranspose
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRankTest
-import GQ2.Dyadic.Instances.MpcOneHandleDirectImageRank
-import GQ2.Dyadic.Instances.MpcOneHandleDirectFinrank
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRankJump
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRowSpan
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRowCoefficients
-import GQ2.Dyadic.Instances.MpcOneHandleDirectSelectable
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRankRecurrence
-import GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
-import GQ2.Dyadic.Instances.MpcOneHandleClassSixTarget
-import GQ2.Dyadic.Instances.MpcOneHandleClassSixCompactLift
-import GQ2.Dyadic.Instances.MpcOneHandleClassSixCorrection
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenTarget
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenPivotLift
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCorrection
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenBaseReduction
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCoordinates
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutrality
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRank
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeEquation
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeLiftIndependence
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeFiniteLiftIndependence
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenFinitePacket
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactCostFiber
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingHom
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingCriterion
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTranspose
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactObstructionCoset
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingRealization
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTarget
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTargetRank
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactFullSolution
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactFullSearch
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralConnecting
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralTarget
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralTargetRank
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralCoordinateBound
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralRankBound
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralParityQuotient
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralParityRank
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralMaximalRank
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCoveredParity
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityInteraction
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityEquation
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityExpanded
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityAdditive
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityLinearSystem
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityZModFour
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityLinearCokernel
-import GQ2.Dyadic.Instances.MpcGeneralTowerFinal
-import GQ2.Dyadic.Instances.EvenFamilyRangeBridge
-import GQ2.Dyadic.Instances.EvenFamilyGeneratorData
-import GQ2.Dyadic.Instances.FieldFamilyWitnessFromRange
-import GQ2.Dyadic.Instances.FieldFamilySelectionRangeFinal
-import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
-import GQ2.Dyadic.Instances.MFieldMobilePivotBoundary
-import GQ2.Dyadic.Instances.MFieldCanonicalRealizationBoundary
-import GQ2.Dyadic.Instances.MFieldCanonicalMarkingOrbit
-import GQ2.Dyadic.Instances.MFieldCanonicalMarkingTransitivity
-import GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
-import GQ2.Dyadic.Instances.MFieldMobileHandleDichotomy
-import GQ2.Dyadic.Instances.MFieldPositiveHandleDichotomy
-import GQ2.Dyadic.Instances.MFieldHandlePivotNormalForm
-import GQ2.Dyadic.Instances.MFieldHandleNormalBoundary
-import GQ2.Dyadic.Instances.MFieldStrictHandleNormalForm
-import GQ2.Dyadic.Instances.MWordCertificateOrbit
-import GQ2.Dyadic.Instances.MRealizedCertificatePivotBoundary
-import GQ2.Dyadic.Instances.MOrientationNaturalityBoundary
-import GQ2.Dyadic.Instances.MpcFive
-import GQ2.Dyadic.Instances.MpcSix
-import GQ2.Dyadic.Instances.MpcMarkedSupply
-import GQ2.Dyadic.Instances.MpcMarkedSixCertificate
-import GQ2.Dyadic.Instances.MpcC6WeightedChecker
-import GQ2.Dyadic.Instances.MpcC6WeightedCertificate
-import GQ2.Dyadic.Instances.MpcC6WeightedTracePrefix
-import GQ2.Dyadic.Instances.MpcC6WeightedTraceLow
-import GQ2.Dyadic.Instances.MpcC6WeightedRelationSupport
-import GQ2.Dyadic.Instances.MpcC6WeightedTraceFinal
-import GQ2.Dyadic.Instances.MpcMarkedRange
-import GQ2.Dyadic.Instances.MpcMarkedSuccessor
-import GQ2.Dyadic.Instances.MpcMarkedSecondary
-import GQ2.Dyadic.Instances.MpcMarkedObstructions
-import GQ2.Dyadic.Instances.MpcMarkedUnrestricted
-import GQ2.Dyadic.Instances.MpcMarkedCarrierAudit
-import GQ2.Dyadic.Instances.MpcMarkedDelta
-import GQ2.Dyadic.Instances.MpcMarkedExactness
-import GQ2.Dyadic.Instances.MpcMarkedHeadCompletion
-import GQ2.Dyadic.Instances.MpcInitialRelatorAbsorption
-import GQ2.Dyadic.Instances.MpcMarkedUniform
-import GQ2.Dyadic.Instances.LRowCand
-import GQ2.Dyadic.Instances.MpcPivot
-import GQ2.Dyadic.Instances.OddSeam
-import GQ2.Dyadic.Instances.OddFrame
-import GQ2.Dyadic.Instances.GammaLOddNuRowsFinal
-import GQ2.Dyadic.Instances.RamifiedCertificateAnchoredSplit
-import GQ2.Dyadic.Instances.RamifiedCertificateCompatible
-import GQ2.Dyadic.Instances.GammaLOddCompatibleRamified
-import GQ2.Dyadic.Instances.RamifiedCertificateCompatibleAt
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueLift
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueInertia
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueReciprocity
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueFullInertia
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueQurCompatibility
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueAction
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueCompatibleOrientedTame
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteUnramifiedQuotientComparison
-import GQ2.Dyadic.Instances.RamifiedCertificateQurZhatFrobeniusComparison
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueFiniteFrobenius
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueAlgebraicClosure
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueExactSequence
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueFrobeniusLift
-import GQ2.Dyadic.Instances.RamifiedCertificateOddRootFrobeniusCompactness
-import GQ2.Dyadic.Instances.RamifiedCertificateOddRootFrobeniusConjugacy
-import GQ2.Dyadic.Instances.RamifiedCertificateOddRootLocalConjugacy
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueZhat
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusCompatibility
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusRows
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusUnitSplit
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusUniformizer
-import GQ2.Dyadic.Instances.RamifiedCertificateZhatProTwoAmbiguity
-import GQ2.Dyadic.Instances.RamifiedCertificateZhatFiniteRows
-import GQ2.Dyadic.Instances.RamifiedCertificateTameUniformizerQurRow
-import GQ2.Dyadic.Instances.RamifiedCertificateUniformizerFrobeniusRows
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueReciprocityLaw
-import GQ2.Dyadic.Instances.RamifiedCertificateAbstractTameReciprocityLaw
-import GQ2.Dyadic.Instances.GammaLOddReciprocityFinal
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueBaseChange
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeUnitIndex
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeNormReciprocity
-import GQ2.Dyadic.Instances.AnchoredInvolutionFieldNorm
-import GQ2.Dyadic.Instances.AnchoredInvolutionNormOddness
-import GQ2.Dyadic.Instances.AnchoredTameInertiaNormIndex
-import GQ2.Dyadic.Instances.AnchoredTameInertiaRelativeIndex
-import GQ2.Dyadic.Instances.AnchoredTameInertiaPrescribedUnramified
-import GQ2.Dyadic.Instances.AnchoredTameInertiaSpectralReciprocity
-import GQ2.Dyadic.Instances.MOrientationCharacteristic
-import GQ2.Dyadic.Instances.MOrientationCharacteristicFinal
-import GQ2.Dyadic.Instances.MStrictHandleResidualNoGo
-import GQ2.Dyadic.Instances.FieldFamilyCampaignExactBoundary
-import GQ2.Dyadic.Instances.FieldFamilyPlacementDefectExact
-import GQ2.Dyadic.Instances.FieldFamilyGeneralAssemblyExact
-import GQ2.Dyadic.Instances.FieldFamilyCanonicalAssemblyNoGo
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificate
-import GQ2.Dyadic.SourceTransportRN
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificateTransport
-import GQ2.Dyadic.Instances.GammaRNielsenTransport
-import GQ2.Dyadic.Instances.GammaRPWordNielsen
-import GQ2.Dyadic.GeneralCertificatesRN
-import GQ2.Dyadic.WordCertificateRNTransport
-import GQ2.Dyadic.Instances.MCompactFlexibleCertificate
-import GQ2.Dyadic.Instances.MpcFlexibleCertificate
-import GQ2.Dyadic.Instances.FieldFlexibleEvenMFinal
-import GQ2.Dyadic.Instances.EvenMChangedWordCertificate
-import GQ2.Dyadic.Instances.EvenMChangedWordFieldFinal
-import GQ2.Dyadic.Instances.GammaRPWordNielsenElementary
-import GQ2.Dyadic.Instances.GammaRCorePresentationNielsen
-import GQ2.Dyadic.Instances.EvenMChangedWordNoGo
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleModelAssembly
-import GQ2.Dyadic.Instances.SourceBoundaryReplacementRN
-import GQ2.Dyadic.Instances.SourceAnalyticCoreTransportRN
-import GQ2.Dyadic.Instances.EvenMMobileSourceModel
-import GQ2.Dyadic.Instances.EvenMAdaptedBoundaryNoGo
-import GQ2.Dyadic.Instances.EvenMFlexibleModelNoGo
-import GQ2.Dyadic.Instances.EvenMFlexibleSelectorNoGo
-import GQ2.Dyadic.Instances.EvenMHeadHandleSource
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSource
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairCore
-import GQ2.Dyadic.PadicOmegaProTwo
-import GQ2.Dyadic.Instances.GammaRCorePresentationNuNormalize
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalize
-import GQ2.Dyadic.Instances.TameInertiaProcyclic
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairTame
-import GQ2.Dyadic.Instances.TameInertiaPrimeToTwo
-import GQ2.Dyadic.Instances.TameInertiaPrimeToTwoCorrection
-import GQ2.Dyadic.Instances.FiniteProfiniteResolver
-import GQ2.Dyadic.Instances.StokesEndpointSubstitution
-import GQ2.Dyadic.Instances.FiniteStokesResolver
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairStokes
-import GQ2.Dyadic.Instances.FiniteLevelProfiniteResolver
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairLevelResolver
-import GQ2.Dyadic.Instances.StokesMiddleEquiv
-import GQ2.Dyadic.Instances.StokesReindex
-import GQ2.Dyadic.Instances.StokesNielsen
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormal
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairStokesNoGo
-import GQ2.Dyadic.Instances.EvenMHeadHandleMixedNielsen
-import GQ2.Dyadic.Instances.EvenMHeadHandleMixedPairing
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPairing
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicFox
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicStokes
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRamifiedStokes
-import GQ2.Dyadic.Instances.StokesTranspose
-import GQ2.Dyadic.Instances.EvenHyperbolicCompletion
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicNormalize
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawHelpers
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawCore
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawNormal
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPureHead
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicGeneralFox
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawPairing
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawDetection
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawStokes
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPreNormalize
-import GQ2.Dyadic.HeisActionCongruence
-import GQ2.Dyadic.TameShadowWord
-import GQ2.Dyadic.TameShadowUnramified
-import GQ2.Dyadic.StokesKernelTransport
-import GQ2.Dyadic.TameNormalStokes
-import GQ2.Dyadic.TameSpliceUnramifiedStokes
-import GQ2.Dyadic.TameRenamingStokes
-import GQ2.Dyadic.Instances.StokesJetZero
-import GQ2.Dyadic.Instances.StokesWordComparison
-import GQ2.Dyadic.Instances.TameCorrectionStokes
-import GQ2.Dyadic.Instances.TameShadowRamified
-import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
-import GQ2.Dyadic.Instances.OmegaPinnedLevelResolverParity
-import GQ2.Dyadic.Instances.TameSpliceRamifiedSupply
-import GQ2.Dyadic.Instances.TameSpliceActionImage
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramified
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairScalar
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalizedUnramified
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSplice
-import GQ2.Dyadic.Instances.MpcMobileNuSource
-import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
-import GQ2.Dyadic.Instances.GammaRUniformStokesSupply
-import GQ2.Dyadic.Instances.GammaRUniformExactLifting
-import GQ2.Dyadic.Instances.GammaRUniformAnalyticCore
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceSupply
-import GQ2.Dyadic.Instances.MpcMobileSpliceSupply
-import GQ2.Dyadic.Instances.TameSpliceAnalyticSources
-import GQ2.Dyadic.Instances.EvenMSelectedSpliceCoverage
-import GQ2.Dyadic.Instances.WordPhaseBoundaryMarking
-import GQ2.Dyadic.Instances.GammaRUniformWordTrace
-import GQ2.Dyadic.Instances.GammaRUniformWordPhaseSeam
-import GQ2.Dyadic.Instances.GammaRUniformDeterminant
-import GQ2.Dyadic.TameShadowHessian
-import GQ2.Dyadic.TameShadowHessianRamified
-import GQ2.Dyadic.HessianPinnedResolverTransport
-import GQ2.Dyadic.TameHessianNormalization
-import GQ2.Dyadic.SigmaNormalKernelTransport
-import GQ2.Dyadic.SigmaNormalSpliceTransport
-import GQ2.Dyadic.Instances.WordPhaseHeadProfiles
-import GQ2.Dyadic.Instances.GammaRUniformProjectedPhaseSeam
-import GQ2.Dyadic.Instances.MpcMobileUnramifiedPhase
-import GQ2.Dyadic.Instances.MpcMobileProjectedPhase
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairPhase
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSplicePhase
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairProjectedPhase
-import GQ2.Dyadic.Instances.WordPhaseRawUnramifiedNormal
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceNormal
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramifiedComparison
-import GQ2.Dyadic.Instances.TameSpliceRamifiedPhase
-import GQ2.Dyadic.Instances.TameSpliceRamifiedNormal
-import GQ2.Dyadic.Instances.TameSpliceRamifiedComparison
-import GQ2.Dyadic.Instances.MpcMobileUnramifiedComparison
-import GQ2.Dyadic.Instances.MpcMobileSpliceBoundary
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceBoundary
-import GQ2.Dyadic.Instances.EvenMSelectedSpliceComplete
-import GQ2.ProfiniteOddReflection
-import GQ2.ProfiniteTwoPrimary
-import GQ2.ZhatTorsion
-import GQ2.Dyadic.Instances.LocalReciprocityOddReflection
-import GQ2.Dyadic.Instances.RamifiedCertificateOddCyclotomicUnramified
-import GQ2.Dyadic.Instances.RamifiedCertificateOddCyclotomicRamification
-import GQ2.Dyadic.Instances.RamifiedCertificateInertiaFixedField
-import GQ2.Dyadic.Instances.LocalReciprocityNormalizationAudit
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueUnitReciprocity
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueProTwoKernel
-import GQ2.Dyadic.Instances.RamifiedCertificateTameInertiaContainment
-import GQ2.Dyadic.Instances.RamifiedCertificateTameInertiaExact
-import GQ2.Dyadic.Instances.RamifiedCertificateCanonicalResidueLift
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeOddCyclotomic
-import GQ2.Dyadic.Instances.RamifiedCertificateAnchoredInertiaField
-import GQ2.Dyadic.Instances.RamifiedCertificateInertiaFixedNorm
-import GQ2.Dyadic.Instances.AnchoredInvolutionRelativeNorm
-import GQ2.Dyadic.Instances.RamifiedCertificateCanonicalFieldData
-import GQ2.Dyadic.Instances.FieldCanonicalParameters
-import GQ2.Dyadic.Instances.FieldFamilySpliceSourceComplete
-import GQ2.Dyadic.Instances.FieldFamilySpliceFinal
-import GQ2.Dyadic.Instances.FieldFamilySpliceCanonical
-import GQ2.MarkedReconstruction
-import GQ2.Dyadic.TameMarkedFiniteLifts
-import GQ2.Dyadic.TameMarkedReconstruction
-import GQ2.Dyadic.ScalarMarkedFiniteLifts
-import GQ2.Dyadic.ScalarMarkedReconstruction
-import GQ2.Dyadic.ElementaryMarkedReconstruction
-import GQ2.Dyadic.SourceBoundaryMarkingRN
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleMarkedBoundary
-import GQ2.Dyadic.Instances.FieldFamilySpliceTameFinal
-import GQ2.Dyadic.Instances.FieldFamilySpliceTameCanonical
-import GQ2.SectionSeven.ProTwoKernel
-import GQ2.CharacteristicCharacter
-import GQ2.Dyadic.Recursion.ProTwoDecoration
-import GQ2.Dyadic.Recursion.ProTwoRestrictedFibers
-import GQ2.Dyadic.OrientationMasterTransport
-import GQ2.Dyadic.Instances.NOrientationCharacteristic
-import GQ2.Dyadic.Instances.SqOrientationCharacteristic
-import GQ2.Dyadic.Instances.FieldCyclotomicCharacteristic
-import GQ2.Dyadic.Instances.FieldFamilySpliceAlignedFinal
-import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedFinal
-import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
-import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWord
-import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWordFinal
-import GQ2.Dyadic.GeneralMain
-import GQ2.Dyadic.ResidueCard
-import GQ2.Dyadic.Presentation
-import GQ2.Dyadic.SigmaNormalFoxElimination
-import GQ2.Dyadic.SigmaNormalFoxRows
-import GQ2.Dyadic.SigmaNormalSpliceFox
-import GQ2.Dyadic.Instances.TameSpliceFoxNormal
-import GQ2.Dyadic.Instances.WordPhasePolarNormal
-import GQ2.Dyadic.Word.GeneralTemplate
-import GQ2.Dyadic.Word.GeneralTemplateM
-import GQ2.Dyadic.Word.GeneralTemplateSplice
-import GQ2.Dyadic.Word.GeneralTemplateEval
-import GQ2.Dyadic.SigmaRamifiedFoxElimination
-import GQ2.Dyadic.Instances.TameSpliceRamifiedFoxNormal
-import GQ2.Dyadic.Instances.FieldFamilySpliceOriginalMarked
-import GQ2.Dyadic.SigmaNormalFoxPolynomialInverse
-import GQ2.Dyadic.Instances.TameSpliceScalarFoxNormal
-import GQ2.Dyadic.Instances.WordPhaseAdditiveNormal
-import GQ2.Dyadic.Instances.WordPhaseSpliceAdditiveNormal
-import GQ2.Dyadic.TameShadowTauColumn
-import GQ2.Dyadic.Instances.TameSpliceUnramifiedFoxRows
-import GQ2.Dyadic.SigmaRamifiedFoxPolynomialInverse
-import GQ2.Dyadic.Instances.TameSpliceFoxCertificates
-import GQ2.Dyadic.Certificates.LJacobian
-import GQ2.Dyadic.Word.GeneralTemplateLN
-import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
-import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
-import GQ2.Dyadic.Instances.TameSpliceHessianCertificates
-import GQ2.Dyadic.Instances.TameSplicePolynomialFoxCertificates
-import GQ2.Dyadic.Instances.TameSpliceRamifiedPolynomialFoxCertificates
-import GQ2.Dyadic.MarkedCore.NScalingAudit
-import GQ2.Dyadic.Instances.NpcPhaseAdditiveNormal
-import GQ2.Dyadic.Instances.NpcPhaseAdditiveHead
-import GQ2.Dyadic.Instances.NpcHessianCertificates
-import GQ2.Dyadic.Instances.CompactNHessianCertificates
-import GQ2.Dyadic.Instances.WordPhaseWallHandlePolarInverse
-import GQ2.Dyadic.Instances.WordPhaseOddCertificates
-import GQ2.Dyadic.Instances.LPhaseAdditiveNormal
-import GQ2.Dyadic.Instances.LHessianCertificates
-import GQ2.Dyadic.Instances.NpcBoundaryHessianCertificates
-import GQ2.Dyadic.Instances.CompactNBoundaryHessianCertificates
-import GQ2.Dyadic.Instances.TameSpliceBoundaryHessianCertificates
-import GQ2.Dyadic.Instances.WordPhaseOddPolynomialInverse
-import GQ2.Dyadic.Word.GeneralPhaseTemplate
-import GQ2.Dyadic.Word.GeneralFoxTemplate
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
-import GQ2.Dyadic.Instances.LBoundaryHessianCertificates
-import GQ2.Dyadic.Word.GeneralPhaseCoverTemplate
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateInputBinding
-import GQ2.Dyadic.MarkedCore.NPlaneCentralCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneUnitaryShadow
-import GQ2.Dyadic.MarkedCore.NPlanePowerSeries
-import GQ2.Dyadic.MarkedCore.NPlaneRelativeBoundary
-import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
-import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
-import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneMixedLieKernel
-import GQ2.Roe.Labute.AdditiveCharacters
-import GQ2.Dyadic.MarkedCore.NPlaneCompactness
-import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
-import GQ2.Dyadic.MarkedCore.FreeProTwoUnitPower
-import GQ2.Roe.Labute.MixedPowerCongruence
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivative
-import GQ2.Dyadic.MarkedCore.FreeNOrientation
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivativeLinear
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
-import GQ2.Dyadic.MarkedCore.NPlaneMixedGroupKernel
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlots
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTupleDerivative
-import GQ2.Dyadic.MarkedCore.NPlaneCrossedDefect
-import GQ2.Dyadic.MarkedCore.ProTwoRowCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
-import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
-import GQ2.ProTwoFiniteProduct
-import GQ2.Dyadic.MarkedCore.FreeProTwoFiniteProduct
-import GQ2.Dyadic.MarkedCore.NPlaneRowRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
-import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
-import GQ2.Dyadic.MarkedCore.NPlaneUnrestrictedReduction
-import GQ2.Dyadic.MarkedCore.NPlaneKernelAllRows
-import GQ2.Dyadic.MarkedCore.NPlaneFullRowRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneFullRelativeRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
-import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
-import GQ2.Dyadic.Instances.DNAutomorphismCup
-import GQ2.Dyadic.MarkedCore.NTorsionAdjust
-import GQ2.Dyadic.MarkedCore.FreeProTwoModTwoCharacters
-import GQ2.Dyadic.MarkedCore.NStabilizerFullRows
-import GQ2.Dyadic.MarkedCore.NStabilizerFullLift
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
-import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
-import GQ2.Dyadic.MarkedCore.NBasisRelativeRefinement
-import GQ2.Dyadic.MarkedCore.NBasisExactStages
-import GQ2.Dyadic.MarkedCore.NFullFrameCompactness
-import GQ2.Dyadic.MarkedCore.NFullFrameStageTransfer
-import GQ2.Dyadic.MarkedCore.NBasisFullFrameLift
-import GQ2.Dyadic.MarkedCore.NFrameMatrixLift
-import GQ2.Dyadic.MarkedCore.NInitialCupDepth
-import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
-import GQ2.Dyadic.MarkedCore.NFullStabilizerLift
-import GQ2.Dyadic.MarkedCore.MHeadCleanup
-import GQ2.Dyadic.MarkedCore.MFullFrameCompactness
-import GQ2.Dyadic.MarkedCore.MFullFrameStages
-import GQ2.Dyadic.MarkedCore.MFrameMatrixLift
-import GQ2.Dyadic.MarkedCore.MInitialCupDepth
-import GQ2.Dyadic.MarkedCore.MFrameCupCoordinates
-import GQ2.Dyadic.MarkedCore.MBasisRowRefinement
-import GQ2.Dyadic.MarkedCore.MPlaneAmbientStage
-import GQ2.Dyadic.MarkedCore.MFullStabilizerLift
-import GQ2.Dyadic.MarkedCore.MNielsenGenerators
-import GQ2.Dyadic.MarkedCore.NNielsenGenerators
-import GQ2.Dyadic.MarkedCore.NNielsenFactorization
-import GQ2.Dyadic.MarkedCore.MNielsenHandles
-import GQ2.Dyadic.MarkedCore.NNielsenHandles
-import GQ2.TauCeti.Instance
-import GQ2.TauCeti.Main
+public import GQ2.Dyadic.Word.Blocks
+public import GQ2.Dyadic.Word.Syntax
+public import GQ2.Dyadic.Word.Eval
+public import GQ2.Dyadic.Word.WordCoh
+public import GQ2.Dyadic.Word.Fox
+public import GQ2.Dyadic.Word.FoxCert
+public import GQ2.Dyadic.Word.Stokes
+public import GQ2.Dyadic.Word.StokesDual
+public import GQ2.Dyadic.Word.Hessian
+public import GQ2.Dyadic.Word.Phase
+public import GQ2.Dyadic.Word.NpcBridge
+public import GQ2.Dyadic.Certificates.MpcJet
+public import GQ2.Dyadic.Word.Export
+public import GQ2.Dyadic.Branches
+public import GQ2.Dyadic.Words.Alphabet
+public import GQ2.Dyadic.Words.N0
+public import GQ2.Dyadic.Words.Npc
+public import GQ2.Dyadic.Words.M0
+public import GQ2.Dyadic.Words.L
+public import GQ2.Dyadic.Words.Mpc
+public import GQ2.Dyadic.SelectedWords
+public import GQ2.Dyadic.SelectedEta
+public import GQ2.Dyadic.SemanticSelected
+public import GQ2.Dyadic.FieldBranchSelector
+public import GQ2.Dyadic.RamifiedI
+public import GQ2.Dyadic.Certificates.N0Fox
+public import GQ2.Dyadic.Certificates.N0
+public import GQ2.Dyadic.Certificates.LFox
+public import GQ2.Dyadic.Certificates.M0Fox
+public import GQ2.Dyadic.Certificates.NpcFox
+public import GQ2.Dyadic.Certificates.MpcFox
+public import GQ2.Dyadic.Certificates.FoxDeltaRows
+public import GQ2.Dyadic.Certificates.M0
+public import GQ2.Dyadic.Certificates.L
+public import GQ2.Dyadic.Certificates.Npc
+public import GQ2.Dyadic.Certificates.M0Assembly
+public import GQ2.Dyadic.Certificates.M0Ramified
+public import GQ2.Dyadic.Certificates.Mpc
+public import GQ2.Dyadic.Certificates.MpcStokes
+public import GQ2.Dyadic.FieldData
+public import GQ2.Dyadic.FieldDataEven
+public import GQ2.Dyadic.CertificateMain
+public import GQ2.Dyadic.SourceDataRN
+public import GQ2.Dyadic.Count.Spike
+public import GQ2.Dyadic.Count.Routine
+public import GQ2.Dyadic.Count.ProTwo
+public import GQ2.Dyadic.Count.Wild
+public import GQ2.Dyadic.Count.WildDischarge
+public import GQ2.Dyadic.Count.Compare
+public import GQ2.Dyadic.Count.RStage
+public import GQ2.Dyadic.Count.LocalDuality
+public import GQ2.Dyadic.Count.Presentation
+public import GQ2.Dyadic.Count.Resolve
+public import GQ2.Dyadic.Count.Frozen
+public import GQ2.Dyadic.Count.Scalar
+public import GQ2.Dyadic.Count.HTwo
+public import GQ2.Dyadic.Count.HTwoModule
+public import GQ2.Dyadic.Count.HTwoModuleGlobal
+public import GQ2.Dyadic.Count.HTwoModuleNaturality
+public import GQ2.Dyadic.Count.HTwoModuleHeisenberg
+public import GQ2.Dyadic.Count.HTwoModuleMixed
+public import GQ2.Dyadic.Count.HTwoModuleReflection
+public import GQ2.Dyadic.Count.HTwoModuleAssembly
+public import GQ2.Dyadic.Count.HTwoModuleFlexible
+public import GQ2.Dyadic.Count.HTwoModuleEquiv
+public import GQ2.Dyadic.Instances.KSupply
+public import GQ2.Dyadic.Instances.KAnalytic
+public import GQ2.Dyadic.Instances.KExactLifting
+public import GQ2.Dyadic.Instances.KExactLiftingVar
+public import GQ2.Dyadic.Instances.KExactLiftingGalK
+public import GQ2.Dyadic.Instances.QTwo
+public import GQ2.Dyadic.Instances.NpcCore
+public import GQ2.Dyadic.Instances.Cores
+public import GQ2.Dyadic.Instances.MpcCoreUnit
+public import GQ2.Dyadic.Instances.Sqrt2
+public import GQ2.Dyadic.Instances.Sqrt5
+public import GQ2.Dyadic.Instances.Sqrt10
+public import GQ2.Dyadic.Instances.SqrtNeg2
+public import GQ2.Dyadic.Instances.N0Exact
+public import GQ2.Dyadic.Instances.LExact
+public import GQ2.Dyadic.Instances.M0Exact
+public import GQ2.Dyadic.Instances.NpcExact
+public import GQ2.Dyadic.Instances.MpcExact
+public import GQ2.Dyadic.Instances.Fields
+public import GQ2.Dyadic.ResidueNormBridge
+public import GQ2.Dyadic.ResidueLocalFieldBridge
+public import GQ2.Dyadic.RamificationInertiaBridge
+public import GQ2.Dyadic.Instances.SqrtNeg10
+public import GQ2.Dyadic.LiftingDualityG
+public import GQ2.Dyadic.Instances.LSourceComparison
+public import GQ2.Dyadic.Instances.LSourceComparisonCard
+public import GQ2.Dyadic.Instances.LFlexibleH2
+public import GQ2.Dyadic.Instances.LFlexibleH2Naturality
+public import GQ2.Dyadic.Instances.LWordDelta
+public import GQ2.Dyadic.Instances.LWordExact
+public import GQ2.Dyadic.Instances.LDeltaComparison
+public import GQ2.Dyadic.Instances.LH2ComparisonDevissage
+public import GQ2.Dyadic.Instances.GammaLH2RightExact
+public import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
+public import GQ2.Dyadic.Instances.LComparisonSquares
+public import GQ2.Dyadic.Instances.LSourceEulerCard
+public import GQ2.Dyadic.Instances.LSourceDualityAdapter
+public import GQ2.Dyadic.Instances.LSourceComposition
+public import GQ2.Dyadic.Instances.LScalarTrace
+public import GQ2.Dyadic.Instances.GammaLUniversalFox
+public import GQ2.Dyadic.Instances.LTrivialTargetFox
+public import GQ2.Dyadic.Instances.LHeisenbergResolver
+public import GQ2.Dyadic.Instances.LUniformHeisenbergResolver
+public import GQ2.Dyadic.Instances.LRoeStokesBridge
+public import GQ2.Dyadic.Instances.LRoeStokesDuality
+public import GQ2.Dyadic.Instances.LEvenQStokes
+public import GQ2.Dyadic.Instances.LRamifiedHessian
+public import GQ2.Dyadic.Instances.LRamifiedStokes
+public import GQ2.Dyadic.Instances.GammaLActionImage
+public import GQ2.Dyadic.Instances.GammaLSimpleSource
+public import GQ2.Dyadic.Instances.GammaLH2Surjectivity
+public import GQ2.Dyadic.Instances.GammaLSimpleDualReduction
+public import GQ2.Dyadic.Instances.GammaLSimpleDualSurjectivity
+public import GQ2.Dyadic.Count.HTwoModuleAsphericity
+public import GQ2.Dyadic.Count.HTwoRelationModule
+public import GQ2.Dyadic.Count.HTwoRelationModuleCokernel
+public import GQ2.Dyadic.Count.HTwoRelationModuleCokernelCounterexample
+public import GQ2.Dyadic.Count.HTwoRelationModuleGlobal
+public import GQ2.Dyadic.Count.HTwoRelationModuleRefined
+public import GQ2.Dyadic.Count.HTwoRelationModuleVectorwise
+public import GQ2.Dyadic.Count.HTwoRelationModuleInverse
+public import GQ2.Dyadic.Count.HTwoRelationBasis
+public import GQ2.Dyadic.Count.HTwoStronglyFree
+public import GQ2.Dyadic.Count.HTwoRelationFox
+public import GQ2.Dyadic.Count.HTwoFoxStronglyFree
+public import GQ2.Dyadic.Instances.GammaLRelatorRealization
+public import GQ2.Dyadic.Instances.GammaLRelatorRealizationQTwo
+public import GQ2.Dyadic.Instances.GammaLTateDirect
+public import GQ2.Dyadic.Instances.GammaLTateProviderCore
+public import GQ2.Dyadic.Instances.GammaLTateRightExact
+public import GQ2.Dyadic.Instances.GammaLScalarH2Surjectivity
+public import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
+public import GQ2.Dyadic.Instances.GammaLActionImageDevissage
+public import GQ2.Dyadic.Instances.GammaLAnalyticLeaves
+public import GQ2.Dyadic.Instances.GammaLDeterminantBridge
+public import GQ2.Dyadic.Instances.GammaLUnramifiedPhase
+public import GQ2.Dyadic.Instances.GammaLGraphHessian
+public import GQ2.Dyadic.Instances.GammaLGraphNormalForm
+public import GQ2.Dyadic.Instances.GammaLDeterminantUnramified
+public import GQ2.Dyadic.Instances.GammaLDeterminantRamified
+public import GQ2.Dyadic.Instances.GammaLRamifiedPhase
+public import GQ2.Dyadic.Instances.GammaLRamifiedGraphPhase
+public import GQ2.Dyadic.Instances.GammaLRelationModuleResolver
+public import GQ2.Dyadic.Instances.GammaLRelationModuleGlobal
+public import GQ2.Dyadic.Instances.GammaLRelationModuleRefined
+public import GQ2.Dyadic.Instances.GammaLRelationBasis
+public import GQ2.Dyadic.Instances.GammaLStronglyFree
+public import GQ2.Dyadic.Count.H2SplitRightExact
+public import GQ2.Dyadic.Count.H2SylowTransfer
+public import GQ2.Dyadic.Count.H2MaxProTwoTransport
+public import GQ2.Dyadic.Count.MaxProTwoSubgroupCriterion
+public import GQ2.Dyadic.Count.H2MaxProTwoInflationCriterion
+public import GQ2.Dyadic.Count.H2ProTwoScalarCDTwo
+public import GQ2.Dyadic.Count.H3OneRelatorAsphericity
+public import GQ2.Dyadic.Count.H3FiniteLevelFoxBoundary
+public import GQ2.Dyadic.Count.ContinuousCochainFiniteLevel
+public import GQ2.Dyadic.Count.CompletedModTwoGroupAlgebra
+public import GQ2.Dyadic.Count.CompletedModTwoFoxBoundary
+public import GQ2.Dyadic.Count.CompletedRankOneFox
+public import GQ2.Dyadic.Count.H3FiniteBarFoxAssembly
+public import GQ2.Dyadic.Count.H3FiniteBarFoxComparison
+public import GQ2.Dyadic.Count.H3FiniteBarFoxReverse
+public import GQ2.Dyadic.Count.H3SectionRefinementCoordinates
+public import GQ2.Dyadic.Count.H3FiniteBarFoxChainHomotopy
+public import GQ2.Dyadic.Count.H3FiniteBarFoxAdjoint
+public import GQ2.Dyadic.Count.H3UniversalRelationLift
+public import GQ2.Dyadic.Count.H3SqEventualRelationGeneration
+public import GQ2.Dyadic.Count.H3FiniteUniversalDegreeThreeComparison
+public import GQ2.Dyadic.Count.H3SqUnconditionalDegreeThree
+public import GQ2.Dyadic.Count.H3SqCofinalTransitionDetector
+public import GQ2.Dyadic.Count.H3SqCofinalTransitionNoGo
+public import GQ2.Dyadic.Count.H3RelationCharacterTransition
+public import GQ2.Dyadic.Count.H3CorrectedCocycleFiber
+public import GQ2.Dyadic.Count.H3CompatibleFoxInjectivity
+public import GQ2.Dyadic.Count.H3AugmentationFiltration
+public import GQ2.Dyadic.Count.H3FiniteStronglyFreeNoGo
+public import GQ2.Dyadic.Count.H3CompletedFoxReduction
+public import GQ2.Dyadic.Count.H3AugmentationSeparation
+public import GQ2.Dyadic.Count.FiniteTwoGroupAugmentationNilpotence
+public import GQ2.Dyadic.Count.H3SqRowInitialForms
+public import GQ2.Dyadic.Count.H3FoxMagnusJet
+public import GQ2.Dyadic.Count.H3SqQuadraticPBW
+public import GQ2.Dyadic.Count.H3SqQuadraticDiamond
+public import GQ2.Dyadic.Count.H3CompletedMagnusGradedBridge
+public import GQ2.Dyadic.Count.H3CompletedAugmentationGenerators
+public import GQ2.Dyadic.Count.H3CompletedAugmentationPowers
+public import GQ2.Dyadic.Count.H3CompletedMagnusKernelIdentity
+public import GQ2.Dyadic.Count.H3CompletedQuadraticRelation
+public import GQ2.Dyadic.Count.H3CompletedMagnusPropagation
+public import GQ2.Dyadic.Count.H3SqRelationReconstructionTransport
+public import GQ2.Dyadic.Count.H3CompletedCubicObstruction
+public import GQ2.Dyadic.Count.H3CompletedCubicAlgebraDetector
+public import GQ2.Dyadic.Count.H3CompletedCubicPBWColumnSound
+public import GQ2.Dyadic.Count.H3CompletedCubicFiniteOperator
+public import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeThree
+public import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeOneReverse
+public import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeTwoReverse
+public import GQ2.Dyadic.Count.H3SqAdjointReconstructionDefect
+public import GQ2.Dyadic.Count.H3SqReconstructionFiniteDetector
+public import GQ2.Dyadic.Count.H3SqReconstructionCoordinateDetector
+public import GQ2.Dyadic.Count.H3SqReconstructionJointLift
+public import GQ2.Dyadic.Count.H3SqReconstructionJointLiftObstruction
+public import GQ2.Dyadic.Count.H3SqReconstructionJointLiftScalarCertificate
+public import GQ2.Dyadic.Count.H3SqFiniteResidualCapstone
+public import GQ2.Dyadic.Count.H3SqReconstructionJointLiftCapstone
+public import GQ2.Dyadic.Instances.GammaLSylowRightExact
+public import GQ2.Dyadic.Count.DemushkinCDTwoCounterexample
+public import GQ2.Dyadic.Count.DemushkinEpimorphismRigidity
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageDevissage
+public import GQ2.Dyadic.Instances.GammaLDirectAsphericity
+public import GQ2.Dyadic.Instances.GammaLImageAsphericity
+public import GQ2.Dyadic.Instances.GammaLDirectRegression
+public import GQ2.Dyadic.Instances.GammaLDualityBoundary
+public import GQ2.Dyadic.Instances.GammaLEulerH2Surjectivity
+public import GQ2.Dyadic.Instances.GammaLRealizationRoute
+public import GQ2.Dyadic.Instances.GammaLReconstruction
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageProTwo
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageSchreier
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageBurnside
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageInflationCriterion
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageInflationKernel
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
+public import GQ2.Dyadic.Instances.GalKMaxProTwoOpenDescent
+public import GQ2.Dyadic.Count.H3SqTateDualityCapstone
+public import GQ2.Dyadic.Count.H3SqTateDualityVariableCoreCapstone
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFixedCoreCounterexample
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFinite
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
+public import GQ2.Dyadic.Instances.GammaLFieldPresentationRightExact
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageHandles
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteForwardSpanAudit
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSpan
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCharacterBoundary
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpan
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpanStep
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpanObstruction
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgression
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHigherTransgression
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCyclotomicBockstein
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgressionAtoms
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteSharpInflationKernelBoundary
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteElementaryH2
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHilbertTail
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRealizationCore
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldVariableCoreRigidity
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldVariableCoreTate
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldKernelDescent
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCoreRankOne
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageRankOne
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeSeed
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeTransgression
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeBase
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageRegression
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStage
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCharacterRefinementObstruction
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStageOne
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStageTwo
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteForwardCapstone
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteKummerArtinRecon
+public import GQ2.Dyadic.Instances.GammaLSylowPreimagePivotNu
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkedFrame
+public import GQ2.Dyadic.Instances.GammaLUnramifiedHilbertValue
+public import GQ2.Dyadic.Instances.GammaLNuKummerIdentification
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageRealizationBypass
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkingAudit
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionals
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteKernelAdaptedSupply
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionalsModel
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDigitFlip
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDigitFlipNeutral
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDigitFlipDamage
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDerivationCocycle
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSquareNeutral
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageKummerCocycle
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageKummerParity
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCubicNeutral
+public import GQ2.Dyadic.Instances.GammaLDeterminantHeadPhase
+public import GQ2.Dyadic.Instances.GammaLDeterminantUnramifiedData
+public import GQ2.Dyadic.Instances.GammaLDeterminantRamifiedData
+public import GQ2.Dyadic.Instances.GammaLDeterminantResidue
+public import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
+public import GQ2.Dyadic.Instances.CandidateEquivGalKRN
+public import GQ2.Dyadic.Instances.OddDegreeFieldWitness
+public import GQ2.Dyadic.Instances.NpcJetGeneral
+public import GQ2.Dyadic.Instances.MpcJetGeneral
+public import GQ2.Dyadic.Instances.GammaRActionImage
+public import GQ2.Dyadic.Instances.EvenHandleCoordinates
+public import GQ2.Dyadic.Instances.N0M0UniformHeisenbergResolver
+public import GQ2.Dyadic.Instances.N0M0PushedHsimp
+public import GQ2.Dyadic.Instances.N0ActionImageDevissage
+public import GQ2.Dyadic.Instances.M0ActionImageDevissage
+public import GQ2.Dyadic.Instances.NpcActionImageDevissage
+public import GQ2.Dyadic.Instances.MpcActionImageDevissage
+public import GQ2.Dyadic.Instances.N0RamifiedStokes
+public import GQ2.Dyadic.Instances.N0M0UnramifiedStokes
+public import GQ2.Dyadic.Instances.N0M0ScalarStokes
+public import GQ2.Dyadic.Instances.N0M0CompactBranches
+public import GQ2.Dyadic.Instances.M0RamifiedStokes
+public import GQ2.Dyadic.Instances.M0RamifiedBranch
+public import GQ2.Dyadic.Instances.EvenHeisPure
+public import GQ2.Dyadic.Instances.EvenMRamifiedRow
+public import GQ2.Dyadic.Instances.EvenMRamifiedPairing
+public import GQ2.Dyadic.Instances.EvenTwistedNormalStokes
+public import GQ2.Dyadic.Instances.NpcTwoEntryRamifiedRow
+public import GQ2.Dyadic.Instances.NpcRamifiedBranch
+public import GQ2.Dyadic.Instances.NpcRamifiedRow
+public import GQ2.Dyadic.Instances.NpcRamifiedPairing
+public import GQ2.Dyadic.Instances.EvenPhiNormalStokes
+public import GQ2.Dyadic.Instances.NpcUnramifiedProcyclic
+public import GQ2.Dyadic.Instances.NpcUnramifiedPairing
+public import GQ2.Dyadic.Instances.NpcUnramifiedBranch
+public import GQ2.Dyadic.Instances.NpcScalarRow
+public import GQ2.Dyadic.Instances.EvenScalarSeparation
+public import GQ2.Dyadic.Instances.NpcUnramifiedScalar
+public import GQ2.Dyadic.Instances.MpcUnramifiedBranch
+public import GQ2.Dyadic.Instances.MpcPairings
+public import GQ2.Dyadic.Instances.MpcRamifiedPairing
+public import GQ2.Dyadic.Instances.MpcRamifiedRow
+public import GQ2.Dyadic.Instances.EvenForwardRouteSkeleton
+public import GQ2.Dyadic.Instances.EvenDemushkinQ
+public import GQ2.Dyadic.Instances.EvenModelH2
+public import GQ2.Dyadic.Instances.EvenModelDemushkin
+public import GQ2.Dyadic.Instances.EvenModelCupForm
+public import GQ2.Dyadic.Instances.EvenNLabWitness
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageArithmeticResidual
+public import GQ2.Dyadic.GammaRHom
+public import GQ2.Dyadic.SourceTransport
+public import GQ2.Dyadic.Count.Lifts
+public import GQ2.Dyadic.Count.Variation
+public import GQ2.Dyadic.Count.Separation
+public import GQ2.Dyadic.GaussZ.FinalDK
+public import GQ2.Dyadic.Count.Separating
+public import GQ2.Dyadic.Count.Marking
+public import GQ2.Dyadic.TameQuotientK
+public import GQ2.Dyadic.TameBoundary
+public import GQ2.Dyadic.MarkedCore.Cores
+public import GQ2.Dyadic.MarkedCore.HandleMix
+public import GQ2.Dyadic.MarkedCore.HandleMixEquiv
+public import GQ2.Dyadic.MarkedCore.HandleMixFrame
+public import GQ2.Dyadic.MarkedCore.HandleMixClear
+public import GQ2.Dyadic.MarkedCore.HandleMixInst
+public import GQ2.Dyadic.MarkedCore.CoreMix
+public import GQ2.Dyadic.MarkedCore.ClearWide
+public import GQ2.Dyadic.MarkedCore.Variance
+public import GQ2.Dyadic.MarkedCore.CoreMixM
+public import GQ2.Dyadic.MarkedCore.MScaling
+public import GQ2.Dyadic.MarkedCore.MScalingHandles
+public import GQ2.Dyadic.MarkedCore.M
+public import GQ2.Dyadic.MarkedCore.N
+public import GQ2.Dyadic.MarkedCore.MFrame
+public import GQ2.Dyadic.MarkedCore.MFrameExists
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+public import GQ2.Dyadic.MarkedCore.MFrameApi
+public import GQ2.Dyadic.MarkedCore.NFrameAlphaOne
+public import GQ2.Dyadic.MarkedCore.CoVDischarge
+public import GQ2.Dyadic.MarkedCore.Certificate
+public import GQ2.Dyadic.MarkedCore.CompactCoV
+public import GQ2.Dyadic.MarkedMaxProTwo
+public import GQ2.Dyadic.CyclotomicKummerBridge
+public import GQ2.Dyadic.CyclotomicKummerBridgeModEight
+public import GQ2.Dyadic.ProTwoReciprocity
+public import GQ2.Dyadic.FiniteTwoLocalReciprocity
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityKummer
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityTateKummer
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummer
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherMuNDual
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummerExact
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherHilbert90
+public import GQ2.Dyadic.PrincipalUnitTorsion
+public import GQ2.Dyadic.PrincipalUnitCompletion
+public import GQ2.Dyadic.DepthPower
+public import GQ2.Dyadic.DemushkinQRamifiedI
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageDemushkinQSupply
+public import GQ2.Dyadic.OddDegreeRamifiedI
+public import GQ2.Dyadic.MultiplicativeDecomposition
+public import GQ2.ProPCompletionFunctor
+public import GQ2.ProPCompletionOddIndex
+public import GQ2.Dyadic.ProTwoCompletionDecomposition
+public import GQ2.Dyadic.RamifiedPackPow
+public import GQ2.Dyadic.RamifiedCountPow
+public import GQ2.Dyadic.MaxProTwoCohomology
+public import GQ2.Dyadic.MarkedRecipBundle
+public import GQ2.Dyadic.OrientedTameBundle
+public import GQ2.Dyadic.Recursion.Frame
+public import GQ2.Dyadic.Recursion.Numerics
+public import GQ2.Dyadic.Recursion.Covers
+public import GQ2.Dyadic.Recursion.Partition
+public import GQ2.Dyadic.Recursion.Recursion
+public import GQ2.Dyadic.Recursion.InputsRN
+public import GQ2.Dyadic.Recursion.Block
+public import GQ2.Dyadic.Recursion.PropSevenFour
+public import GQ2.Dyadic.Recursion.BlockFormFields
+public import GQ2.Dyadic.Recursion.BlockEnrichment
+public import GQ2.Dyadic.Recursion.BlockHeadDat
+public import GQ2.Dyadic.Recursion.Kappa
+public import GQ2.Dyadic.Recursion.Terminal
+public import GQ2.Dyadic.Recursion.Induction
+public import GQ2.Dyadic.Recursion.MStageCount
+public import GQ2.Dyadic.Recursion.MasterCount
+public import GQ2.Dyadic.Recursion.Bridge
+public import GQ2.Dyadic.Recursion.RStage
+public import GQ2.Dyadic.Recursion.BlockRStage
+public import GQ2.Dyadic.Recursion.Splice
+public import GQ2.Dyadic.Recursion.Phase140
+public import GQ2.Dyadic.Recursion.Phase140Assembly
+public import GQ2.Dyadic.Recursion.Prop89Close
+public import GQ2.Dyadic.Recursion.ClosedRN
+public import GQ2.Dyadic.SourceDataN
+public import GQ2.Dyadic.ThmFourTwoN
+public import GQ2.Dyadic.ThmFourTwoRN
+public import GQ2.Dyadic.CertificateSupplyRN
+public import GQ2.Dyadic.CertificateSupplyFamilyRN
+public import GQ2.Dyadic.Instances.MpcSelectedScalar
+public import GQ2.Dyadic.Instances.MpcSelectedRamified
+public import GQ2.Dyadic.Parameters
+public import GQ2.Dyadic.FinitelyGeneratedK
+public import GQ2.Dyadic.Projectivity
+public import GQ2.Dyadic.LocalGauss.EulerShapiro
+public import GQ2.Dyadic.LocalGauss.Q0
+public import GQ2.Dyadic.LocalGauss.PairingK
+public import GQ2.Dyadic.LocalGauss.Unramified
+public import GQ2.Dyadic.LocalGauss.DeepPackage
+public import GQ2.Dyadic.LocalGauss.OrbitVanishK
+public import GQ2.Dyadic.LocalGauss.ReadPerOrbitK
+public import GQ2.Dyadic.LocalGauss.InvolutionSpliceK
+public import GQ2.Dyadic.LocalGauss.VanishCloseK
+public import GQ2.Dyadic.LocalGauss.Ramified
+public import GQ2.Dyadic.LocalGauss.Main
+public import GQ2.Dyadic.SqCore.Cores
+public import GQ2.Dyadic.SqCore.InitialForm
+public import GQ2.Dyadic.SqCore.Rank3
+public import GQ2.Dyadic.SqCore.PivotLemma
+public import GQ2.Dyadic.SqCore.Certificate
+public import GQ2.Dyadic.SqCore.HandleMixFixesCore
+public import GQ2.Dyadic.SqCore.EichlerReduction
+public import GQ2.Dyadic.SqCore.EichlerSeeds
+public import GQ2.Dyadic.SqCore.ChiFreeClearing
+public import GQ2.Dyadic.SqCore.NuSeeds
+public import GQ2.Dyadic.SqCore.NuSeedWide
+public import GQ2.Dyadic.SqCore.JointClearing
+public import GQ2.Dyadic.SqCore.PivotCoreMoves
+public import GQ2.Dyadic.SqCore.PivotUnitizer
+public import GQ2.Dyadic.SqCore.PivotSeedTransport
+public import GQ2.Dyadic.SqCore.PivotClimb
+public import GQ2.Dyadic.SqCore.PivotSeedD0
+public import GQ2.Dyadic.SqCore.HandleEichler
+public import GQ2.Dyadic.SqCore.DsqDemushkin
+public import GQ2.Dyadic.SqCore.LamFrames
+public import GQ2.Dyadic.SqCore.UVFrames
+public import GQ2.Dyadic.SqCore.ArbFrames
+public import GQ2.Dyadic.SqCore.CommFrames
+public import GQ2.Dyadic.SqCore.EichRefutation
+public import GQ2.Dyadic.SqCore.GradedTwo
+public import GQ2.Dyadic.SqCore.GradedThree
+public import GQ2.Dyadic.SqCore.GradedSelect
+public import GQ2.Dyadic.SqCore.GradedContain
+public import GQ2.Dyadic.SqCore.GradedSigma
+public import GQ2.Dyadic.SqCore.GradedVanish
+public import GQ2.Dyadic.SqCore.GradedFour
+public import GQ2.Dyadic.SqCore.GradedLift
+public import GQ2.Dyadic.SqCore.GradedContainFour
+public import GQ2.Dyadic.SqCore.GradedGammaTwo
+public import GQ2.Dyadic.SqCore.GradedObstructionPlus
+public import GQ2.Dyadic.SqCore.GradedSigmaFour
+public import GQ2.Dyadic.SqCore.GradedFourHom
+public import GQ2.Dyadic.SqCore.GradedFourRow
+public import GQ2.Dyadic.SqCore.GradedFourMirror
+public import GQ2.Dyadic.SqCore.GradedLatticeWide
+public import GQ2.Dyadic.SqCore.GradedFourCleared
+public import GQ2.Dyadic.SqCore.GradedFourTwoLive
+public import GQ2.Dyadic.SqCore.GradedFrameNecessity
+public import GQ2.Dyadic.SqCore.GradedFourSharp
+public import GQ2.Dyadic.SqCore.GradedFive
+public import GQ2.Dyadic.SqCore.GradedFiveDefect
+public import GQ2.Dyadic.SqCore.GradedSigmaFive
+public import GQ2.Dyadic.SqCore.GradedFiveBlind
+public import GQ2.Dyadic.SqCore.GradedFiveForce
+public import GQ2.Dyadic.SqCore.GradedFiveFrame
+public import GQ2.Dyadic.SqCore.GradedFiveNecessity
+public import GQ2.Dyadic.SqCore.GradedFiveStageFour
+public import GQ2.Dyadic.SqCore.GradedBlockRead
+public import GQ2.Dyadic.SqCore.GradedStageFrame
+public import GQ2.Dyadic.SqCore.GradedFiveGammaTwo
+public import GQ2.Dyadic.SqCore.GradedStageNecessity
+public import GQ2.Dyadic.SqCore.GradedStageSharp
+public import GQ2.Dyadic.SqCore.GradedBlockFrame
+public import GQ2.Dyadic.SqCore.GradedGammaTwoPoint
+public import GQ2.Dyadic.SqCore.GradedStageSeparate
+public import GQ2.Dyadic.SqCore.GradedGammaTwoCentral
+public import GQ2.Dyadic.SqCore.GradedBlockSecond
+public import GQ2.Dyadic.SqCore.GradedFiveLive
+public import GQ2.Dyadic.SqCore.GradedStageFour
+public import GQ2.Dyadic.SqCore.GradedStageFourClosed
+public import GQ2.Dyadic.SqCore.GradedLcsGens
+public import GQ2.Dyadic.SqCore.GradedLiveGammaTwo
+public import GQ2.Dyadic.SqCore.GradedFiveSepZero
+public import GQ2.Dyadic.SqCore.GradedGammaTwoCensus
+public import GQ2.Dyadic.SqCore.GradedForceSharp
+public import GQ2.Dyadic.SqCore.GradedConsolShift
+public import GQ2.Dyadic.SqCore.GradedConsolLegal
+public import GQ2.Dyadic.SqCore.GradedSeven
+public import GQ2.Dyadic.SqCore.GradedSepSix
+public import GQ2.Dyadic.SqCore.GradedCensusHorn
+public import GQ2.Dyadic.SqCore.GradedCensusAchieve
+public import GQ2.Dyadic.SqCore.GradedConsolLegalPoints
+public import GQ2.Dyadic.SqCore.TwoCentralFacts
+public import GQ2.Dyadic.SqCore.GradedLimit
+public import GQ2.Dyadic.SqCore.GradedBridge
+public import GQ2.Dyadic.SqCore.GradedClassFour
+public import GQ2.Dyadic.SqCore.GradedGammaThreeFour
+public import GQ2.Dyadic.SqCore.GradedClassFourIdentity
+public import GQ2.Dyadic.SqCore.GradedRelatorBase
+public import GQ2.Dyadic.SqCore.GradedClassFive
+public import GQ2.Dyadic.SqCore.GradedClassFourKnob
+public import GQ2.Dyadic.SqCore.GradedGammaFourFive
+public import GQ2.Dyadic.SqCore.GradedClassFiveKnob
+public import GQ2.Dyadic.SqCore.GradedClassFourDefect
+public import GQ2.Dyadic.SqCore.GradedClassFiveJoin
+public import GQ2.Dyadic.SqCore.GradedClassFourCompose
+public import GQ2.Dyadic.SqCore.GradedUniformTower
+public import GQ2.Dyadic.SqCore.GradedDeltaFunctionals
+public import GQ2.Dyadic.SqCore.GradedUniformJoin
+public import GQ2.Dyadic.SqCore.GradedJoinBase
+public import GQ2.Dyadic.SqCore.GradedBaseDecide
+public import GQ2.Dyadic.SqCore.GradedAbsorption
+public import GQ2.Dyadic.SqCore.GradedDepthThree
+public import GQ2.Dyadic.SqCore.GradedExtraction
+public import GQ2.Dyadic.SqCore.GradedXFree
+public import GQ2.Dyadic.SqCore.GradedUniformGen
+public import GQ2.Dyadic.SqCore.GradedOddClose
+public import GQ2.Dyadic.SqCore.GradedClearing
+public import GQ2.Dyadic.SqCore.GradedRowMove
+public import GQ2.Dyadic.SqCore.GradedRowLadder
+public import GQ2.Dyadic.SqCore.GradedRowResidue
+public import GQ2.Dyadic.SqCore.GradedRowUniform
+public import GQ2.Dyadic.LabuteInterface
+public import GQ2.Dyadic.OrientationCorrection
+public import GQ2.Dyadic.NpcJet.Defs
+public import GQ2.Dyadic.NpcJet.Omega
+public import GQ2.Dyadic.NpcJet.Seams
+public import GQ2.Dyadic.NpcJet.Main
+public import GQ2.Dyadic.NpcJet.Handles
+public import GQ2.Dyadic.Instances.GammaLFoxCounterexample
+public import GQ2.Dyadic.Instances.GammaLRelationCharacterVectorwise
+public import GQ2.Dyadic.Instances.GammaLRelationCharacterTrivialAction
+public import GQ2.Dyadic.Instances.GammaLScalarKernelRelationStep
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteDegreeThree
+public import GQ2.Dyadic.Instances.GammaLOddDegreeRealization
+public import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
+public import GQ2.Dyadic.Instances.GammaLSqCupAdaptedFrameGeneration
+public import GQ2.Dyadic.Instances.GammaLOddDegreeSingleResidual
+public import GQ2.Dyadic.Instances.GammaLOddDegreePresentingFrame
+public import GQ2.Dyadic.Instances.GammaLOddDegreeJointClearing
+public import GQ2.Dyadic.Instances.GammaLNuAdaptedPlacement
+public import GQ2.Dyadic.Instances.GammaLNuAdaptedKappaValue
+public import GQ2.Dyadic.Instances.GammaLNuAdaptedFrame
+public import GQ2.Dyadic.Instances.SqModelCupForm
+public import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
+public import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
+public import GQ2.Dyadic.Instances.GammaLOddDegreeBridgePivot
+public import GQ2.Dyadic.Instances.DegreeOneNesting
+public import GQ2.Dyadic.Instances.StageAbstraction
+public import GQ2.Dyadic.Instances.StageAbstractionLSq
+public import GQ2.Dyadic.Instances.StageAbstractionEvenWords
+public import GQ2.Dyadic.Instances.StageAbstractionEvenModel
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRowSupply
+public import GQ2.Dyadic.Instances.StageAbstractionDeepCorrections
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFinite
+public import GQ2.Dyadic.Instances.StageAbstractionEvenTransgression
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrameCore
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameN
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameM
+public import GQ2.Dyadic.Instances.StageAbstractionEvenLevelThree
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpanStep
+public import GQ2.Dyadic.Instances.StageAbstractionEvenSharpHandles
+public import GQ2.Dyadic.Instances.StageAbstractionEvenBracketSpan
+public import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
+public import GQ2.Dyadic.Instances.StageAbstractionEvenKernelAdapted
+public import GQ2.Dyadic.Instances.StageAbstractionEvenAssembly
+public import GQ2.Dyadic.Instances.StageAbstractionEvenDerivKer
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRawToBracket
+public import GQ2.Dyadic.Instances.StageAbstractionEvenClimbFinal
+public import GQ2.Dyadic.Instances.EvenDemushkin
+public import GQ2.Dyadic.Instances.EvenCyclotomicRange
+public import GQ2.Dyadic.Instances.StageAbstractionEvenPerK
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrameDeep
+public import GQ2.Dyadic.Instances.StageAbstractionEvenDigit
+public import GQ2.Dyadic.Instances.StageAbstractionEvenEndpoint
+public import GQ2.Dyadic.Instances.EvenDeepIsotropy
+public import GQ2.Dyadic.Instances.EvenRouteWitness
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFlip
+public import GQ2.Dyadic.Instances.EvenRouteCarried
+public import GQ2.Dyadic.Instances.EvenAlphaTwo
+public import GQ2.Dyadic.Instances.EvenSlotZero
+public import GQ2.Dyadic.Instances.EvenResidual
+public import GQ2.Dyadic.Instances.EvenRouteModel
+public import GQ2.Dyadic.Instances.EvenRouteAudit
+public import GQ2.Dyadic.Instances.EvenRouteFinal
+public import GQ2.Dyadic.Instances.EvenFamilyConstruct
+public import GQ2.Dyadic.Instances.EvenFamilyStatus
+public import GQ2.Dyadic.Instances.EvenParityKummer
+public import GQ2.Dyadic.Instances.EvenParityModel
+public import GQ2.Dyadic.Instances.EvenRangeModelFields
+public import GQ2.Dyadic.Instances.EvenRangePolish
+public import GQ2.Dyadic.Instances.EvenParityFlags
+public import GQ2.Dyadic.Instances.EvenUnramified
+public import GQ2.Dyadic.Instances.EvenAlphaOne
+public import GQ2.Dyadic.Instances.NFrameAlphaOneInvariants
+public import GQ2.Dyadic.Instances.EvenStratumPoint
+public import GQ2.Dyadic.Instances.EvenStratumFrame
+public import GQ2.Dyadic.Instances.EvenStratumShift
+public import GQ2.Dyadic.Instances.EvenStratumRowFrame
+public import GQ2.Dyadic.Main
+public import GQ2.Dyadic.GeneralAssembly
+public import GQ2.Dyadic.GeneralCertificates
+public import GQ2.Dyadic.Instances.FieldBranchIdentification
+public import GQ2.Dyadic.Instances.FieldBranchIdentificationTied
+public import GQ2.Dyadic.Instances.FieldUnimodularity
+public import GQ2.Dyadic.Instances.FieldSqrtFiveUnramified
+public import GQ2.Dyadic.Instances.MpcCertificate
+public import GQ2.Dyadic.Instances.MpcRowData
+public import GQ2.Dyadic.Instances.AskCounting
+public import GQ2.Dyadic.Instances.OddIdentification
+public import GQ2.Dyadic.Instances.MpcNormValues
+public import GQ2.Dyadic.Instances.CanonicalRecords
+public import GQ2.Dyadic.Instances.MpcOrbit
+public import GQ2.Dyadic.Instances.RowClauses
+public import GQ2.Dyadic.Instances.MpcWord
+public import GQ2.Dyadic.Instances.RecordBlocks
+public import GQ2.Dyadic.Instances.MpcBuild
+public import GQ2.Dyadic.Instances.MpcLadder
+public import GQ2.Dyadic.Instances.WordPhase
+public import GQ2.Dyadic.Instances.WordPhaseModel
+public import GQ2.Dyadic.Instances.WordPhaseSeam
+public import GQ2.Dyadic.Instances.GaussPhaseValues
+public import GQ2.Dyadic.Instances.MpcWordPhaseSeam
+public import GQ2.Dyadic.Instances.MpcUnramifiedHessian
+public import GQ2.Dyadic.Instances.PlusFormLinearShift
+public import GQ2.Dyadic.Instances.MpcWordPhaseData
+public import GQ2.Dyadic.Instances.MpcSqrtTenDeterminant
+public import GQ2.Dyadic.Instances.MpcSqrtNegTenWordPhaseData
+public import GQ2.Dyadic.Instances.MpcSqrtNegTenDeterminant
+public import GQ2.Dyadic.Instances.WordPhaseCompactNData
+public import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
+public import GQ2.Dyadic.Instances.WordPhaseCompactNGeneric
+public import GQ2.Dyadic.Instances.N0GeneralLevelZero
+public import GQ2.Dyadic.Instances.N0FamilyFinal
+public import GQ2.Dyadic.Instances.WordPhaseCompactMUnramifiedBoundary
+public import GQ2.Dyadic.Instances.M0FamilyField
+public import GQ2.Dyadic.Instances.M0C0PivotAudit
+public import GQ2.Dyadic.Instances.M0C0PivotAutomorphism
+public import GQ2.Dyadic.Instances.M0FieldPivotInvariant
+public import GQ2.Dyadic.Instances.M0FieldPivotCup
+public import GQ2.Dyadic.Instances.M0FieldPivotHilbert
+public import GQ2.Dyadic.Instances.M0FieldPivotUniformizer
+public import GQ2.Dyadic.Instances.M0FieldPivotArtin
+public import GQ2.Dyadic.Instances.M0FieldPivotArtinValue
+public import GQ2.Dyadic.Instances.M0FieldPivotArtinExact
+public import GQ2.Dyadic.Instances.M0FieldUniformizerDInvariant
+public import GQ2.Dyadic.Instances.M0FieldUniformizerDeepClass
+public import GQ2.Dyadic.Instances.M0FieldPivotParityNoGo
+public import GQ2.Dyadic.Instances.M0FieldNuUnramifiedBridge
+public import GQ2.Dyadic.Instances.M0FieldNuOddResidue
+public import GQ2.Dyadic.Instances.M0FieldNuOddResidueSpectral
+public import GQ2.Dyadic.Instances.KappaResolverTransport
+public import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
+public import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedComparison
+public import GQ2.Dyadic.Instances.WordPhaseCompactMBoundary
+public import GQ2.Dyadic.Instances.WordPhaseCompactMFinalBase
+public import GQ2.Dyadic.Instances.WordPhaseCompactMFinal
+public import GQ2.Dyadic.Instances.WordPhaseCompactMHandleData
+public import GQ2.Dyadic.Instances.WordPhaseCompactMHandleComparison
+public import GQ2.Dyadic.Instances.WordPhaseCompactMHandleBoundary
+public import GQ2.Dyadic.Instances.M0FamilyFinal
+public import GQ2.Dyadic.Instances.NpcCandidateScalar
+public import GQ2.Dyadic.Instances.NpcCandidateStokes
+public import GQ2.Dyadic.Instances.NpcCandidateRN
+public import GQ2.Dyadic.Instances.NpcCandidateFinal
+public import GQ2.Dyadic.Instances.NpcCertificate
+public import GQ2.Dyadic.Instances.NpcCertificateLevel
+public import GQ2.Dyadic.Instances.NpcPlanePrimitive
+public import GQ2.Dyadic.Instances.NpcFamilyFinal
+public import GQ2.Dyadic.Instances.NpcPlanePrimitiveField
+public import GQ2.Dyadic.Instances.NpcFieldSelectorAudit
+public import GQ2.Dyadic.Instances.NpcWordPhaseModel
+public import GQ2.Dyadic.Instances.NpcDeterminantBase
+public import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
+public import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
+public import GQ2.Dyadic.Instances.NpcRamifiedPowCharge
+public import GQ2.Dyadic.Instances.NpcRamifiedDiagonal
+public import GQ2.Dyadic.Instances.NpcRamifiedComparison
+public import GQ2.Dyadic.Instances.NpcBoundaryFinal
+public import GQ2.Dyadic.Instances.NpcDeterminantFinal
+public import GQ2.Dyadic.Instances.NpcWordPhaseTrace
+public import GQ2.Dyadic.Instances.NpcWordPhaseSeam
+public import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
+public import GQ2.Dyadic.Instances.NpcUnramifiedDiagonal
+public import GQ2.Dyadic.Instances.NpcUnramifiedComparison
+public import GQ2.Dyadic.Instances.MpcCandidateScalar
+public import GQ2.Dyadic.Instances.MpcCandidateStokes
+public import GQ2.Dyadic.Instances.MpcCandidateRN
+public import GQ2.Dyadic.Instances.MpcCandidateFinal
+public import GQ2.Dyadic.Instances.MpcHandlePhaseData
+public import GQ2.Dyadic.Instances.MpcUnramifiedHandleHessian
+public import GQ2.Dyadic.Instances.MpcUnramifiedHandleComparison
+public import GQ2.Dyadic.Instances.MpcGeneralHandleRealization
+public import GQ2.Dyadic.Instances.MpcGeneralHandleCertificate
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamily
+public import GQ2.Dyadic.Instances.MpcUnramifiedProjectedData
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyFinal
+public import GQ2.Dyadic.Instances.MpcUnramifiedProjectedComparison
+public import GQ2.Dyadic.Instances.MpcRamifiedProjectedComparison
+public import GQ2.Dyadic.Instances.MpcHandleBoundary
+public import GQ2.Dyadic.Instances.MpcHandleDeterminant
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyClosed
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyCanonical
+public import GQ2.Dyadic.Instances.MpcFieldPivotFiltered
+public import GQ2.Dyadic.Instances.MpcFieldPivotDigitProducer
+public import GQ2.Dyadic.Instances.MpcTrueFilteredPlacement
+public import GQ2.Dyadic.Instances.MpcFalseRankFourResidual
+public import GQ2.Dyadic.Instances.MpcTrueRankFourResidual
+public import GQ2.Dyadic.Instances.MpcGeneralHandlePivotBoundary
+public import GQ2.Dyadic.Instances.MpcGeneralHandleShiftRecipe
+public import GQ2.Dyadic.Instances.MpcGeneralHandleStandardStabilization
+public import GQ2.Dyadic.Instances.MpcGeneralHandleDefectAbsorption
+public import GQ2.Dyadic.Instances.MpcOneHandleDefectObstruction
+public import GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
+public import GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
+public import GQ2.Dyadic.Instances.MpcFixedCNeutralBracketObstruction
+public import GQ2.Dyadic.Instances.MpcBalancedRowLift
+public import GQ2.Dyadic.Instances.MpcBalancedBase
+public import GQ2.Dyadic.Instances.MpcBalancedLevelThree
+public import GQ2.Dyadic.Instances.MpcCupAdaptedSeed
+public import GQ2.Dyadic.Instances.MpcBalancedClimb
+public import GQ2.Dyadic.Instances.MpcBalancedStageShift
+public import GQ2.Dyadic.Instances.MpcBalancedCoreShift
+public import GQ2.Dyadic.Instances.MpcBalancedRelativeLift
+public import GQ2.Dyadic.Instances.MpcBalancedFiniteCore
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityTorsionRow
+public import GQ2.Dyadic.Instances.MpcBalancedFiniteSpan
+public import GQ2.Dyadic.Instances.MpcBalancedRelativeSpan
+public import GQ2.Dyadic.Instances.MpcBalancedCoordinateSpan
+public import GQ2.Dyadic.Instances.MpcBalancedCoordinateCokernel
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityCokernel
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralitySpan
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralitySourceQuotient
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleZModFour
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleCoordinates
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateCokernel
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateGenerators
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityParity
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityDual
+public import GQ2.Dyadic.Instances.MpcBalancedSelectableCharacters
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCharacters
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterObstruction
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterCoordinates
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterDot
+public import GQ2.Dyadic.Instances.MpcBalancedTargetDirectionCases
+public import GQ2.Dyadic.Instances.MpcBalancedTargetParityDirections
+public import GQ2.Dyadic.Instances.MpcBalancedTargetParityCoverage
+public import GQ2.Dyadic.Instances.MpcBalancedTargetParityObstruction
+public import GQ2.Dyadic.Instances.MpcBalancedTargetParityDual
+public import GQ2.Dyadic.Instances.MpcBalancedTargetParityCABD
+public import GQ2.Dyadic.Instances.MpcBalancedTargetPrimitiveCABD
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCABDSelectable
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCABDObstruction
+public import GQ2.Dyadic.Instances.MpcOneHandleClassFourSeed
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectSuccessor
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectFiniteSpan
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCharacters
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectF2Dual
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectAmbientF2
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateF2
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectTranspose
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectAugmentedTranspose
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRankTest
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectImageRank
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectFinrank
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRankJump
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRowSpan
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRowCoefficients
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectSelectable
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRankRecurrence
+public import GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSixTarget
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSixCompactLift
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSixCorrection
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenTarget
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenPivotLift
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCorrection
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenBaseReduction
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCoordinates
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutrality
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRank
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeEquation
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeLiftIndependence
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeFiniteLiftIndependence
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenFinitePacket
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactCostFiber
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingHom
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingCriterion
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTranspose
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactObstructionCoset
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingRealization
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTarget
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTargetRank
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactFullSolution
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactFullSearch
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralConnecting
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralTarget
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralTargetRank
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralCoordinateBound
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralRankBound
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralParityQuotient
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralParityRank
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralMaximalRank
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCoveredParity
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityInteraction
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityEquation
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityExpanded
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityAdditive
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityLinearSystem
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityZModFour
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityLinearCokernel
+public import GQ2.Dyadic.Instances.MpcGeneralTowerFinal
+public import GQ2.Dyadic.Instances.EvenFamilyRangeBridge
+public import GQ2.Dyadic.Instances.EvenFamilyGeneratorData
+public import GQ2.Dyadic.Instances.FieldFamilyWitnessFromRange
+public import GQ2.Dyadic.Instances.FieldFamilySelectionRangeFinal
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
+public import GQ2.Dyadic.Instances.MFieldMobilePivotBoundary
+public import GQ2.Dyadic.Instances.MFieldCanonicalRealizationBoundary
+public import GQ2.Dyadic.Instances.MFieldCanonicalMarkingOrbit
+public import GQ2.Dyadic.Instances.MFieldCanonicalMarkingTransitivity
+public import GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
+public import GQ2.Dyadic.Instances.MFieldMobileHandleDichotomy
+public import GQ2.Dyadic.Instances.MFieldPositiveHandleDichotomy
+public import GQ2.Dyadic.Instances.MFieldHandlePivotNormalForm
+public import GQ2.Dyadic.Instances.MFieldHandleNormalBoundary
+public import GQ2.Dyadic.Instances.MFieldStrictHandleNormalForm
+public import GQ2.Dyadic.Instances.MWordCertificateOrbit
+public import GQ2.Dyadic.Instances.MRealizedCertificatePivotBoundary
+public import GQ2.Dyadic.Instances.MOrientationNaturalityBoundary
+public import GQ2.Dyadic.Instances.MpcFive
+public import GQ2.Dyadic.Instances.MpcSix
+public import GQ2.Dyadic.Instances.MpcMarkedSupply
+public import GQ2.Dyadic.Instances.MpcMarkedSixCertificate
+public import GQ2.Dyadic.Instances.MpcC6WeightedChecker
+public import GQ2.Dyadic.Instances.MpcC6WeightedCertificate
+public import GQ2.Dyadic.Instances.MpcC6WeightedTracePrefix
+public import GQ2.Dyadic.Instances.MpcC6WeightedTraceLow
+public import GQ2.Dyadic.Instances.MpcC6WeightedRelationSupport
+public import GQ2.Dyadic.Instances.MpcC6WeightedTraceFinal
+public import GQ2.Dyadic.Instances.MpcMarkedRange
+public import GQ2.Dyadic.Instances.MpcMarkedSuccessor
+public import GQ2.Dyadic.Instances.MpcMarkedSecondary
+public import GQ2.Dyadic.Instances.MpcMarkedObstructions
+public import GQ2.Dyadic.Instances.MpcMarkedUnrestricted
+public import GQ2.Dyadic.Instances.MpcMarkedCarrierAudit
+public import GQ2.Dyadic.Instances.MpcMarkedDelta
+public import GQ2.Dyadic.Instances.MpcMarkedExactness
+public import GQ2.Dyadic.Instances.MpcMarkedHeadCompletion
+public import GQ2.Dyadic.Instances.MpcInitialRelatorAbsorption
+public import GQ2.Dyadic.Instances.MpcMarkedUniform
+public import GQ2.Dyadic.Instances.LRowCand
+public import GQ2.Dyadic.Instances.MpcPivot
+public import GQ2.Dyadic.Instances.OddSeam
+public import GQ2.Dyadic.Instances.OddFrame
+public import GQ2.Dyadic.Instances.GammaLOddNuRowsFinal
+public import GQ2.Dyadic.Instances.RamifiedCertificateAnchoredSplit
+public import GQ2.Dyadic.Instances.RamifiedCertificateCompatible
+public import GQ2.Dyadic.Instances.GammaLOddCompatibleRamified
+public import GQ2.Dyadic.Instances.RamifiedCertificateCompatibleAt
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueLift
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueInertia
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueReciprocity
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueFullInertia
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueQurCompatibility
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueAction
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueCompatibleOrientedTame
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteUnramifiedQuotientComparison
+public import GQ2.Dyadic.Instances.RamifiedCertificateQurZhatFrobeniusComparison
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueFiniteFrobenius
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueAlgebraicClosure
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueExactSequence
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueFrobeniusLift
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddRootFrobeniusCompactness
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddRootFrobeniusConjugacy
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddRootLocalConjugacy
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueZhat
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusCompatibility
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusRows
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusUnitSplit
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusUniformizer
+public import GQ2.Dyadic.Instances.RamifiedCertificateZhatProTwoAmbiguity
+public import GQ2.Dyadic.Instances.RamifiedCertificateZhatFiniteRows
+public import GQ2.Dyadic.Instances.RamifiedCertificateTameUniformizerQurRow
+public import GQ2.Dyadic.Instances.RamifiedCertificateUniformizerFrobeniusRows
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueReciprocityLaw
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbstractTameReciprocityLaw
+public import GQ2.Dyadic.Instances.GammaLOddReciprocityFinal
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueBaseChange
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeUnitIndex
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeNormReciprocity
+public import GQ2.Dyadic.Instances.AnchoredInvolutionFieldNorm
+public import GQ2.Dyadic.Instances.AnchoredInvolutionNormOddness
+public import GQ2.Dyadic.Instances.AnchoredTameInertiaNormIndex
+public import GQ2.Dyadic.Instances.AnchoredTameInertiaRelativeIndex
+public import GQ2.Dyadic.Instances.AnchoredTameInertiaPrescribedUnramified
+public import GQ2.Dyadic.Instances.AnchoredTameInertiaSpectralReciprocity
+public import GQ2.Dyadic.Instances.MOrientationCharacteristic
+public import GQ2.Dyadic.Instances.MOrientationCharacteristicFinal
+public import GQ2.Dyadic.Instances.MStrictHandleResidualNoGo
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignExactBoundary
+public import GQ2.Dyadic.Instances.FieldFamilyPlacementDefectExact
+public import GQ2.Dyadic.Instances.FieldFamilyGeneralAssemblyExact
+public import GQ2.Dyadic.Instances.FieldFamilyCanonicalAssemblyNoGo
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificate
+public import GQ2.Dyadic.SourceTransportRN
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificateTransport
+public import GQ2.Dyadic.Instances.GammaRNielsenTransport
+public import GQ2.Dyadic.Instances.GammaRPWordNielsen
+public import GQ2.Dyadic.GeneralCertificatesRN
+public import GQ2.Dyadic.WordCertificateRNTransport
+public import GQ2.Dyadic.Instances.MCompactFlexibleCertificate
+public import GQ2.Dyadic.Instances.MpcFlexibleCertificate
+public import GQ2.Dyadic.Instances.FieldFlexibleEvenMFinal
+public import GQ2.Dyadic.Instances.EvenMChangedWordCertificate
+public import GQ2.Dyadic.Instances.EvenMChangedWordFieldFinal
+public import GQ2.Dyadic.Instances.GammaRPWordNielsenElementary
+public import GQ2.Dyadic.Instances.GammaRCorePresentationNielsen
+public import GQ2.Dyadic.Instances.EvenMChangedWordNoGo
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleModelAssembly
+public import GQ2.Dyadic.Instances.SourceBoundaryReplacementRN
+public import GQ2.Dyadic.Instances.SourceAnalyticCoreTransportRN
+public import GQ2.Dyadic.Instances.EvenMMobileSourceModel
+public import GQ2.Dyadic.Instances.EvenMAdaptedBoundaryNoGo
+public import GQ2.Dyadic.Instances.EvenMFlexibleModelNoGo
+public import GQ2.Dyadic.Instances.EvenMFlexibleSelectorNoGo
+public import GQ2.Dyadic.Instances.EvenMHeadHandleSource
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSource
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairCore
+public import GQ2.Dyadic.PadicOmegaProTwo
+public import GQ2.Dyadic.Instances.GammaRCorePresentationNuNormalize
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalize
+public import GQ2.Dyadic.Instances.TameInertiaProcyclic
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairTame
+public import GQ2.Dyadic.Instances.TameInertiaPrimeToTwo
+public import GQ2.Dyadic.Instances.TameInertiaPrimeToTwoCorrection
+public import GQ2.Dyadic.Instances.FiniteProfiniteResolver
+public import GQ2.Dyadic.Instances.StokesEndpointSubstitution
+public import GQ2.Dyadic.Instances.FiniteStokesResolver
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairStokes
+public import GQ2.Dyadic.Instances.FiniteLevelProfiniteResolver
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairLevelResolver
+public import GQ2.Dyadic.Instances.StokesMiddleEquiv
+public import GQ2.Dyadic.Instances.StokesReindex
+public import GQ2.Dyadic.Instances.StokesNielsen
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormal
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairStokesNoGo
+public import GQ2.Dyadic.Instances.EvenMHeadHandleMixedNielsen
+public import GQ2.Dyadic.Instances.EvenMHeadHandleMixedPairing
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPairing
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicFox
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicStokes
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRamifiedStokes
+public import GQ2.Dyadic.Instances.StokesTranspose
+public import GQ2.Dyadic.Instances.EvenHyperbolicCompletion
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicNormalize
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawHelpers
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawCore
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawNormal
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPureHead
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicGeneralFox
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawPairing
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawDetection
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawStokes
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPreNormalize
+public import GQ2.Dyadic.HeisActionCongruence
+public import GQ2.Dyadic.TameShadowWord
+public import GQ2.Dyadic.TameShadowUnramified
+public import GQ2.Dyadic.StokesKernelTransport
+public import GQ2.Dyadic.TameNormalStokes
+public import GQ2.Dyadic.TameSpliceUnramifiedStokes
+public import GQ2.Dyadic.TameRenamingStokes
+public import GQ2.Dyadic.Instances.StokesJetZero
+public import GQ2.Dyadic.Instances.StokesWordComparison
+public import GQ2.Dyadic.Instances.TameCorrectionStokes
+public import GQ2.Dyadic.Instances.TameShadowRamified
+public import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
+public import GQ2.Dyadic.Instances.OmegaPinnedLevelResolverParity
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedSupply
+public import GQ2.Dyadic.Instances.TameSpliceActionImage
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramified
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairScalar
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalizedUnramified
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSplice
+public import GQ2.Dyadic.Instances.MpcMobileNuSource
+public import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
+public import GQ2.Dyadic.Instances.GammaRUniformStokesSupply
+public import GQ2.Dyadic.Instances.GammaRUniformExactLifting
+public import GQ2.Dyadic.Instances.GammaRUniformAnalyticCore
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceSupply
+public import GQ2.Dyadic.Instances.MpcMobileSpliceSupply
+public import GQ2.Dyadic.Instances.TameSpliceAnalyticSources
+public import GQ2.Dyadic.Instances.EvenMSelectedSpliceCoverage
+public import GQ2.Dyadic.Instances.WordPhaseBoundaryMarking
+public import GQ2.Dyadic.Instances.GammaRUniformWordTrace
+public import GQ2.Dyadic.Instances.GammaRUniformWordPhaseSeam
+public import GQ2.Dyadic.Instances.GammaRUniformDeterminant
+public import GQ2.Dyadic.TameShadowHessian
+public import GQ2.Dyadic.TameShadowHessianRamified
+public import GQ2.Dyadic.HessianPinnedResolverTransport
+public import GQ2.Dyadic.TameHessianNormalization
+public import GQ2.Dyadic.SigmaNormalKernelTransport
+public import GQ2.Dyadic.SigmaNormalSpliceTransport
+public import GQ2.Dyadic.Instances.WordPhaseHeadProfiles
+public import GQ2.Dyadic.Instances.GammaRUniformProjectedPhaseSeam
+public import GQ2.Dyadic.Instances.MpcMobileUnramifiedPhase
+public import GQ2.Dyadic.Instances.MpcMobileProjectedPhase
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairPhase
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSplicePhase
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairProjectedPhase
+public import GQ2.Dyadic.Instances.WordPhaseRawUnramifiedNormal
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceNormal
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramifiedComparison
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedPhase
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedNormal
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedComparison
+public import GQ2.Dyadic.Instances.MpcMobileUnramifiedComparison
+public import GQ2.Dyadic.Instances.MpcMobileSpliceBoundary
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceBoundary
+public import GQ2.Dyadic.Instances.EvenMSelectedSpliceComplete
+public import GQ2.ProfiniteOddReflection
+public import GQ2.ProfiniteTwoPrimary
+public import GQ2.ZhatTorsion
+public import GQ2.Dyadic.Instances.LocalReciprocityOddReflection
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddCyclotomicUnramified
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddCyclotomicRamification
+public import GQ2.Dyadic.Instances.RamifiedCertificateInertiaFixedField
+public import GQ2.Dyadic.Instances.LocalReciprocityNormalizationAudit
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueUnitReciprocity
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueProTwoKernel
+public import GQ2.Dyadic.Instances.RamifiedCertificateTameInertiaContainment
+public import GQ2.Dyadic.Instances.RamifiedCertificateTameInertiaExact
+public import GQ2.Dyadic.Instances.RamifiedCertificateCanonicalResidueLift
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeOddCyclotomic
+public import GQ2.Dyadic.Instances.RamifiedCertificateAnchoredInertiaField
+public import GQ2.Dyadic.Instances.RamifiedCertificateInertiaFixedNorm
+public import GQ2.Dyadic.Instances.AnchoredInvolutionRelativeNorm
+public import GQ2.Dyadic.Instances.RamifiedCertificateCanonicalFieldData
+public import GQ2.Dyadic.Instances.FieldCanonicalParameters
+public import GQ2.Dyadic.Instances.FieldFamilySpliceSourceComplete
+public import GQ2.Dyadic.Instances.FieldFamilySpliceFinal
+public import GQ2.Dyadic.Instances.FieldFamilySpliceCanonical
+public import GQ2.MarkedReconstruction
+public import GQ2.Dyadic.TameMarkedFiniteLifts
+public import GQ2.Dyadic.TameMarkedReconstruction
+public import GQ2.Dyadic.ScalarMarkedFiniteLifts
+public import GQ2.Dyadic.ScalarMarkedReconstruction
+public import GQ2.Dyadic.ElementaryMarkedReconstruction
+public import GQ2.Dyadic.SourceBoundaryMarkingRN
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleMarkedBoundary
+public import GQ2.Dyadic.Instances.FieldFamilySpliceTameFinal
+public import GQ2.Dyadic.Instances.FieldFamilySpliceTameCanonical
+public import GQ2.SectionSeven.ProTwoKernel
+public import GQ2.CharacteristicCharacter
+public import GQ2.Dyadic.Recursion.ProTwoDecoration
+public import GQ2.Dyadic.Recursion.ProTwoRestrictedFibers
+public import GQ2.Dyadic.OrientationMasterTransport
+public import GQ2.Dyadic.Instances.NOrientationCharacteristic
+public import GQ2.Dyadic.Instances.SqOrientationCharacteristic
+public import GQ2.Dyadic.Instances.FieldCyclotomicCharacteristic
+public import GQ2.Dyadic.Instances.FieldFamilySpliceAlignedFinal
+public import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedFinal
+public import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
+public import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWord
+public import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWordFinal
+public import GQ2.Dyadic.GeneralMain
+public import GQ2.Dyadic.ResidueCard
+public import GQ2.Dyadic.Presentation
+public import GQ2.Dyadic.SigmaNormalFoxElimination
+public import GQ2.Dyadic.SigmaNormalFoxRows
+public import GQ2.Dyadic.SigmaNormalSpliceFox
+public import GQ2.Dyadic.Instances.TameSpliceFoxNormal
+public import GQ2.Dyadic.Instances.WordPhasePolarNormal
+public import GQ2.Dyadic.Word.GeneralTemplate
+public import GQ2.Dyadic.Word.GeneralTemplateM
+public import GQ2.Dyadic.Word.GeneralTemplateSplice
+public import GQ2.Dyadic.Word.GeneralTemplateEval
+public import GQ2.Dyadic.SigmaRamifiedFoxElimination
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedFoxNormal
+public import GQ2.Dyadic.Instances.FieldFamilySpliceOriginalMarked
+public import GQ2.Dyadic.SigmaNormalFoxPolynomialInverse
+public import GQ2.Dyadic.Instances.TameSpliceScalarFoxNormal
+public import GQ2.Dyadic.Instances.WordPhaseAdditiveNormal
+public import GQ2.Dyadic.Instances.WordPhaseSpliceAdditiveNormal
+public import GQ2.Dyadic.TameShadowTauColumn
+public import GQ2.Dyadic.Instances.TameSpliceUnramifiedFoxRows
+public import GQ2.Dyadic.SigmaRamifiedFoxPolynomialInverse
+public import GQ2.Dyadic.Instances.TameSpliceFoxCertificates
+public import GQ2.Dyadic.Certificates.LJacobian
+public import GQ2.Dyadic.Word.GeneralTemplateLN
+public import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+public import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
+public import GQ2.Dyadic.Instances.TameSpliceHessianCertificates
+public import GQ2.Dyadic.Instances.TameSplicePolynomialFoxCertificates
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedPolynomialFoxCertificates
+public import GQ2.Dyadic.MarkedCore.NScalingAudit
+public import GQ2.Dyadic.Instances.NpcPhaseAdditiveNormal
+public import GQ2.Dyadic.Instances.NpcPhaseAdditiveHead
+public import GQ2.Dyadic.Instances.NpcHessianCertificates
+public import GQ2.Dyadic.Instances.CompactNHessianCertificates
+public import GQ2.Dyadic.Instances.WordPhaseWallHandlePolarInverse
+public import GQ2.Dyadic.Instances.WordPhaseOddCertificates
+public import GQ2.Dyadic.Instances.LPhaseAdditiveNormal
+public import GQ2.Dyadic.Instances.LHessianCertificates
+public import GQ2.Dyadic.Instances.NpcBoundaryHessianCertificates
+public import GQ2.Dyadic.Instances.CompactNBoundaryHessianCertificates
+public import GQ2.Dyadic.Instances.TameSpliceBoundaryHessianCertificates
+public import GQ2.Dyadic.Instances.WordPhaseOddPolynomialInverse
+public import GQ2.Dyadic.Word.GeneralPhaseTemplate
+public import GQ2.Dyadic.Word.GeneralFoxTemplate
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
+public import GQ2.Dyadic.Instances.LBoundaryHessianCertificates
+public import GQ2.Dyadic.Word.GeneralPhaseCoverTemplate
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateInputBinding
+public import GQ2.Dyadic.MarkedCore.NPlaneCentralCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneUnitaryShadow
+public import GQ2.Dyadic.MarkedCore.NPlanePowerSeries
+public import GQ2.Dyadic.MarkedCore.NPlaneRelativeBoundary
+public import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneMixedLieKernel
+public import GQ2.Roe.Labute.AdditiveCharacters
+public import GQ2.Dyadic.MarkedCore.NPlaneCompactness
+public import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
+public import GQ2.Dyadic.MarkedCore.FreeProTwoUnitPower
+public import GQ2.Roe.Labute.MixedPowerCongruence
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivative
+public import GQ2.Dyadic.MarkedCore.FreeNOrientation
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivativeLinear
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
+public import GQ2.Dyadic.MarkedCore.NPlaneMixedGroupKernel
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlots
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTupleDerivative
+public import GQ2.Dyadic.MarkedCore.NPlaneCrossedDefect
+public import GQ2.Dyadic.MarkedCore.ProTwoRowCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
+public import GQ2.ProTwoFiniteProduct
+public import GQ2.Dyadic.MarkedCore.FreeProTwoFiniteProduct
+public import GQ2.Dyadic.MarkedCore.NPlaneRowRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+public import GQ2.Dyadic.MarkedCore.NPlaneUnrestrictedReduction
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelAllRows
+public import GQ2.Dyadic.MarkedCore.NPlaneFullRowRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneFullRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
+public import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
+public import GQ2.Dyadic.Instances.DNAutomorphismCup
+public import GQ2.Dyadic.MarkedCore.NTorsionAdjust
+public import GQ2.Dyadic.MarkedCore.FreeProTwoModTwoCharacters
+public import GQ2.Dyadic.MarkedCore.NStabilizerFullRows
+public import GQ2.Dyadic.MarkedCore.NStabilizerFullLift
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+public import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
+public import GQ2.Dyadic.MarkedCore.NBasisRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.NBasisExactStages
+public import GQ2.Dyadic.MarkedCore.NFullFrameCompactness
+public import GQ2.Dyadic.MarkedCore.NFullFrameStageTransfer
+public import GQ2.Dyadic.MarkedCore.NBasisFullFrameLift
+public import GQ2.Dyadic.MarkedCore.NFrameMatrixLift
+public import GQ2.Dyadic.MarkedCore.NInitialCupDepth
+public import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
+public import GQ2.Dyadic.MarkedCore.NFullStabilizerLift
+public import GQ2.Dyadic.MarkedCore.MHeadCleanup
+public import GQ2.Dyadic.MarkedCore.MFullFrameCompactness
+public import GQ2.Dyadic.MarkedCore.MFullFrameStages
+public import GQ2.Dyadic.MarkedCore.MFrameMatrixLift
+public import GQ2.Dyadic.MarkedCore.MInitialCupDepth
+public import GQ2.Dyadic.MarkedCore.MFrameCupCoordinates
+public import GQ2.Dyadic.MarkedCore.MBasisRowRefinement
+public import GQ2.Dyadic.MarkedCore.MPlaneAmbientStage
+public import GQ2.Dyadic.MarkedCore.MFullStabilizerLift
+public import GQ2.Dyadic.MarkedCore.MNielsenGenerators
+public import GQ2.Dyadic.MarkedCore.NNielsenGenerators
+public import GQ2.Dyadic.MarkedCore.NNielsenFactorization
+public import GQ2.Dyadic.MarkedCore.MNielsenHandles
+public import GQ2.Dyadic.MarkedCore.NNielsenHandles
+public import GQ2.TauCeti.Instance
+public import GQ2.TauCeti.Main
+
+@[expose] public section

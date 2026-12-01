@@ -1,10 +1,13 @@
-import GQ2.Dyadic.Word.GeneralTemplateSplice
-import GQ2.Dyadic.Word.GeneralTemplateEval
-import GQ2.Dyadic.Word.GeneralPhaseTemplate
-import GQ2.Dyadic.Word.GeneralPhaseCoverTemplate
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateInputBinding
-import GQ2.Dyadic.Instances.TameSpliceBoundaryHessianCertificates
+module
+
+public import GQ2.Dyadic.Word.GeneralTemplateSplice
+public import GQ2.Dyadic.Word.GeneralTemplateEval
+public import GQ2.Dyadic.Word.GeneralPhaseTemplate
+public import GQ2.Dyadic.Word.GeneralPhaseCoverTemplate
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateInputBinding
+public import GQ2.Dyadic.Instances.TameSpliceBoundaryHessianCertificates
+public import Lean
 
 open Lean
 

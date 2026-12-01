@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.Labute.StageLemma
-import GQ2.Reconstruction
-import GQ2.DyadicNielsen
-import GQ2.Roe.DRAbelianization
-import GQ2.Roe.MarkedPro2
+module
+
+public import GQ2.Roe.Labute.StageLemma
+public import GQ2.Reconstruction
+public import GQ2.DyadicNielsen
+public import GQ2.Roe.DRAbelianization
+public import GQ2.Roe.MarkedPro2
+
+@[expose] public section
 
 /-!
 # Assembly: levelwise nonemptiness → two epis → Hopfian → `bLab`  (ticket L1/L5)

@@ -1,4 +1,8 @@
-import GQ2.Dyadic.SourceTransportRN
+module
+
+public import GQ2.Dyadic.SourceTransportRN
+
+@[expose] public section
 
 /-!
 # Boundary compatibility is stronger than abstract source equivalence

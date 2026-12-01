@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMarkedExactness
-import GQ2.Dyadic.Instances.StageAbstractionEvenDigit
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedExactness
+public import GQ2.Dyadic.Instances.StageAbstractionEvenDigit
+
+@[expose] public section
 
 /-!
 # Head completion for the marked Mpc successor
@@ -396,15 +400,15 @@ theorem mpcMk_exists_derivedBCD_approx
     group
   rwa [heq]
 
-private def rawUt {r : Nat} (x : (DM 2 0 : Type))
+def rawUt {r : Nat} (x : (DM 2 0 : Type))
     (hx : x ∈ twoCentralSeries (DM 2 0 : Type) r) : MpcMkRawSource r :=
   (1, ⟨x, hx⟩, 1, 1)
 
-private def rawUm {r : Nat} (x : (DM 2 0 : Type))
+def rawUm {r : Nat} (x : (DM 2 0 : Type))
     (hx : x ∈ twoCentralSeries (DM 2 0 : Type) r) : MpcMkRawSource r :=
   (1, 1, ⟨x, hx⟩, 1)
 
-private def rawUn {r : Nat} (x : (DM 2 0 : Type))
+def rawUn {r : Nat} (x : (DM 2 0 : Type))
     (hx : x ∈ twoCentralSeries (DM 2 0 : Type) r) : MpcMkRawSource r :=
   (1, 1, 1, ⟨x, hx⟩)
 

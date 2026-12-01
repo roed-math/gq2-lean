@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.LHeisenbergResolver
-import GQ2.Dyadic.Instances.LUniformHeisenbergResolver
+module
+
+public import GQ2.Dyadic.Instances.LHeisenbergResolver
+public import GQ2.Dyadic.Instances.LUniformHeisenbergResolver
+
+@[expose] public section
 
 /-!
 # Simple-coefficient source data for the improved L presentation
@@ -94,7 +98,7 @@ end Data
 section LTarget
 
 /-- Continuity of an action pulled back from a finite discrete quotient. -/
-private theorem continuousSMul_comp_finite_simple
+theorem continuousSMul_comp_finite_simple
     {G C A : Type*} [Monoid G] [TopologicalSpace G]
     [Monoid C] [TopologicalSpace C] [DiscreteTopology C]
     [TopologicalSpace A] [DiscreteTopology A] [SMul C A]

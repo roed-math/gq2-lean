@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcPairings
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
-import GQ2.Dyadic.Instances.FiniteLevelProfiniteResolver
-import GQ2.Dyadic.SelectedEta
-import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
+module
+
+public import GQ2.Dyadic.Instances.MpcPairings
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
+public import GQ2.Dyadic.Instances.FiniteLevelProfiniteResolver
+public import GQ2.Dyadic.SelectedEta
+public import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
+
+@[expose] public section
 
 /-!
 # Unramified Stokes duality for semantic Mpc and its normalized wild shears

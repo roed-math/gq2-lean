@@ -3,15 +3,19 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.AdmissibleLimit
-import GQ2.AppendixB
-import GQ2.BoundaryFrame
-import GQ2.FrameEnrichment
-import GQ2.HalfTorsorGammaA
-import GQ2.Prop23
-import GQ2.RadicalEdge.Data
-import GQ2.RadicalEdge.Local
-import GQ2.SectionSeven
+module
+
+public import GQ2.AdmissibleLimit
+public import GQ2.AppendixB
+public import GQ2.BoundaryFrame
+public import GQ2.FrameEnrichment
+public import GQ2.HalfTorsorGammaA
+public import GQ2.Prop23
+public import GQ2.RadicalEdge.Data
+public import GQ2.RadicalEdge.Local
+public import GQ2.SectionSeven
+
+@[expose] public section
 
 /-!
 # §8: the finite Fourier and Gauss engines (Lemmas 8.4, 8.5)
@@ -77,7 +81,7 @@ lemma sign_eq_indicator (u : ZMod 2) : sign u = (if u = 0 then 2 else 0) - 1 := 
   fin_cases u <;> decide
 
 /-- The `𝔽₂`-linear dual of a finite module is finite (inject into the function space). -/
-private instance finite_dual {W : Type*} [AddCommGroup W] [Module (ZMod 2) W] [Finite W] :
+instance finite_dual {W : Type*} [AddCommGroup W] [Module (ZMod 2) W] [Finite W] :
     Finite (Module.Dual (ZMod 2) W) :=
   Finite.of_injective (fun f => (f : W → ZMod 2)) DFunLike.coe_injective
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.NpcActionImageDevissage
-import GQ2.Dyadic.Instances.MpcExact
-import GQ2.Dyadic.Instances.M0RamifiedStokes
-import GQ2.Dyadic.Instances.NpcRamifiedBranch
-import GQ2.Dyadic.Word.FoxProd
+module
+
+public import GQ2.Dyadic.Instances.NpcActionImageDevissage
+public import GQ2.Dyadic.Instances.MpcExact
+public import GQ2.Dyadic.Instances.M0RamifiedStokes
+public import GQ2.Dyadic.Instances.NpcRamifiedBranch
+public import GQ2.Dyadic.Word.FoxProd
+
+@[expose] public section
 
 /-!
 # Action-image devissage for the corrected procyclic-`M` row

@@ -3,14 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.RStage.GammaA
-import GQ2.Roe.GammaR
-import GQ2.Roe.CorrectionR
-import GQ2.Roe.CoverLiftR
-import GQ2.Roe.Supply
-import GQ2.Roe.TrivialSelfDual
-import GQ2.Roe.DualityAssembly
-import GQ2.Roe.Devissage.EvalPairings
+module
+
+public import GQ2.RStage.GammaA
+public import GQ2.Roe.GammaR
+public import GQ2.Roe.CorrectionR
+public import GQ2.Roe.CoverLiftR
+public import GQ2.Roe.Supply
+public import GQ2.Roe.TrivialSelfDual
+public import GQ2.Roe.DualityAssembly
+public import GQ2.Roe.Devissage.EvalPairings
+
+@[expose] public section
 
 /-!
 # The `(136)` R-stage for `Γ = Γ_R`
@@ -342,7 +346,7 @@ noncomputable def wTrace_R (t : Marking C) (ht : t.TameRel) (hw : t.WildRelR)
     rw [hlam, mixedB_R_zero_right] at h58
     exact h58.symm)
 
-@[simp] private theorem wTrace_R_mk (t : Marking C) (ht : t.TameRel) (hw : t.WildRelR)
+@[simp] theorem wTrace_R_mk (t : Marking C) (ht : t.TameRel) (hw : t.WildRelR)
     (lam : ElemDual A) (hlam : (d0 (A := ElemDual A) t) lam = 0) (v : A × A) :
     wTrace_R t ht hw lam hlam (QuotientAddGroup.mk v) = lam (v.1 + v.2) := rfl
 

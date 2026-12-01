@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.Induction
-import GQ2.RadicalEdge.Bridge
-import GQ2.Half139Local
+module
+
+public import GQ2.Dyadic.Recursion.Induction
+public import GQ2.RadicalEdge.Bridge
+public import GQ2.Half139Local
+
+@[expose] public section
 
 /-!
 # The radical-edge bridge at the `K`-boundary (dyadic campaign, ticket SD-R3)

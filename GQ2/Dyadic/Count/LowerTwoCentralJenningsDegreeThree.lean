@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3CompletedAugmentationPowers
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
-import GQ2.Dyadic.SqCore.TwoCentralFacts
-import GQ2.Roe.Labute.SpanFoundation
+module
+
+public import GQ2.Dyadic.Count.H3CompletedAugmentationPowers
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+public import GQ2.Dyadic.SqCore.TwoCentralFacts
+public import GQ2.Roe.Labute.SpanFoundation
+
+@[expose] public section
 
 /-!
 # The low-degree lower-two-central to augmentation map

@@ -1,6 +1,10 @@
-import GQ2.Dyadic.GeneralCertificatesRN
-import GQ2.Dyadic.SourceTransportRN
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
+module
+
+public import GQ2.Dyadic.GeneralCertificatesRN
+public import GQ2.Dyadic.SourceTransportRN
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
+
+@[expose] public section
 
 /-!
 # Independent core and word transport for corrected certificates

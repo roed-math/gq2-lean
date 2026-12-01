@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenUnramified
+module
+
+public import GQ2.Dyadic.Instances.EvenUnramified
+
+@[expose] public section
 
 /-!
 # W70-ALPHA1: the `α = 1` even cores, computed
@@ -306,7 +310,7 @@ The committed `obsH2_DN_coordinateCup` / `obsH2_DM_coordinateCup`
 in those proofs (the coordinate characters, the pair cocycle, the factoring) needs only
 `1 ≤ α`, which `α = 1` satisfies. -/
 
-private theorem evenAlphaOne_one_le : (1 : ℕ) ≤ 1 := le_rfl
+theorem evenAlphaOne_one_le : (1 : ℕ) ≤ 1 := le_rfl
 
 /-- **The `α = 1` `N`-row obstruction is the `α = 1` `N` Gram.** -/
 theorem evenAlphaOne_obsH2_DN (h : ℕ) (v w : Fin (coreRank h) → ZMod 2) :

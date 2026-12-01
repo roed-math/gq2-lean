@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.FieldFamilySelectionRangeFinal
-import GQ2.Dyadic.Instances.M0FieldPivotInvariant
-import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
-import GQ2.Dyadic.Instances.LRowCand
-import GQ2.Dyadic.SqCore.GradedRowUniform
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilySelectionRangeFinal
+public import GQ2.Dyadic.Instances.M0FieldPivotInvariant
+public import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
+public import GQ2.Dyadic.Instances.LRowCand
+public import GQ2.Dyadic.SqCore.GradedRowUniform
+
+@[expose] public section
 
 /-!
 # The all-degree corrected family boundary

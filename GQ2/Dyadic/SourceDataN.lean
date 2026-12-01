@@ -3,15 +3,19 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.Numerics
-import GQ2.Dyadic.Recursion.Prop89Close
-import GQ2.Dyadic.Recursion.BlockHeadDat
-import GQ2.MStageCount
-import GQ2.RStage.Local
-import GQ2.Phase140.Local
-import GQ2.GaussZ.FinalD
-import GQ2.Roe.Main
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Recursion.Numerics
+public import GQ2.Dyadic.Recursion.Prop89Close
+public import GQ2.Dyadic.Recursion.BlockHeadDat
+public import GQ2.MStageCount
+public import GQ2.RStage.Local
+public import GQ2.Phase140.Local
+public import GQ2.GaussZ.FinalD
+public import GQ2.Roe.Main
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The two-sided degree-`n` source record: `SourceDataN`  (dyadic campaign, ticket SD2)

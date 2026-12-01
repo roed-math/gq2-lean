@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionEight.Fourier
+module
+
+public import GQ2.SectionEight.Fourier
+
+@[expose] public section
 
 /-!
 # §8: central double covers, liftable counts, and the lift torsor
@@ -120,7 +124,7 @@ section Twist
 variable {Y : Type} [Group Y] [Finite Y]
 
 /-- `z`-powers indexed by `𝔽₂` are multiplicative (uses only `z² = 1`). -/
-private lemma zpow_val_add (C : CentralCover Y) (x y : ZMod 2) :
+lemma zpow_val_add (C : CentralCover Y) (x y : ZMod 2) :
     C.z ^ (x + y).val = C.z ^ x.val * C.z ^ y.val := by
   have hz : ∀ n : ℕ, C.z ^ n = C.z ^ (n % 2) := fun n => by
     conv_lhs => rw [← Nat.div_add_mod n 2]
@@ -225,7 +229,7 @@ lemma scalarTwist_left_injective (g : ContinuousMonoidHom Γ C.cover) :
 open scoped Classical in
 /-- The raw `𝔽₂`-valued difference of two lifts: `0` where they agree, `1` where they differ
 by `z`. -/
-private noncomputable def liftChar (g g' : ContinuousMonoidHom Γ C.cover) (γ : Γ) : ZMod 2 :=
+noncomputable def liftChar (g g' : ContinuousMonoidHom Γ C.cover) (γ : Γ) : ZMod 2 :=
   if g γ = g' γ then 0 else 1
 
 /-- **Representation**: `g' γ = g γ · z^{liftChar γ}` for lifts agreeing under `p`. -/
@@ -243,7 +247,7 @@ private lemma liftChar_rep (g g' : ContinuousMonoidHom Γ C.cover)
     · rw [← he, mul_inv_cancel_left]
 
 /-- **Additivity** of the difference character (the torsor cocycle identity). -/
-private lemma liftChar_add (g g' : ContinuousMonoidHom Γ C.cover)
+lemma liftChar_add (g g' : ContinuousMonoidHom Γ C.cover)
     (h : ∀ γ, C.p (g γ) = C.p (g' γ)) (γ δ : Γ) :
     liftChar C g g' (γ * δ) = liftChar C g g' γ + liftChar C g g' δ := by
   apply zmod2_eq_of_val_modEq

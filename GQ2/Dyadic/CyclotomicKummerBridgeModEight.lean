@@ -1,6 +1,10 @@
-import GQ2.Dyadic.CyclotomicKummerBridge
-import GQ2.HilbertSymbolDyadic
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.CyclotomicKummerBridge
+public import GQ2.HilbertSymbolDyadic
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The independent mod-eight cyclotomic row is the Kummer class of two

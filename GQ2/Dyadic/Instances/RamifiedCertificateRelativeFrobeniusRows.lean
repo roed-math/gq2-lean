@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusCompatibility
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateRelativeFrobeniusCompatibility
+
+@[expose] public section
 
 /-!
 # The relative Frobenius comparison on reciprocity rows
@@ -32,7 +36,7 @@ local notation "ℚ̄₂" => AlgebraicClosure ℚ_[2]
 variable {K : IntermediateField ℚ_[2] ℚ̄₂}
 
 /-- A continuous `Zhat` coordinate descends through the field-side abelianization. -/
-private def zhatAbLift (f : ContinuousMonoidHom (GalK K) Zhat) :
+def zhatAbLift (f : ContinuousMonoidHom (GalK K) Zhat) :
     ContinuousMonoidHom (GalKab K) Zhat :=
   quotientLift (commClosureK K) f (by
     show (commutator (GalK K)).topologicalClosure ≤ f.toMonoidHom.ker

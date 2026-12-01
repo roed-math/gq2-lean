@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.CommFrames
-import GQ2.Roe.Labute.TwoCentralTower
+module
+
+public import GQ2.Dyadic.SqCore.CommFrames
+public import GQ2.Roe.Labute.TwoCentralTower
+
+@[expose] public section
 
 /-!
 # W67-LIMIT: the compactness assembly - the `h ≥ 1` residual, one class at a time

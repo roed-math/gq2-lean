@@ -34,23 +34,9 @@ rev = "cfc55fc58714a59dc06e6e79edc6d1d95140d3c2"
 [[lean_lib]]
 name = "GQ2"
 
-# Comparator (leanprover/comparator) verification pair for the main theorem;
-# see comparator-config.json and formalization.yaml.
-[[lean_lib]]
-name = "Challenge"
-
-[[lean_lib]]
-name = "Solution"
-
-# Axiom-free Comparator pair: the literature results are explicit bundled hypotheses.
-[[lean_lib]]
-name = "ChallengePalomar"
-
-[[lean_lib]]
-name = "SolutionPalomar"
-
-# Palomar challenges: Mathlib-only statements generated from GQ2/Vocabulary/ by
-# scripts/palomar/make_challenge.py, with their solutions.
+# Comparator (leanprover/comparator) pairs submitted to Palomar, configured by
+# comparator-qtwo.json and comparator-dyadic.json.  The challenges are Mathlib-only statements
+# generated from GQ2/Vocabulary/ by scripts/palomar/make_challenge.py.
 [[lean_lib]]
 name = "ChallengeQTwo"
 

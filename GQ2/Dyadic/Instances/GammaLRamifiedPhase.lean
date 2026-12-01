@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLUnramifiedPhase
-import GQ2.Dyadic.Instances.LRamifiedStokes
-import GQ2.Dyadic.Instances.LHeisenbergResolver
-import GQ2.GaussZ.FinalGammaA.Action
+module
+
+public import GQ2.Dyadic.Instances.GammaLUnramifiedPhase
+public import GQ2.Dyadic.Instances.LRamifiedStokes
+public import GQ2.Dyadic.Instances.LHeisenbergResolver
+public import GQ2.GaussZ.FinalGammaA.Action
+
+@[expose] public section
 
 /-!
 # The ramified word phase for the improved L presentation

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDerivationCocycle
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummerExact
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDerivationCocycle
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummerExact
+
+@[expose] public section
 
 /-!
 # The χ-twisted higher Kummer cocycle on `G_K(2)`
@@ -293,7 +297,7 @@ variable {K : IntermediateField ℚ_[2] ℚ̄₂} [FiniteDimensional ℚ_[2] K]
   [TotallyDisconnectedSpace (GalK K)]
 
 /-- `WL N` is a finite 2-group: `|ℤ/2^N| · |(ℤ/2^N)ˣ| = 2^N · 2^(N-1)`. -/
-private theorem stageKummer_isPGroup_WL {N : ℕ} (hN : 1 ≤ N) : IsPGroup 2 (WL N) := by
+theorem stageKummer_isPGroup_WL {N : ℕ} (hN : 1 ≤ N) : IsPGroup 2 (WL N) := by
   have hcard : Nat.card (WL N) = 2 ^ (N + (N - 1)) := by
     have h1 : Nat.card (WL N) = Nat.card (ZMod (2 ^ N)) * Nat.card ((ZMod (2 ^ N))ˣ) := by
       rw [Nat.card_congr (WordLift.equivProd (A := ZMod (2 ^ N)) (C := (ZMod (2 ^ N))ˣ)),

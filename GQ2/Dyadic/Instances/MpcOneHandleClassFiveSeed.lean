@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRankRecurrence
-import GQ2.Dyadic.Instances.MpcFive
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRankRecurrence
+public import GQ2.Dyadic.Instances.MpcFive
+
+@[expose] public section
 
 /-!
 # The explicit class-five seed at one handle
@@ -43,7 +47,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectFinrank
 open GQ2.Dyadic.Instances.MpcOneHandleDirectRowCoefficients
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 private theorem zcomm {z : levelQuot H 5} (hz : z ∈ zLayer H 4)
     (x : levelQuot H 5) : z * x = x * z :=

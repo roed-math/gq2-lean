@@ -1,5 +1,9 @@
-import GQ2.Dyadic.GeneralCertificates
-import GQ2.Dyadic.SourceDataRN
+module
+
+public import GQ2.Dyadic.GeneralCertificates
+public import GQ2.Dyadic.SourceDataRN
+
+@[expose] public section
 
 /-!
 # Core transport for corrected word certificates

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaRUniformWordTrace
-import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
+module
+
+public import GQ2.Dyadic.Instances.GammaRUniformWordTrace
+public import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
+
+@[expose] public section
 
 /-!
 # The quadratic obstruction-to-word-Hessian seam for an arbitrary source

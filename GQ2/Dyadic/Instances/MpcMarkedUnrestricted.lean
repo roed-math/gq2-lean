@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMarkedObstructions
-import GQ2.Dyadic.Instances.StageAbstractionEvenDerivKer
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedObstructions
+public import GQ2.Dyadic.Instances.StageAbstractionEvenDerivKer
+
+@[expose] public section
 
 /-!
 # Unrestricted four-slot corrections for the marked Mpc successor
@@ -76,7 +80,7 @@ def mpcMkRawBase (r : ℕ) (t n : (DM 2 0 : Type)) :
     (levelMk (DM 2 0 : Type) (r + 2) (dmC 2 0))
     (levelMk (DM 2 0 : Type) (r + 2) (mpcWordLetD n))
 
-private def mpcMkCanonicalBase (k : ℕ) :
+def mpcMkCanonicalBase (k : ℕ) :
     Fin (coreRank 0) → levelQuot (DM 2 0 : Type) (k + 1) :=
   fun i ↦ levelMk (DM 2 0 : Type) (k + 1) (dmGen 2 0 i)
 

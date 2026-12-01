@@ -1,11 +1,15 @@
 /-
-Copyright (c) 2026 Geoffrey Roe. All rights reserved.
+Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Geoffrey Roe
+Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.LRoeStokesBridge
-import GQ2.Dyadic.Instances.LHandleDuality
-import GQ2.Dyadic.Word.StokesTransport
+module
+
+public import GQ2.Dyadic.Instances.LRoeStokesBridge
+public import GQ2.Dyadic.Instances.LHandleDuality
+public import GQ2.Dyadic.Word.StokesTransport
+
+@[expose] public section
 
 /-!
 # Roe self-duality as a Stokes quasi-isomorphism

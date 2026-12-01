@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.CertificateSupplyRN
-import GQ2.Dyadic.Instances.GammaLActionImageDevissage
-import GQ2.Dyadic.Instances.NpcUnramifiedScalar
-import GQ2.Dyadic.Instances.MpcUnramifiedBranch
+module
+
+public import GQ2.Dyadic.CertificateSupplyRN
+public import GQ2.Dyadic.Instances.GammaLActionImageDevissage
+public import GQ2.Dyadic.Instances.NpcUnramifiedScalar
+public import GQ2.Dyadic.Instances.MpcUnramifiedBranch
+
+@[expose] public section
 
 /-!
 # Witness-polymorphic certificate supply for the corrected field selector

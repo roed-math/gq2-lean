@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
-import GQ2.Dyadic.Instances.MpcBalancedRelativeSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
+public import GQ2.Dyadic.Instances.MpcBalancedRelativeSpan
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCorrection
 
@@ -28,13 +32,13 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 private theorem chi_of_forget_eq_one {e : H}
     (he : dmForgetHandles 2 1 e = 1) : chiM 2 1 e = 1 := by
   rw [← chiM_dmForgetHandles 2 1, he, map_one]
 
-private theorem relative_mem_direct {x : levelQuot H 7}
+theorem relative_mem_direct {x : levelQuot H 7}
     (hx : x ∈ oneHandleRelativeLambdaImage 5 7) :
     x ∈ oneHandleDirectLambdaImage 5 7 := by
   obtain ⟨e, he, hef, hex⟩ :=
@@ -42,7 +46,7 @@ private theorem relative_mem_direct {x : levelQuot H 7}
   exact (mem_oneHandleDirectLambdaImage_iff_exists_exact x).mpr
     ⟨e, he, chi_of_forget_eq_one hef, hex⟩
 
-private theorem neutralRelative_mem_direct {x : levelQuot H 7}
+theorem neutralRelative_mem_direct {x : levelQuot H 7}
     (hx : x ∈ oneHandleNeutralRelativeLambdaImage 5 7) :
     x ∈ oneHandleDirectNeutralLambdaImage 5 7 := by
   obtain ⟨e, he, hef, hrow, hex⟩ :=

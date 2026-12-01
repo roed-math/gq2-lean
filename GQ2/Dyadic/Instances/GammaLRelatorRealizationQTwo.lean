@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLRelatorRealization
-import GQ2.Dyadic.Instances.GammaLRealizationRoute
-import GQ2.Dyadic.Instances.LSourceComposition
+module
+
+public import GQ2.Dyadic.Instances.GammaLRelatorRealization
+public import GQ2.Dyadic.Instances.GammaLRealizationRoute
+public import GQ2.Dyadic.Instances.LSourceComposition
+
+@[expose] public section
 
 /-!
 # Finite relator realization at the Q₂ L row

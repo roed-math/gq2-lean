@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstraction
-import GQ2.Dyadic.MarkedCore.Cores
+module
+
+public import GQ2.Dyadic.Instances.StageAbstraction
+public import GQ2.Dyadic.MarkedCore.Cores
+
+@[expose] public section
 
 /-!
 # W51-EV3AB, part a: the even word data for the abstract stage machinery

@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.KSupply
-import GQ2.Dyadic.MarkedMaxProTwo
-import GQ2.Dyadic.MarkedCore.Certificate
-import GQ2.Dyadic.MarkedCore.CompactCoV
-import GQ2.Dyadic.SelectedEta
-import GQ2.Dyadic.SqCore.Certificate
+module
+
+public import GQ2.Dyadic.Instances.KSupply
+public import GQ2.Dyadic.MarkedMaxProTwo
+public import GQ2.Dyadic.MarkedCore.Certificate
+public import GQ2.Dyadic.MarkedCore.CompactCoV
+public import GQ2.Dyadic.SelectedEta
+public import GQ2.Dyadic.SqCore.Certificate
+
+@[expose] public section
 
 /-!
 # The sound interface around the missing general Labute classification

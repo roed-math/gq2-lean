@@ -140,13 +140,13 @@ counterpart of `GQ2.SectionThree.piClassifier`. -/
 noncomputable def drClassifier : FreeProfiniteGroup (Fin 4) ⟶ DR :=
   (FreeProfiniteGroup.homEquiv (Fin 4) DR).symm ![drS, 1, drX, drY]
 
-@[simp] private lemma drClassifier_sigma : drClassifier.hom.toMonoidHom univMarking.σ = drS :=
+@[simp] lemma drClassifier_sigma : drClassifier.hom.toMonoidHom univMarking.σ = drS :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma drClassifier_tau : drClassifier.hom.toMonoidHom univMarking.τ = 1 :=
+@[simp] lemma drClassifier_tau : drClassifier.hom.toMonoidHom univMarking.τ = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma drClassifier_x0 : drClassifier.hom.toMonoidHom univMarking.x₀ = drX :=
+@[simp] lemma drClassifier_x0 : drClassifier.hom.toMonoidHom univMarking.x₀ = drX :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma drClassifier_x1 : drClassifier.hom.toMonoidHom univMarking.x₁ = drY :=
+@[simp] lemma drClassifier_x1 : drClassifier.hom.toMonoidHom univMarking.x₁ = drY :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
 /-- Through every finite 2-group level of `D_R`, the marking pushed from the pro-2 classifier is
@@ -234,19 +234,19 @@ noncomputable def PhiMaxR :
   quotientLift (proPKernel 2 (FreeProfiniteGroup (Fin 4) ⧸ NR)) phiDR
     (proPKernel_le_ker isProP_DR phiDR)
 
-@[simp] private lemma PhiMaxR_mk_gammaSigmaR :
+@[simp] lemma PhiMaxR_mk_gammaSigmaR :
     PhiMaxR (maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaSigmaR) = drS :=
   (quotientLift_quotientMk _ _ _ _).trans phiDR_gammaSigmaR
 
-@[simp] private lemma PhiMaxR_mk_gammaTauR :
+@[simp] lemma PhiMaxR_mk_gammaTauR :
     PhiMaxR (maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaTauR) = 1 :=
   (quotientLift_quotientMk _ _ _ _).trans phiDR_gammaTauR
 
-@[simp] private lemma PhiMaxR_mk_gammaX0R :
+@[simp] lemma PhiMaxR_mk_gammaX0R :
     PhiMaxR (maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaX0R) = drX :=
   (quotientLift_quotientMk _ _ _ _).trans phiDR_gammaX0R
 
-@[simp] private lemma PhiMaxR_mk_gammaX1R :
+@[simp] lemma PhiMaxR_mk_gammaX1R :
     PhiMaxR (maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaX1R) = drY :=
   (quotientLift_quotientMk _ _ _ _).trans phiDR_gammaX1R
 
@@ -357,13 +357,13 @@ noncomputable def PsiMaxR :
       maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaX1R]
     drWord_maxR_eq_one
 
-@[simp] private lemma PsiMaxR_drS :
+@[simp] lemma PsiMaxR_drS :
     PsiMaxR drS = maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaSigmaR :=
   drLiftHom_S _ _ _
-@[simp] private lemma PsiMaxR_drX :
+@[simp] lemma PsiMaxR_drX :
     PsiMaxR drX = maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaX0R :=
   drLiftHom_X _ _ _
-@[simp] private lemma PsiMaxR_drY :
+@[simp] lemma PsiMaxR_drY :
     PsiMaxR drY = maxProPMk 2 (FreeProfiniteGroup (Fin 4) ⧸ NR) gammaX1R :=
   drLiftHom_Y _ _ _
 

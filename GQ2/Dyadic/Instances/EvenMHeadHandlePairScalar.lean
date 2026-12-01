@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.TameRenamingStokes
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
-import GQ2.Dyadic.Instances.N0M0ScalarStokes
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalizedUnramified
+module
+
+public import GQ2.Dyadic.TameRenamingStokes
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
+public import GQ2.Dyadic.Instances.N0M0ScalarStokes
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalizedUnramified
+
+@[expose] public section
 
 /-!
 # Scalar Stokes duality for the all-rank head-handle pair source

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.TameShadowHessian
-import GQ2.Dyadic.HessianPinnedResolverTransport
-import GQ2.Dyadic.Instances.GammaRCorePresentationNuNormalize
+module
+
+public import GQ2.Dyadic.TameShadowHessian
+public import GQ2.Dyadic.HessianPinnedResolverTransport
+public import GQ2.Dyadic.Instances.GammaRCorePresentationNuNormalize
+
+@[expose] public section
 
 /-!
 # Normalized-head and tame-correction invariance of the quadratic phase

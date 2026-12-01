@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.CertificateMain
-import GQ2.Dyadic.Words.N0
-import GQ2.Dyadic.GammaRHom
+module
+
+public import GQ2.Dyadic.CertificateMain
+public import GQ2.Dyadic.Words.N0
+public import GQ2.Dyadic.GammaRHom
+
+@[expose] public section
 
 /-!
 # The generic candidate-side pro-`2` bridge  (dyadic campaign, ticket CB-P)

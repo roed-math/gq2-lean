@@ -67,7 +67,7 @@ def markVec (t : Marking C) : Fin 4 → C := ![t.σ, t.τ, t.x₀, t.x₁]
 def freeMarking : Marking (FreeGroup (Fin 4)) :=
   ⟨FreeGroup.of 0, FreeGroup.of 1, FreeGroup.of 2, FreeGroup.of 3⟩
 
-@[simp] private theorem freeMarking_tameValue : freeMarking.tameValue = fgTame := rfl
+@[simp] theorem freeMarking_tameValue : freeMarking.tameValue = fgTame := rfl
 
 /-- The wild relator word with the `ω₂`-powers replaced by an explicit integer exponent `e` (the
 paper's `ω₂` becomes `(·)^e` for a concrete `e = omega2Exp N`, a multiple of the relevant orders).

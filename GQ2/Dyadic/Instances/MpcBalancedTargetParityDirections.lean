@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcBalancedTargetDirectionCases
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityDual
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedTargetDirectionCases
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityDual
+
+@[expose] public section
 
 /-!
 # Parity-visible and primitive target directions

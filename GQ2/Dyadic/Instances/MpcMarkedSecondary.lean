@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMarkedSuccessor
-import GQ2.Roe.Labute.StageLemma.Congruence
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedSuccessor
+public import GQ2.Roe.Labute.StageLemma.Congruence
+
+@[expose] public section
 
 /-!
 # The secondary marked defect for the procyclic-M ladder
@@ -403,13 +407,13 @@ end Generic
 abbrev MpcMkPoint :=
   (DM 2 0 : Type) × (DM 2 0 : Type) × (DM 2 0 : Type) × (DM 2 0 : Type)
 
-private def aCorr (p : MpcMkPoint) : (DM 2 0 : Type) :=
+def aCorr (p : MpcMkPoint) : (DM 2 0 : Type) :=
   (dmB 2 0 ^ 4)⁻¹ * p.1
 
-private def cCorr (p : MpcMkPoint) : (DM 2 0 : Type) :=
+def cCorr (p : MpcMkPoint) : (DM 2 0 : Type) :=
   dmB 2 0 ^ 2 * commP (dmB 2 0 ^ 2) (dmC 2 0) * p.2.2.1
 
-private def killWord {j : ℕ} (p : MpcMkPoint) (u : MpcMkCostDomain j) :
+def killWord {j : ℕ} (p : MpcMkPoint) (u : MpcMkCostDomain j) :
     (DM 2 0 : Type) :=
   mpcLadDefect p * mpcBldIncr p.2.1 p.2.2.2 u.1 u.2.1 u.2.2.1 u.2.2.2
 

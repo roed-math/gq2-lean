@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedSeven
-import GQ2.Dyadic.SqCore.GradedFiveSepZero
+module
+
+public import GQ2.Dyadic.SqCore.GradedSeven
+public import GQ2.Dyadic.SqCore.GradedFiveSepZero
+
+@[expose] public section
 
 /-!
 # W65-SIX: the class-six sigma separation is NOT forced

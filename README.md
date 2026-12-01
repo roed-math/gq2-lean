@@ -30,10 +30,11 @@ treating displayed theorem numbers as stable; see [`docs/paper-api.md`](docs/pap
 The paper's result is complete and its proof contains no `sorry`; since 2026-07-26 neither does
 anything else in the `GQ2` library, including the follow-on campaign under
 [`GQ2/Roe/`](GQ2/Roe/) described in [Roe-candidate verification](#roe-candidate-verification) below
-(not part of the paper). The separate Comparator input
-[`Challenge.lean`](Challenge.lean) intentionally contains one `sorry` per challenge theorem: those
-are the untrusted challenge statements whose proofs are supplied by
-[`Solution.lean`](Solution.lean). The literal
+(not part of the paper). The separate Comparator inputs
+[`ChallengeQTwo.lean`](ChallengeQTwo.lean) and [`ChallengeDyadic.lean`](ChallengeDyadic.lean)
+intentionally contain one `sorry` per challenge theorem: those are the challenge statements whose
+proofs are supplied by [`SolutionQTwo.lean`](SolutionQTwo.lean) and
+[`SolutionDyadic.lean`](SolutionDyadic.lean). The literal
 form of the proved presentation theorem is
 
 ```lean
@@ -93,12 +94,8 @@ every consumer in this proof. Tau Ceti's Euler-characteristic theorem is also st
 `M : Type`; the legacy B7 theorem keeps `M : Type*` by transporting it along a `Fin (Nat.card M)`
 copy of `M`.
 
-The independent Palomar/Comparator pair
-[`ChallengePalomar.lean`](ChallengePalomar.lean) and [`SolutionPalomar.lean`](SolutionPalomar.lean)
-uses only the explicit-hypothesis route; its import-closure audit checks that none of the nine
-legacy literature declarations is present at all. The pair was locally verified, before the move
-to Lean `v4.35.0`, with Comparator commit `68a064109f01c08f47c8edc9f51d6a2bbffaa188` and the
-`lean4export` tag matching Lean `v4.31.0-rc2`.
+The explicit-hypothesis capstones (`*_of_inputs`) remain in the library; the Comparator pairs
+below use the unconditional theorems.
 
 With $x^g=g^{-1}xg$ and $[x,y]=x^{-1}y^{-1}xy$, the presented group has generators
 $\sigma,\tau,x_0,x_1$, a pro-2 normal closure of $x_0,x_1$, and relations
@@ -234,7 +231,7 @@ would appear in the capstones' `#print axioms`.
 
 [`scripts/check_axioms.sh`](scripts/check_axioms.sh) enforces the axiom census (zero), rejects
 `sorry` and `native_decide` from the `GQ2` library, and ensures that no library file declares an
-axiom. It deliberately does not treat the Comparator placeholders in `Challenge.lean` as library
+axiom. It deliberately does not treat the Comparator placeholders in the two challenge files as library
 proof gaps. Its `sorry` allowlist is empty, so a `sorry` anywhere in the library fails the check.
 It then reads the axioms each capstone actually depends on and requires them to be exactly the
 standard three, with each $\Gamma_R$ capstone printing identically to its $\Gamma_A$ twin — which
@@ -251,42 +248,51 @@ axiom.
 [`GQ2/TauCetiAxiomAudit.lean`](GQ2/TauCetiAxiomAudit.lean) imports only `GQ2.TauCeti.Main` and
 checks that none of the nine legacy declarations is in that import closure and that the four Tau
 Ceti capstones use exactly the standard three axioms.
-[`GQ2/PalomarAxiomAudit.lean`](GQ2/PalomarAxiomAudit.lean) imports only `SolutionPalomar` and
-checks the same absence and that both explicit-hypothesis solutions use only the standard three.
+[`GQ2/PalomarAxiomAudit.lean`](GQ2/PalomarAxiomAudit.lean) imports only `SolutionQTwo` and
+`SolutionDyadic` and checks that the three theorems submitted to Palomar use only the standard
+three.
 
 ### `formalization.yaml` and Comparator
 
-[`formalization.yaml`](formalization.yaml) is the repository's structured self-report. It records
-the source, scope, provenance, automation, fidelity decisions, review status, principal Lean
-declarations, and permitted axiom set using the
-[`formalization.yaml` standard](https://github.com/mathlib-initiative/formalization.yaml).
+Two files in the
+[`formalization.yaml` standard](https://github.com/mathlib-initiative/formalization.yaml) are the
+repository's structured self-report, one per Palomar entry:
+[`formalization.yaml`](formalization.yaml) for the $\mathbb{Q}_2$ theorems and
+[`docs/dyadic/formalization.yaml`](docs/dyadic/formalization.yaml) for the dyadic theorem. Each
+records the source, scope, provenance, automation, fidelity decisions, review status, principal
+Lean declarations, and permitted axiom set of its entry.
 
-The main theorem, and the $\Gamma_R$ theorem alongside it, are also packaged for
-[`leanprover/comparator`](https://github.com/leanprover/comparator):
+Three theorems are packaged for [`leanprover/comparator`](https://github.com/leanprover/comparator)
+and [Palomar](https://palomar-registry.org), in two pairs whose challenges import only Mathlib:
 
-- [`Challenge.lean`](Challenge.lean) states both theorems, one intentional `sorry` each, using only
-  the imports needed for their statements — neither reaches `GQ2/Roe/Labute/`;
-- [`Solution.lean`](Solution.lean) supplies `GQ2.main_presentation_literal` and
-  `GQ2.main_presentation_literal_roe_unconditional` as their proofs;
-- [`comparator-config.json`](comparator-config.json) names both theorems and permits exactly the
-  standard three axioms (until 2026-10-17, also the nine literature axioms) — one list, shared,
-  because the two theorems have the same axiom dependencies.
+- [`ChallengeQTwo.lean`](ChallengeQTwo.lean) states `GQ2.gammaA_equiv_absGalQ2` and
+  `GQ2.gammaR_equiv_absGalQ2`, the literal isomorphisms of $G_{\mathbb{Q}_2}$ with $\Gamma_A$ and
+  $\Gamma_R$; [`SolutionQTwo.lean`](SolutionQTwo.lean) proves them from
+  `GQ2.main_presentation_literal` and `GQ2.main_presentation_literal_roe_unconditional`
+  ([`comparator-qtwo.json`](comparator-qtwo.json)).
+- [`ChallengeDyadic.lean`](ChallengeDyadic.lean) states `GQ2.Dyadic.exists_gammaR_equiv_galK`: for a
+  finite extension $K/\mathbb{Q}_2$ such that $K(i)/K$ is ramified, $G_K$ is the marked quotient of a free profinite group by one relator from six explicit
+  families; [`SolutionDyadic.lean`](SolutionDyadic.lean) proves it from
+  `GQ2.Dyadic.dyadic_presentation` ([`comparator-dyadic.json`](comparator-dyadic.json)).
 
-For the $\Gamma_R$ theorem, the challenge is `challenge_main_presentation_literal_roe_unconditional`
-— `Nonempty (ContinuousMulEquiv GammaR AbsGalQ2)` with no hypothesis and no instance binder — so a
-passing Comparator run certifies the **unconditional** statement. Between 2026-07-25 and 2026-07-26
-the challenge carried an `hBLab : BLabHypothesis` binder and Comparator therefore certified only the
-*conditional* statement; the L-campaign discharged that hypothesis as the in-repo theorem
-`GQ2.Roe.Labute.bLab`, and the pair was restated against
-`GQ2.main_presentation_literal_roe_unconditional`. The solution's import closure consequently now
-reaches `GQ2/Roe/Labute/` — sorry-free, like the rest of the library — while neither challenge
-statement's closure does.
+Both configurations permit exactly the standard three axioms. Comparator requires every
+declaration a challenge statement depends on to be the same constant in the solution's
+environment, so those declarations live in [`GQ2/Vocabulary/`](GQ2/Vocabulary/) and the challenge
+files are generated from them by
+[`scripts/palomar/make_challenge.py`](scripts/palomar/make_challenge.py); CI checks that the
+copies are current and that they agree constant for constant
+([`scripts/palomar/CompareConstants.lean`](scripts/palomar/CompareConstants.lean)).
+
+Palomar also requires every Lean source file to use Lean's module system and to have at most
+10,000 lines. The three kernel-checked trace files that exceeded the limit
+(`GQ2/Dyadic/Instances/MpcC6WeightedTraceFinal.lean`, `MpcC6WeightedTracePrefix.lean` and
+`MpcInitialRelatorBaseTrace.lean`) are split into `PartN` modules in a directory of the same name;
+the parts share their private declarations through `import all`.
 
 Comparator checks that the challenge and solution statements agree, that the solution uses only
 the permitted axioms, and that the exported solution is accepted by Lean's kernel. Its security
-model requires a fresh checking environment and external `landrun` and `lean4export` binaries; the
-upstream Comparator README gives the authoritative invocation and trust assumptions. The local
-pair can be compiled with `lake build Challenge Solution` before running that independent check.
+model requires a fresh checking environment and external sandbox and `lean4export` binaries; the
+upstream Comparator README gives the authoritative invocation and trust assumptions.
 
 ### Lean Atlas and Lean Compass
 
@@ -343,8 +349,8 @@ lake build
 
 bash scripts/check_axioms.sh
 lake env lean GQ2/AxiomLedger.lean
-lake build Challenge Solution
-lake build ChallengePalomar SolutionPalomar
+lake build ChallengeQTwo SolutionQTwo ChallengeDyadic SolutionDyadic
+python3 scripts/palomar/make_challenge.py --check
 lake env lean GQ2/PalomarAxiomAudit.lean
 lake env lean GQ2/TauCetiAxiomAudit.lean
 
@@ -379,9 +385,11 @@ on every push to and pull request against `master`.
 | `GQ2/PresentationLiteral.lean` | Literal profinite-group isomorphism theorem |
 | `GQ2/Roe/` | Roe-candidate verification: $\Gamma_R$, its capstones (`Roe/Main.lean`), and the proof of `BLabHypothesis` (`Roe/Labute/`) |
 | `GQ2/AxiomLedger.lean` | Generated-style transitive axiom-consumer certificate |
-| `GQ2/TauCetiAxiomAudit.lean`, `GQ2/PalomarAxiomAudit.lean` | Import-closure and capstone axiom audits of the Tau Ceti and explicit-hypothesis routes |
-| `Challenge.lean`, `Solution.lean`, `comparator-config.json` | Comparator validation pair |
-| `formalization.yaml` | Structured provenance, fidelity, and review metadata |
+| `GQ2/TauCetiAxiomAudit.lean`, `GQ2/PalomarAxiomAudit.lean` | Axiom audits of the Tau Ceti capstones and of the Palomar solutions |
+| `GQ2/Vocabulary/` | The declarations the Palomar statements depend on, importing only Mathlib |
+| `ChallengeQTwo.lean`, `SolutionQTwo.lean`, `comparator-qtwo.json` | Comparator pair for the two $\mathbb{Q}_2$ presentations |
+| `ChallengeDyadic.lean`, `SolutionDyadic.lean`, `comparator-dyadic.json` | Comparator pair for finite extensions of $\mathbb{Q}_2$ |
+| `formalization.yaml`, `docs/dyadic/formalization.yaml` | Structured provenance, fidelity, and review metadata for the $\mathbb{Q}_2$ and dyadic Palomar entries |
 | `atlas-audit.md` | Regenerated Lean Compass review cone and kernel axiom report |
 | `docs/` | Maintained mathematical audits, paper crosswalks, errata, and historical proof-design archive; see [`docs/README.md`](docs/README.md) |
 | `scripts/` | Axiom hygiene, Atlas report generation, and paper-API audit tools |

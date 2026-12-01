@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPairing
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicPairing
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
+
+@[expose] public section
 
 namespace GQ2.Dyadic
 

@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NFullFrameCompactness
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+module
+
+public import GQ2.Dyadic.MarkedCore.NFullFrameCompactness
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+
+@[expose] public section
 
 /-!
 # Full-coordinate transfer of arbitrary free N stages

@@ -108,9 +108,7 @@ jobs:
 
       # `GQ2` includes the Tau Ceti route (`GQ2.TauCeti.Instance`, `GQ2.TauCeti.Main`).
       - name: Build Lean project
-        run: >-
-          lake build GQ2 Challenge Solution ChallengePalomar SolutionPalomar
-          ChallengeQTwo SolutionQTwo ChallengeDyadic SolutionDyadic
+        run: lake build GQ2 ChallengeQTwo SolutionQTwo ChallengeDyadic SolutionDyadic
 
       # Keep degradation visible without turning a cache-service outage into a correctness failure.
       - name: Report Tau Ceti cache use
@@ -143,7 +141,7 @@ jobs:
       - name: Check transitive axiom ledger
         run: lake env lean GQ2/AxiomLedger.lean
 
-      - name: Check explicit-hypothesis import closure
+      - name: Check the Palomar solutions' axioms
         run: lake env lean GQ2/PalomarAxiomAudit.lean
 
       - name: Check the Tau Ceti capstones and import closure

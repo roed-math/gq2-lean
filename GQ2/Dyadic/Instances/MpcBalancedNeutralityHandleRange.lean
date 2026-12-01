@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityTorsionRow
-import GQ2.Dyadic.Instances.MpcBalancedNeutralitySourceQuotient
-import GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityTorsionRow
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralitySourceQuotient
+public import GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
+
+@[expose] public section
 
 /-!
 # Finite handle coordinates of the neutral relative source
@@ -38,8 +42,8 @@ open GQ2.Dyadic.Instances.MpcBalancedNeutralitySourceQuotient
 open GQ2.Roe.Labute
 open scoped GQ2.SectionThree.TopAbInstances
 
-private abbrev U : DM 2 1 := dmGen 2 1 (handleIdxU (0 : Fin 1))
-private abbrev V : DM 2 1 := dmGen 2 1 (handleIdxV (0 : Fin 1))
+abbrev U : DM 2 1 := dmGen 2 1 (handleIdxU (0 : Fin 1))
+abbrev V : DM 2 1 := dmGen 2 1 (handleIdxV (0 : Fin 1))
 
 /-- Reduction of the first `V`-handle coordinate modulo `2^k`. -/
 def oneHandleVMod (k : ℕ) :
@@ -66,7 +70,7 @@ def oneHandleVMod (k : ℕ) :
   rw [mHHom, mCoordHom_gen, ← mHandleIdx_coordV, mHandleMark_self,
     toAdd_ofAdd, map_one]
 
-private theorem oneHandleVMod_pow_exp (k : ℕ)
+theorem oneHandleVMod_pow_exp (k : ℕ)
     (x : Multiplicative (ZMod (2 ^ k))) : x ^ 2 ^ k = 1 := by
   obtain ⟨a, rfl⟩ : ∃ a : ZMod (2 ^ k), ofAdd a = x := ⟨toAdd x, rfl⟩
   rw [← ofAdd_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, ofAdd_zero]

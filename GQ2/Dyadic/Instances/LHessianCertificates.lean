@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.WordPhaseOddCertificates
-import GQ2.Dyadic.Instances.LPhaseAdditiveNormal
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseOddCertificates
+public import GQ2.Dyadic.Instances.LPhaseAdditiveNormal
+
+@[expose] public section
 
 /-!
 # Original Hessian records for the actual L source in both branches

@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcHandlePhaseData
+module
+
+public import GQ2.Dyadic.Instances.MpcHandlePhaseData
+
+@[expose] public section
 
 /-!
 # Unramified procyclic-M Hessians with handles and arbitrary display
@@ -44,7 +48,7 @@ section Word
 variable {h : ℕ} (s : C) (vv : Fin (2 + 2 * h + 1) → V)
   (E : Zhat → ℤ) (E2 : ℤ_[2] → ℤ)
 
-private noncomputable abbrev mu :=
+noncomputable abbrev mu :=
   WordCoh.lift (Certificates.hessMark s (1 : C) vv) (kappa0Cocycle dat hdat)
 
 /-- Every Mpc display evaluates on an unramified Hessian marking to a pure line. -/

@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NScalingAudit
-import GQ2.Reconstruction
+module
+
+public import GQ2.Dyadic.MarkedCore.NScalingAudit
+public import GQ2.Reconstruction
+
+@[expose] public section
 
 /-!
 # Free pro-two commutator shears at arbitrary rank
@@ -16,7 +20,7 @@ open GQ2
 abbrev FreeTwoRank (n : ℕ) : ProfiniteGrp := presPro2 (1 : FreeProfiniteGroup (Fin n))
 def freeTwoRankGen (n : ℕ) (i : Fin n) : FreeTwoRank n := presGen 1 i
 
-private theorem isProP_freeTwoRank (n : ℕ) : IsProP 2 (FreeTwoRank n : Type) :=
+theorem isProP_freeTwoRank (n : ℕ) : IsProP 2 (FreeTwoRank n : Type) :=
   isProP_presPro2 1
 
 def freeTwoCommutatorShearMark (n : ℕ) (c b : Fin n) (s : ℤ_[2])
@@ -80,7 +84,7 @@ theorem freeTwoCommutatorShearHom_surjective (n : ℕ) (c b : Fin n) (s : ℤ_[2
   refine ⟨x, ?_⟩
   exact congrArg (fun f : ContinuousMonoidHom _ _ => f x) he
 
-private theorem freeTwoRank_topologicallyFinGen (n : ℕ) :
+theorem freeTwoRank_topologicallyFinGen (n : ℕ) :
     ∃ t : Finset (FreeTwoRank n : Type),
       (Subgroup.closure (t : Set (FreeTwoRank n : Type))).topologicalClosure = ⊤ := by
   classical

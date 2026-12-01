@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.NpcCertificateLevel
-import GQ2.Dyadic.Instances.NpcFieldSelectorAudit
-import GQ2.Dyadic.Instances.NpcCandidateFinal
-import GQ2.Dyadic.Instances.NpcDeterminantFinal
+module
+
+public import GQ2.Dyadic.Instances.NpcCertificateLevel
+public import GQ2.Dyadic.Instances.NpcFieldSelectorAudit
+public import GQ2.Dyadic.Instances.NpcCandidateFinal
+public import GQ2.Dyadic.Instances.NpcDeterminantFinal
+
+@[expose] public section
 
 /-!
 # Final procyclic-N family-selection wrappers

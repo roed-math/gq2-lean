@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedClassFiveJoin
-import GQ2.Dyadic.SqCore.GradedClassFourCompose
-import GQ2.Dyadic.SqCore.GradedClassFourKnob
+module
+
+public import GQ2.Dyadic.SqCore.GradedClassFiveJoin
+public import GQ2.Dyadic.SqCore.GradedClassFourCompose
+public import GQ2.Dyadic.SqCore.GradedClassFourKnob
+
+@[expose] public section
 
 /-!
 # W74-ENGINE: the uniform-in-class tower - rows, the squaring engine, and the level-free knobs

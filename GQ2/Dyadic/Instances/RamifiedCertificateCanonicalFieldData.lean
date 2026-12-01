@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateCanonicalResidueLift
-import GQ2.Dyadic.Instances.RamifiedCertificateInertiaFixedNorm
-import GQ2.Dyadic.Instances.RamifiedCertificateTameInertiaExact
-import GQ2.Dyadic.Instances.AnchoredInvolutionRelativeNorm
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateCanonicalResidueLift
+public import GQ2.Dyadic.Instances.RamifiedCertificateInertiaFixedNorm
+public import GQ2.Dyadic.Instances.RamifiedCertificateTameInertiaExact
+public import GQ2.Dyadic.Instances.AnchoredInvolutionRelativeNorm
+
+@[expose] public section
 
 /-!
 # Canonical compatible field data over arbitrary finite dyadic bases
@@ -29,13 +33,6 @@ local notation "ℚ̄₂" => AlgebraicClosure ℚ_[2]
 
 variable {K : IntermediateField ℚ_[2] ℚ̄₂} [FiniteDimensional ℚ_[2] K]
   {R : LocalReciprocity} {B : MarkedRecip R K} {FF : DyadicUnitFiltration K}
-
-private instance compact_galK : CompactSpace (GalK K) :=
-  isCompact_iff_compactSpace.mp
-    (Subgroup.isClosed_of_isOpen _ (isOpen_fixingSubgroup K)).isCompact
-private instance t2_galK : T2Space (GalK K) := inferInstanceAs (T2Space ↥(K.fixingSubgroup))
-private instance td_galK : TotallyDisconnectedSpace (GalK K) :=
-  inferInstanceAs (TotallyDisconnectedSpace ↥(K.fixingSubgroup))
 
 omit [FiniteDimensional ℚ_[2] K] in
 private theorem actualInertia_tameAtParams {q : ℕ}

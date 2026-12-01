@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
-import GQ2.Dyadic.MarkedCore.NStabilizerFullRows
-import GQ2.Dyadic.MarkedCore.NTorsionAdjust
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
+public import GQ2.Dyadic.MarkedCore.NStabilizerFullRows
+public import GQ2.Dyadic.MarkedCore.NTorsionAdjust
+
+@[expose] public section
 
 namespace GQ2.Dyadic.MarkedCore
 noncomputable section

@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.LocalDuality
-import GQ2.Dyadic.Instances.GammaLDualityBoundary
-import GQ2.Dyadic.Instances.KSupply
-import GQ2.Dyadic.GaussZ.FinalDK
-import GQ2.Dyadic.SourceDataRN
+module
+
+public import GQ2.Dyadic.Count.LocalDuality
+public import GQ2.Dyadic.Instances.GammaLDualityBoundary
+public import GQ2.Dyadic.Instances.KSupply
+public import GQ2.Dyadic.GaussZ.FinalDK
+public import GQ2.Dyadic.SourceDataRN
+
+@[expose] public section
 
 /-!
 # Arithmetic analytic certificates from local duality

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFinite
-import GQ2.Roe.Labute.Levelwise
-import GQ2.Roe.Labute.SharpUnitsFiltration
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFinite
+public import GQ2.Roe.Labute.Levelwise
+public import GQ2.Roe.Labute.SharpUnitsFiltration
+
+@[expose] public section
 
 /-!
 # Variable-rank stage foundation for the improved square Labute word

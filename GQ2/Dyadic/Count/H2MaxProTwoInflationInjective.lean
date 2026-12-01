@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H2MaxProTwoRightExactTransport
+module
+
+public import GQ2.Dyadic.Count.H2MaxProTwoRightExactTransport
+
+@[expose] public section
 
 /-!
 # H² inflation injectivity for finite elementary quotient modules
@@ -95,7 +99,7 @@ def fib (x : TwistedExt c) : M := x.2
     (hfib : fib x = fib y) : x = y :=
   Prod.ext hbase hfib
 
-private theorem inverse_cocycle (q : Q) :
+theorem inverse_cocycle (q : Q) :
     c.kappa q⁻¹ q = q⁻¹ • c.kappa q q⁻¹ := by
   have h := c.cocyc q⁻¹ q q⁻¹
   simpa [c.one_left, c.one_right] using h.symm

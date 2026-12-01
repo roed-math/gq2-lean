@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
+
+@[expose] public section
 
 /-!
 # All-coordinate N derivative-kernel tuples

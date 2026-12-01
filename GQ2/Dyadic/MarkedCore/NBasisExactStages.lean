@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NBasisRelativeRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
+module
+
+public import GQ2.Dyadic.MarkedCore.NBasisRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
+
+@[expose] public section
 
 /-!
 # Arbitrarily deep N stages preserving any initial free-coordinate matrix

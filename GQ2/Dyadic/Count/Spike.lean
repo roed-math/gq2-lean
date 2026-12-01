@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Word.StokesDual
-import GQ2.Dyadic.Recursion.Numerics
-import GQ2.Dyadic.Certificates.N0
-import GQ2.DualityAssembly
+module
+
+public import GQ2.Dyadic.Word.StokesDual
+public import GQ2.Dyadic.Recursion.Numerics
+public import GQ2.Dyadic.Certificates.N0
+public import GQ2.DualityAssembly
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket CB-S: the degree-generic count clause (spike)

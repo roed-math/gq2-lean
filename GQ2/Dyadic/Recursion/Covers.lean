@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.Frame
-import GQ2.SectionEight.Covers
+module
+
+public import GQ2.Dyadic.Recursion.Frame
+public import GQ2.SectionEight.Covers
+
+@[expose] public section
 
 /-!
 # §8 covers at the `K`-boundary: the two `b`-typed counts (dyadic campaign, ticket SD-R1)

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.FrameEnrichment
-import GQ2.CentralObstruction
-import GQ2.SectionSix
+module
+
+public import GQ2.FrameEnrichment
+public import GQ2.CentralObstruction
+public import GQ2.SectionSix
+
+@[expose] public section
 
 /-!
 # §8 zero-edge engines: Lemma 8.7 (affine `T`-lifting) + Prop 8.8, target side
@@ -75,9 +79,9 @@ theorem pN_mem_T (n : ↥Dsc.N) : D.C.p n.1 ∈ D.T := by
 noncomputable def pN : ↥Dsc.N →* ↥D.T :=
   (D.C.p.comp Dsc.N.subtype).codRestrict D.T (fun n => pN_mem_T Dsc n)
 
-@[simp] private theorem pN_coe (n : ↥Dsc.N) : ((pN Dsc n : ↥D.T) : Bg) = D.C.p n.1 := rfl
+@[simp] theorem pN_coe (n : ↥Dsc.N) : ((pN Dsc n : ↥D.T) : Bg) = D.C.p n.1 := rfl
 
-private theorem pN_injective : Function.Injective (pN Dsc) := by
+theorem pN_injective : Function.Injective (pN Dsc) := by
   rw [injective_iff_map_eq_one]
   intro n hn
   have hker : n.1 ∈ D.C.p.ker := by
@@ -86,7 +90,7 @@ private theorem pN_injective : Function.Injective (pN Dsc) := by
   · exact Subtype.ext h1
   · exact absurd (hz ▸ n.2) Dsc.hNz
 
-private theorem pN_surjective : Function.Surjective (pN Dsc) := by
+theorem pN_surjective : Function.Surjective (pN Dsc) := by
   intro t
   have ht : t.1 ∈ Dsc.N.map D.C.p := by rw [Dsc.hNT]; exact t.2
   obtain ⟨n, hnN, hn⟩ := Subgroup.mem_map.mp ht
@@ -103,7 +107,7 @@ noncomputable def sectN : ↥D.T →* D.C.cover :=
 private theorem sectN_mem (t : ↥D.T) : sectN Dsc t ∈ Dsc.N :=
   ((eN Dsc).symm t).2
 
-@[simp] private theorem sectN_sect (t : ↥D.T) : D.C.p (sectN Dsc t) = t.1 := by
+@[simp] theorem sectN_sect (t : ↥D.T) : D.C.p (sectN Dsc t) = t.1 := by
   have h : pN Dsc ((eN Dsc).symm t) = t := (eN Dsc).apply_symm_apply t
   simpa [sectN] using congrArg Subtype.val h
 
@@ -738,7 +742,7 @@ scalar `Δ` produced by `prop_8_8_target`/`DeltaScalar`.  Multiplicative analog 
 additive `Transgression.Twisted`. -/
 
 /-- Carrier of the twisted product `𝔽₂ ×_δ C₀` (`δ` a phantom parameter). -/
-private structure TwistCov {C0 : Type} (δ : C0 × C0 → ZMod 2) where
+structure TwistCov {C0 : Type} (δ : C0 × C0 → ZMod 2) where
   /-- The central `𝔽₂`-coordinate. -/
   z : ZMod 2
   /-- The base `C₀`-coordinate. -/
@@ -748,12 +752,12 @@ namespace TwistCov
 
 variable {C0 : Type} [Group C0] {δ : C0 × C0 → ZMod 2}
 
-private instance : One (TwistCov δ) := ⟨⟨0, 1⟩⟩
-private instance : Mul (TwistCov δ) := ⟨fun p q => ⟨p.z + q.z + δ (p.c, q.c), p.c * q.c⟩⟩
-private instance : Inv (TwistCov δ) := ⟨fun p => ⟨p.z + δ (p.c⁻¹, p.c), p.c⁻¹⟩⟩
+instance : One (TwistCov δ) := ⟨⟨0, 1⟩⟩
+instance : Mul (TwistCov δ) := ⟨fun p q => ⟨p.z + q.z + δ (p.c, q.c), p.c * q.c⟩⟩
+instance : Inv (TwistCov δ) := ⟨fun p => ⟨p.z + δ (p.c⁻¹, p.c), p.c⁻¹⟩⟩
 
 /-- `TwistCov δ ≃ ZMod 2 × C₀` (for the finiteness instance). -/
-private def equivProd : TwistCov δ ≃ ZMod 2 × C0 where
+def equivProd : TwistCov δ ≃ ZMod 2 × C0 where
   toFun p := (p.z, p.c)
   invFun q := ⟨q.1, q.2⟩
   left_inv _ := rfl

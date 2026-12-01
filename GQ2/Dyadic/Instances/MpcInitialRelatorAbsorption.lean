@@ -4,7 +4,11 @@ Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
 
-import GQ2.Dyadic.Instances.MpcInitialRelatorAbsorptionCore
+module
+
+public import GQ2.Dyadic.Instances.MpcInitialRelatorAbsorptionCore
+
+@[expose] public section
 
 /-!
 # Uniform initial-relator absorption

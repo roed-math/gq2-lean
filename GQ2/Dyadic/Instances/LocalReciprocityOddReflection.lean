@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.ProfiniteOddReflection
-import GQ2.PropOneOne
-import Mathlib.FieldTheory.Galois.Profinite
+module
+
+public import GQ2.ProfiniteOddReflection
+public import GQ2.PropOneOne
+public import Mathlib.FieldTheory.Galois.Profinite
+
+@[expose] public section
 
 /-!
 # Odd-primary reflection preserves the current local reciprocity bundle
@@ -21,11 +25,11 @@ namespace GQ2
 
 noncomputable section
 
-private theorem continuous_chiCycAb_reflection : Continuous chiCycAb := by
+theorem continuous_chiCycAb_reflection : Continuous chiCycAb := by
   apply (QuotientGroup.isQuotientMap_mk commClosure).continuous_iff.mpr
   exact continuous_chiCyc
 
-private theorem continuous_restrictAb_reflection
+theorem continuous_restrictAb_reflection
     (L : IntermediateField ℚ_[2] (AlgebraicClosure ℚ_[2]))
     [FiniteDimensional ℚ_[2] L] [IsGalois ℚ_[2] L]
     (hab : ∀ s t : (L ≃ₐ[ℚ_[2]] L), s * t = t * s) :

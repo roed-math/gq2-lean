@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
+
+@[expose] public section
 
 /-!
 # Kernel-tuple rows at the current diagonal marking

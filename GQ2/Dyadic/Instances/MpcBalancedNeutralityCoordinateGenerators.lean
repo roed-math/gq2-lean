@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateCokernel
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateCokernel
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcBalancedNeutralityCoordinateGenerators
 

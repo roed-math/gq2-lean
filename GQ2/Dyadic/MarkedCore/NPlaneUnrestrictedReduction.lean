@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
-import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+
+@[expose] public section
 
 /-!
 # The single unrestricted-stage input for strong N scaling

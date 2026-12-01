@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.MpcBuild
+module
+
+public import GQ2.Dyadic.Instances.MpcBuild
+
+@[expose] public section
 
 /-!
 # W86-LADDER5: the `M6` ladder at class five and above

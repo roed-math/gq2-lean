@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenRangeModelFields
-import GQ2.Dyadic.OddDegreeRamifiedI
+module
+
+public import GQ2.Dyadic.Instances.EvenRangeModelFields
+public import GQ2.Dyadic.OddDegreeRamifiedI
+
+@[expose] public section
 
 /-!
 # W68-POLISH: the norm form of the `M` branch, and the quartic's ramification

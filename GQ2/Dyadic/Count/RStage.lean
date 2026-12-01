@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.Marking
-import GQ2.Dyadic.Recursion.BlockRStage
-import GQ2.RStage.Local
+module
+
+public import GQ2.Dyadic.Count.Marking
+public import GQ2.Dyadic.Recursion.BlockRStage
+public import GQ2.RStage.Local
+
+@[expose] public section
 
 /-!
 # The degree-generic R-stage cocycle count

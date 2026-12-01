@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MFieldMobileHandleDichotomy
-import GQ2.Dyadic.Instances.MpcFieldPivotFiltered
+module
+
+public import GQ2.Dyadic.Instances.MFieldMobileHandleDichotomy
+public import GQ2.Dyadic.Instances.MpcFieldPivotFiltered
+
+@[expose] public section
 
 /-!
 # The positive-level M mobile-pivot dichotomy

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.BlockEnrichment
-import GQ2.Block.HeadDat
+module
+
+public import GQ2.Dyadic.Recursion.BlockEnrichment
+public import GQ2.Block.HeadDat
+
+@[expose] public section
 
 /-!
 # The head-inflated block enrichment at a general residue cardinality (ticket SD-R1)
@@ -55,7 +59,7 @@ referenceable from here, and degree-blind. -/
 omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [TopologicalSpace E] [DiscreteTopology E]
   [Finite E] [TopologicalSpace Y] [DiscreteTopology Y] [Blk.frattiniK.Normal]
   [(Blk.S.subgroupOf Blk.P).Normal] in
-@[simp] private theorem blockPiCH_mkK (y : Y) :
+@[simp] theorem blockPiCH_mkK (y : Y) :
     blockPiCH T Blk (QuotientGroup.mk' Blk.K y) = T.piY y :=
   QuotientGroup.lift_mk' _ _ _
 omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [TopologicalSpace E] [DiscreteTopology E]

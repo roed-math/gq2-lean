@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import Mathlib.Algebra.Group.Torsion
-import GQ2.TeichmullerLift
-import GQ2.UnitFiltrationTop
+module
+
+public import Mathlib.Algebra.Group.Torsion
+public import GQ2.TeichmullerLift
+public import GQ2.UnitFiltrationTop
+
+@[expose] public section
 
 /-!
 # Torsion-freeness of sufficiently deep dyadic principal units

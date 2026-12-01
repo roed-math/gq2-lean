@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteKernelAdaptedSupply
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteKernelAdaptedSupply
+
+@[expose] public section
 
 /-!
 # Model calibration of the stage functional calculus
@@ -54,7 +58,7 @@ private theorem stageModel_isPGroup_WL {N : ℕ} (hN : 1 ≤ N) : IsPGroup 2 (WL
     rw [h1, h2, h3, ← pow_add]
   exact IsPGroup.of_card hcard
 
-private theorem stageModel_isProP_WL {N : ℕ} (hN : 1 ≤ N) : IsProP 2 (WL N) :=
+theorem stageModel_isProP_WL {N : ℕ} (hN : 1 ≤ N) : IsProP 2 (WL N) :=
   isProP_of_isPGroup (stageModel_isPGroup_WL hN)
 
 /-! ## The model marking at the canonical targets -/
@@ -75,11 +79,11 @@ theorem chiSq_sqGen_eq_target (h : ℕ) (i : Fin (SqCore.sqRank h)) :
     exact SqCore.chiSq_handleV h j
 
 /-- The word-lift marking of the model at an offset vector. -/
-private def sqStageModelMark (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2])
+def sqStageModelMark (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2])
     (i : Fin (SqCore.sqRank h)) : WordLift ℤ_[2] ℤ_[2]ˣ :=
   ⟨v i, sqStageChiTargetUnit h i⟩
 
-private theorem sqStageModelMark_relWord (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2]) :
+theorem sqStageModelMark_relWord (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2]) :
     SqCore.sqRelWord (sqStageModelMark h v) = 1 :=
   sqStageChiTarget_relWord_wordLift h v
 

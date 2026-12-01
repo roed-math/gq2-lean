@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenWords
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeTransgression
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenWords
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeTransgression
+
+@[expose] public section
 
 /-!
 # W51-EV3D: the even transgression realization

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionSix
-import GQ2.CorestrictionCohomology
-import GQ2.LocalKummer
+module
+
+public import GQ2.SectionSix
+public import GQ2.CorestrictionCohomology
+public import GQ2.LocalKummer
+
+@[expose] public section
 
 /-!
 # The corestriction-of-coboundary bridge for Lemma 6.17's vanishing clause
@@ -37,7 +41,7 @@ open Corestriction ShapiroLedger ContCoh
 `2`-torsion `V` this is an elementary abelian `2`-group, hence an `𝔽₂`-vector space; the `𝔽₂`-linear
 section of the `base` projection provides the quadratic refinement `Δφ`. -/
 @[ext]
-private structure ZFExt (V : Type*) where
+structure ZFExt (V : Type*) where
   /-- The `V`-coordinate. -/
   base : V
   /-- The central `𝔽₂`-coordinate. -/

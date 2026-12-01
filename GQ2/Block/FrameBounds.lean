@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Block.FrameImpl
+module
+
+public import GQ2.Block.FrameImpl
+
+@[expose] public section
 
 /-!
 # The Lemma 9.4 descent bounds for `blockFrame`
@@ -123,10 +127,10 @@ lemma blockFrameImpl_K_ne_bot : Blk.K ≠ ⊥ := by
 
 /-! ### Field-projection reductions -/
 
-@[simp] private lemma blockFrameImpl_TB_LY :
+@[simp] lemma blockFrameImpl_TB_LY :
     (blockFrameImpl T Blk hE2).TB.LY = T.LY.map (QuotientGroup.mk' Blk.frattiniK) := rfl
 
-@[simp] private lemma blockFrameImpl_TC_LY :
+@[simp] lemma blockFrameImpl_TC_LY :
     (blockFrameImpl T Blk hE2).TC.LY = T.LY.map (QuotientGroup.mk' Blk.K) := rfl
 
 

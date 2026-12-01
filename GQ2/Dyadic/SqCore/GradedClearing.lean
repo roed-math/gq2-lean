@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.PivotClimb
-import GQ2.Dyadic.SqCore.GradedOddClose
-import GQ2.Dyadic.Instances.OddFrame
+module
+
+public import GQ2.Dyadic.SqCore.PivotClimb
+public import GQ2.Dyadic.SqCore.GradedOddClose
+public import GQ2.Dyadic.Instances.OddFrame
+
+@[expose] public section
 
 /-!
 # W84-CLEAR: the model clearing collapses onto the row plane

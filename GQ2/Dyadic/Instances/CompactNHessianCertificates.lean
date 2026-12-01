@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.WordPhaseCompactNData
-import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseCompactNData
+public import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+
+@[expose] public section
 
 /-!
 # Original Hessian records for the actual compact-N source

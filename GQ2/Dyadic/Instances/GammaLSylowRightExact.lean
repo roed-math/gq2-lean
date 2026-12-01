@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H2Corestriction
-import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
+module
+
+public import GQ2.Dyadic.Count.H2Corestriction
+public import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
+
+@[expose] public section
 
 /-!
 # The Sylow-2 reduction of the `GammaL` right-exactness obstruction

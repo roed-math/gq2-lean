@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificateTransport
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificateTransport
+
+@[expose] public section
 
 /-!
 # Nielsen transport for corrected dyadic presentations

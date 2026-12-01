@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.CertificateMain
-import GQ2.Dyadic.Words.L
-import GQ2.Dyadic.Count.WildDischarge
-import GQ2.Roe.Main
-import GQ2.PresentationLiteral
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.CertificateMain
+public import GQ2.Dyadic.Words.L
+public import GQ2.Dyadic.Count.WildDischarge
+public import GQ2.Roe.Main
+public import GQ2.PresentationLiteral
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The `n = 1` wrapper: the L-word machinery recovers the `ℚ₂` theorem  (ticket AS4)

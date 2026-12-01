@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLActionImage
-import GQ2.Dyadic.Instances.GammaLH2RightExact
-import GQ2.Dyadic.Instances.GammaLDirectAsphericity
-import GQ2.Dyadic.Instances.GammaLRelatorRealization
-import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
-import GQ2.Dyadic.Instances.GammaLTateRightExact
-import GQ2.Dyadic.Instances.LH2ComparisonDevissage
+module
+
+public import GQ2.Dyadic.Instances.GammaLActionImage
+public import GQ2.Dyadic.Instances.GammaLH2RightExact
+public import GQ2.Dyadic.Instances.GammaLDirectAsphericity
+public import GQ2.Dyadic.Instances.GammaLRelatorRealization
+public import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
+public import GQ2.Dyadic.Instances.GammaLTateRightExact
+public import GQ2.Dyadic.Instances.LH2ComparisonDevissage
+
+@[expose] public section
 
 /-!
 # Finite-extension asphericity and the continuous H² right-exact tail

@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.SqCore.PivotSeedD0
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCubicNeutral
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeBase
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStageTwo
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
+module
+
+public import GQ2.Dyadic.SqCore.PivotSeedD0
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCubicNeutral
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteLevelThreeBase
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteVariableStageTwo
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldRigidity
+
+@[expose] public section
 
 /-!
 # `B5-K` off the odd-degree forward route: the degree-one nesting check

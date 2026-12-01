@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.LH2ComparisonDevissage
-import GQ2.Dyadic.Count.Separation
-import GQ2.Dyadic.Instances.GammaLDualityBoundary
+module
+
+public import GQ2.Dyadic.Instances.LH2ComparisonDevissage
+public import GQ2.Dyadic.Count.Separation
+public import GQ2.Dyadic.Instances.GammaLDualityBoundary
+
+@[expose] public section
 
 /-!
 # The continuous CD-2 tail: duality and transport boundaries

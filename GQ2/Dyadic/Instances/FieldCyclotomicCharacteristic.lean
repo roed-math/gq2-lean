@@ -1,7 +1,11 @@
-import GQ2.CharacteristicCharacter
-import GQ2.Dyadic.Instances.NOrientationCharacteristic
-import GQ2.Dyadic.Instances.SqOrientationCharacteristic
-import GQ2.Dyadic.Instances.FieldFamilySpliceSourceComplete
+module
+
+public import GQ2.CharacteristicCharacter
+public import GQ2.Dyadic.Instances.NOrientationCharacteristic
+public import GQ2.Dyadic.Instances.SqOrientationCharacteristic
+public import GQ2.Dyadic.Instances.FieldFamilySpliceSourceComplete
+
+@[expose] public section
 
 /-!
 # The field pro-2 cyclotomic character is characteristic

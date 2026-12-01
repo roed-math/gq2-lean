@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.FieldBranchSelector
-import GQ2.Dyadic.Instances.Fields
+module
+
+public import GQ2.Dyadic.FieldBranchSelector
+public import GQ2.Dyadic.Instances.Fields
+
+@[expose] public section
 
 /-!
 # The residue-degree/norm bridge for ramified quadratic fields

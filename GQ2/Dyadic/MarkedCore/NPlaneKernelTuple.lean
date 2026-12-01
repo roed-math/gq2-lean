@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.FreeNOrientation
-import GQ2.Roe.Labute.MixedPowerCongruence
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeNOrientation
+public import GQ2.Roe.Labute.MixedPowerCongruence
+
+@[expose] public section
 
 /-!
 # Actual relative-correction tuples: depth and ordinary rows

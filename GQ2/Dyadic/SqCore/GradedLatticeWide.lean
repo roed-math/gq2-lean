@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedObstructionPlus
-import GQ2.Dyadic.SqCore.GradedFourRow
+module
+
+public import GQ2.Dyadic.SqCore.GradedObstructionPlus
+public import GQ2.Dyadic.SqCore.GradedFourRow
+
+@[expose] public section
 
 /-!
 # W56-WIDEN: the class-four obstruction over the honest `γ₂(im Φ)`

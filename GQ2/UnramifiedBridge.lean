@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.GaloisCosetNorm
-import GQ2.ResidueLift
-import GQ2.TameTwoQuotient
-import GQ2.UnitNormIndex
-import GQ2.DimAssembly
+module
+
+public import GQ2.GaloisCosetNorm
+public import GQ2.ResidueLift
+public import GQ2.TameTwoQuotient
+public import GQ2.UnitNormIndex
+public import GQ2.DimAssembly
+
+@[expose] public section
 
 /-!
 # The `hunram` assembly — increment 1, the `e`-chain

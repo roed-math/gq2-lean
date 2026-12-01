@@ -1,14 +1,17 @@
-import GQ2.Dyadic.Word.GeneralTemplateLN
-import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
-import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
-import GQ2.Dyadic.Words.N0
-import GQ2.Dyadic.GeneralCertificates
-import GQ2.Dyadic.Certificates.N0Fox
-import GQ2.Dyadic.Certificates.N0
-import GQ2.Dyadic.Instances.WordPhase
-import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
-import GQ2.Dyadic.Instances.CompactNHessianCertificates
-import GQ2.Dyadic.Instances.CompactNBoundaryHessianCertificates
+module
+
+public import GQ2.Dyadic.Word.GeneralTemplateLN
+public import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
+public import GQ2.Dyadic.Words.N0
+public import GQ2.Dyadic.GeneralCertificates
+public import GQ2.Dyadic.Certificates.N0Fox
+public import GQ2.Dyadic.Certificates.N0
+public import GQ2.Dyadic.Instances.WordPhase
+public import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
+public import GQ2.Dyadic.Instances.CompactNHessianCertificates
+public import GQ2.Dyadic.Instances.CompactNBoundaryHessianCertificates
+public import Lean
 
 open Lean
 

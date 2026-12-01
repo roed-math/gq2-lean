@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3SqRowInitialForms
+module
+
+public import GQ2.Dyadic.Count.H3SqRowInitialForms
+
+@[expose] public section
 
 /-!
 # The PBW target for the improved square relation
@@ -335,7 +339,7 @@ private theorem sqFin_one_ne_zero :
   rw [hv] at he
   simp at he
 
-private theorem sqFin_two_ne_zero :
+theorem sqFin_two_ne_zero :
     (2 : Fin (sqRank h)) ≠ 0 := by
   intro e
   have hv : ((2 : Fin (sqRank h)) : Nat) = 2 := by

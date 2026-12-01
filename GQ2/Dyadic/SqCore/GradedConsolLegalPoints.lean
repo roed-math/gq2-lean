@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedConsolLegal
-import GQ2.Dyadic.SqCore.GradedFiveFrame
-import GQ2.Dyadic.SqCore.GradedStageFrame
+module
+
+public import GQ2.Dyadic.SqCore.GradedConsolLegal
+public import GQ2.Dyadic.SqCore.GradedFiveFrame
+public import GQ2.Dyadic.SqCore.GradedStageFrame
+
+@[expose] public section
 
 /-!
 # W66-CONSOLEGAL: the two remaining legality points, decided

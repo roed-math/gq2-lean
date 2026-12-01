@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFinite
-import GQ2.Roe.Labute.SpanFoundation
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFinite
+public import GQ2.Roe.Labute.SpanFoundation
+
+@[expose] public section
 
 /-!
 # The reverse finite-quotient boundary for the square Labute presentation
@@ -249,11 +253,11 @@ theorem card_H1_zmodTwo_eq_card_zLayer_one
       Count.card_hom_eq_card_Z1.symm
     _ = Nat.card (zLayer G 1) := card_continuousCharacter_eq_card_zLayer_one hfg hpro
 
-private theorem multiplicativeZModTwo_sq (x : Multiplicative (ZMod 2)) : x ^ 2 = 1 := by
+theorem multiplicativeZModTwo_sq (x : Multiplicative (ZMod 2)) : x ^ 2 = 1 := by
   apply Multiplicative.toAdd.injective
   rw [toAdd_pow, toAdd_one, two_nsmul, Count.zmod2_add_self]
 
-private theorem multiplicativeZModTwo_fourth (x : Multiplicative (ZMod 2)) : x ^ 4 = 1 := by
+theorem multiplicativeZModTwo_fourth (x : Multiplicative (ZMod 2)) : x ^ 4 = 1 := by
   rw [show 4 = 2 * 2 by norm_num, pow_mul, multiplicativeZModTwo_sq]
 
 /-- Mod-`2` characters of the improved square presentation are arbitrary generator values:

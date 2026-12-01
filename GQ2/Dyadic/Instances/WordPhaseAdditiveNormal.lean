@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.WordPhaseModel
-import GQ2.Dyadic.Instances.WordPhasePolarNormal
-import GQ2.Dyadic.Instances.WordPhaseCompactMHandleData
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseModel
+public import GQ2.Dyadic.Instances.WordPhasePolarNormal
+public import GQ2.Dyadic.Instances.WordPhaseCompactMHandleData
+
+@[expose] public section
 
 /-!
 # Additive source coordinates and literal polar congruence

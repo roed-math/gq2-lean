@@ -158,7 +158,7 @@ noncomputable def dualMapInv (lam : ElemDual A) : MuDual 2 A :=
 
 omit [TopologicalSpace A] [DiscreteTopology A] [Finite A] [DistribMulAction AbsGalQ2 A]
   [ContinuousSMul AbsGalQ2 A] in
-@[simp] private theorem dualMapInv_apply (lam : ElemDual A) (a : A) :
+@[simp] theorem dualMapInv_apply (lam : ElemDual A) (a : A) :
     dualMapInv lam a = muNTwoEquiv.symm (lam a) := rfl
 
 /-- The `μ₂`-dual and the `𝔽₂`-dual are additively isomorphic (post-composition with
@@ -173,7 +173,7 @@ noncomputable def dualAddEquiv : MuDual 2 A ≃+ ElemDual A where
 
 omit [TopologicalSpace A] [DiscreteTopology A] [Finite A] [DistribMulAction AbsGalQ2 A]
   [ContinuousSMul AbsGalQ2 A] in
-@[simp] private theorem dualAddEquiv_apply (φ : MuDual 2 A) (a : A) :
+@[simp] theorem dualAddEquiv_apply (φ : MuDual 2 A) (a : A) :
     dualAddEquiv φ a = muNTwoEquiv (φ a) := rfl
 
 include hρ hcomp in

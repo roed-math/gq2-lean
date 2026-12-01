@@ -35,42 +35,41 @@ public import Mathlib.Topology.Separation.Lemmas
 /-!
 # Vocabulary shared by the `ℚ₂` and the dyadic presentation statements.
 
-Every declaration here imports Mathlib only, and this file is the source of the corresponding
-Palomar challenge: `scripts/palomar/make_challenge.py` copies its declarations, shortening only
-the docstrings.  Lean names auxiliary declarations by their position in a file, so the challenge
+Every declaration here depends on Mathlib only, and this file is the source of the corresponding
+Palomar challenge: `scripts/palomar/make_challenge.py` copies everything below the first `###`
+heading verbatim.  Lean names auxiliary declarations by their position in a file, so the challenge
 and the library agree constant for constant only while the declarations stay the same and in the
 same order; do not add unrelated declarations here.
 -/
 
-/-! ### from `GQ2.Words` -/
+/-! ### Conventions: the exponent `ω₂` and conjugation -/
 namespace GQ2
 open scoped Classical
-/-- A concrete nonnegative-integer representative of the profinite idempotent `ω₂` modulo `n`:
-the unique `e ∈ [0, n)` with `e ≡ 1 (mod 2^{v₂ n})` and `e ≡ 0 (mod oddpart n)`.
-Realised as `(oddpart n) ^ (2^{v₂ n - 1})` (Euler: `m^{φ(2^a)} ≡ 1 mod 2^a`, and it is
-`≡ 0 mod m`). -/
+/-- An integer representative modulo `n` of the profinite idempotent `ω₂ ∈ ℤ̂`: the residue
+`e ∈ [0, n)` with `e ≡ 1` modulo the 2-part `2^{v₂ n}` of `n` and `e ≡ 0` modulo its odd part `m`,
+computed as `m ^ (2^{v₂ n - 1}) % n`.  It is `0` when `n` is odd. -/
 def omega2Exp (n : ℕ) : ℕ :=
   let a := n.factorization 2
   if a = 0 then 0 else (n / 2 ^ a) ^ (2 ^ (a - 1)) % n
-/-- Right conjugation `x ^ g = g⁻¹ x g` (paper's convention). -/
+/-- Right conjugation `x ^c g = g⁻¹ x g`. -/
 def conjP {G : Type*} [Group G] (x g : G) : G := g⁻¹ * x * g
 @[inherit_doc] scoped notation:max x " ^c " g => conjP x g
 end GQ2
 
-/-! ### from `GQ2.FreeProfinite` -/
+/-! ### Free profinite groups -/
 open CategoryTheory
 namespace GQ2
 universe u
-/-- The **free profinite group** on a type `X`: the profinite completion of the discrete free
-group `FreeGroup X`. -/
+/-- The free profinite group on a type `X`: the profinite completion of the discrete free group
+`FreeGroup X`. -/
 noncomputable def FreeProfiniteGroup (X : Type u) : ProfiniteGrp.{u} :=
   ProfiniteGrp.profiniteCompletion.obj (GrpCat.of (FreeGroup X))
-/-- The canonical inclusion of the generators `X → FreeProfiniteGroup X`. -/
+/-- The generator of `FreeProfiniteGroup X` attached to `x : X`. -/
 noncomputable def FreeProfiniteGroup.of {X : Type u} (x : X) : FreeProfiniteGroup X :=
   ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of (FreeGroup X)) (FreeGroup.of x)
 end GQ2
 
-/-! ### from `GQ2.ProfiniteQuotient` -/
+/-! ### Quotients of profinite groups by closed normal subgroups -/
 open scoped Pointwise
 namespace GQ2
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -105,24 +104,23 @@ theorem isTopologicalBasis_clopen_quotient [IsClosed (N : Set G)] :
     rintro _ ⟨_, ⟨g, hg, rfl⟩, rfl⟩
     have : p * g ∈ QuotientGroup.mk ⁻¹' u := hUW hg
     simpa using this
-/-- **Total disconnectedness of `G ⧸ N`** for `G` profinite and `N` closed normal.  Together with
-the ambient `CompactSpace`, `T2Space`, and `IsTopologicalGroup` instances this is the last piece of
-profiniteness. -/
+/-- `G ⧸ N` is totally disconnected for `G` profinite and `N` closed normal.  With the ambient
+compactness, Hausdorff and topological-group instances, this makes `G ⧸ N` profinite. -/
 instance instTotallyDisconnectedSpace_quotient [IsClosed (N : Set G)] :
     TotallyDisconnectedSpace (G ⧸ N) :=
   haveI : TotallySeparatedSpace (G ⧸ N) :=
     totallySeparatedSpace_of_t0_of_basis_clopen (isTopologicalBasis_clopen_quotient N)
   inferInstance
-/-- The quotient of a profinite group `G` by a closed normal subgroup `N`, packaged as an object of
-`ProfiniteGrp`.  This is the construction underlying profinite presentations (e.g. the paper's
-`Γ_A`): quotient the free profinite group by the closed normal closure of the relators. -/
+/-- The quotient of a profinite group `G` by a closed normal subgroup `N`, as an object of
+`ProfiniteGrp`. -/
 def profiniteQuotient [IsClosed (N : Set G)] : ProfiniteGrp :=
   ProfiniteGrp.of (G ⧸ N)
 end GQ2
 
-/-! ### from `GQ2.Statement` -/
+/-! ### The absolute Galois group of `ℚ₂` -/
 namespace GQ2
 open scoped Classical
-/-- `G_{ℚ₂}`, the absolute Galois group of the 2-adic numbers, as a topological group. -/
+/-- `G_{ℚ₂} = Gal(ℚ̄₂/ℚ₂)`, the absolute Galois group of the 2-adic numbers, as a topological group.
+-/
 noncomputable abbrev AbsGalQ2 : Type := Field.absoluteGaloisGroup ℚ_[2]
 end GQ2

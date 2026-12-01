@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenStratumShift
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameN
+module
+
+public import GQ2.Dyadic.Instances.EvenStratumShift
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameN
+
+@[expose] public section
 
 /-!
 # W74-EVEN: the cup-adapted frame at the prescribed row table `vN 1`

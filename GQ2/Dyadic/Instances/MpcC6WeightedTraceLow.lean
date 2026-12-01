@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcC6WeightedTracePrefix
+module
+
+public import GQ2.Dyadic.Instances.MpcC6WeightedTracePrefix
+
+@[expose] public section
 
 /-!
 Checked low-weight collection after `MpcC6WeightedTracePrefix`.  The trace uses only the
@@ -18,254 +22,254 @@ namespace GQ2.Dyadic.Instances.MpcC6WeightedTraceLow
 open GQ2.Dyadic.Instances.MpcC6WeightedChecker
 open GQ2.Dyadic.Instances.MpcC6WeightedChecker.CWord
 
-private def w0 : CWord := (.gen .D)
-private def w1 : CWord := (.gen .B)
-private def w2 : CWord := (.comm w0 w1)
-private def w3 : CWord := (.sq w2)
-private def w4 : CWord := (.gen .A)
-private def w5 : CWord := (.sq w1)
-private def w6 : CWord := (.sq w5)
-private def w7 : CWord := (.comm w4 w6)
-private def w8 : CWord := (.sq w7)
-private def w9 : CWord := (.comm w2 w4)
-private def w10 : CWord := (.comm w9 w2)
-private def w11 : CWord := (.comm w2 w1)
-private def w12 : CWord := (.comm w1 w6)
-private def w13 : CWord := (.comm w4 w1)
-private def w14 : CWord := (.comm w13 w2)
-private def w15 : CWord := (.sq w14)
-private def w16 : CWord := (.comm w2 w6)
-private def w17 : CWord := (.comm w4 w2)
-private def w18 : CWord := (.comm w17 w2)
-private def w19 : CWord := (.comm w11 w2)
-private def w20 : CWord := (.comm w17 w13)
-private def w21 : CWord := (.gen .C)
-private def w22 : CWord := (.comm w21 w5)
-private def w23 : CWord := (.sq w22)
-private def w24 : CWord := (.sq w21)
-private def w25 : CWord := (.comm w24 w6)
-private def w26 : CWord := (.comm w22 w24)
-private def w27 : CWord := (.comm w22 w21)
-private def w28 : CWord := (.sq w27)
-private def w29 : CWord := (.comm w21 w6)
-private def w30 : CWord := (.comm w5 w0)
-private def w31 : CWord := (.comm w5 w30)
-private def w32 : CWord := (.comm w5 w6)
-private def w33 : CWord := (.comm w21 w0)
-private def w34 : CWord := (.comm w33 w6)
-private def w35 : CWord := (.comm w3 w33)
-private def w36 : CWord := (.comm w3 w13)
-private def w37 : CWord := (.comm w9 w33)
-private def w38 : CWord := (.comm w9 w13)
-private def w39 : CWord := (.comm w17 w33)
-private def w40 : CWord := (.comm w11 w33)
-private def w41 : CWord := (.comm w1 w0)
-private def w42 : CWord := (.comm w41 w4)
-private def w43 : CWord := (.sq w42)
-private def w44 : CWord := (.sq w43)
-private def w45 : CWord := (.comm w5 w4)
-private def w46 : CWord := (.sq w45)
-private def w47 : CWord := (.sq w46)
-private def w48 : CWord := (.comm w1 w21)
-private def w49 : CWord := (.comm w48 w1)
-private def w50 : CWord := (.sq w49)
-private def w51 : CWord := (.sq w50)
-private def w52 : CWord := (.comm w41 w1)
-private def w53 : CWord := (.comm w52 w4)
-private def w54 : CWord := (.sq w53)
-private def w55 : CWord := (.comm w49 w1)
-private def w56 : CWord := (.sq w55)
-private def w57 : CWord := (.comm w52 w1)
-private def w58 : CWord := (.sq w57)
-private def w59 : CWord := (.comm w41 w0)
-private def w60 : CWord := (.comm w59 w1)
-private def w61 : CWord := (.sq w60)
-private def w62 : CWord := (.comm w43 w4)
-private def w63 : CWord := (.comm w46 w4)
-private def w64 : CWord := (.comm w53 w4)
-private def w65 : CWord := (.comm w57 w4)
-private def w66 : CWord := (.comm w43 w1)
-private def w67 : CWord := (.comm w46 w1)
-private def w68 : CWord := (.comm w50 w1)
-private def w69 : CWord := (.comm w53 w1)
-private def w70 : CWord := (.comm w55 w1)
-private def w71 : CWord := (.comm w57 w1)
-private def w72 : CWord := (.comm w60 w1)
-private def w73 : CWord := (.sq w52)
-private def w74 : CWord := (.comm w73 w0)
-private def w75 : CWord := (.comm w57 w0)
-private def w76 : CWord := (.comm w4 w73)
-private def w77 : CWord := (.sq w6)
-private def w78 : CWord := (.comm w4 w77)
-private def w79 : CWord := (.comm w48 w21)
-private def w80 : CWord := (.comm w79 w1)
-private def w81 : CWord := (.comm w21 w80)
-private def w82 : CWord := (.sq w79)
-private def w83 : CWord := (.comm w21 w82)
-private def w84 : CWord := (.comm w21 w50)
-private def w85 : CWord := (.sq w48)
-private def w86 : CWord := (.sq w85)
-private def w87 : CWord := (.comm w21 w86)
-private def w88 : CWord := (.mul w84 w87)
-private def w89 : CWord := (.mul w83 w88)
-private def w90 : CWord := (.mul w81 w89)
-private def w91 : CWord := (.mul w78 w90)
-private def w92 : CWord := (.mul w76 w91)
-private def w93 : CWord := (.mul w75 w92)
-private def w94 : CWord := (.mul w74 w93)
-private def w95 : CWord := (.mul w72 w94)
-private def w96 : CWord := (.mul w71 w95)
-private def w97 : CWord := (.mul w70 w96)
-private def w98 : CWord := (.mul w69 w97)
-private def w99 : CWord := (.mul w68 w98)
-private def w100 : CWord := (.mul w67 w99)
-private def w101 : CWord := (.mul w66 w100)
-private def w102 : CWord := (.mul w65 w101)
-private def w103 : CWord := (.mul w64 w102)
-private def w104 : CWord := (.mul w63 w103)
-private def w105 : CWord := (.mul w62 w104)
-private def w106 : CWord := (.mul w61 w105)
-private def w107 : CWord := (.mul w58 w106)
-private def w108 : CWord := (.mul w56 w107)
-private def w109 : CWord := (.mul w54 w108)
-private def w110 : CWord := (.mul w51 w109)
-private def w111 : CWord := (.mul w47 w110)
-private def w112 : CWord := (.mul w44 w111)
-private def w113 : CWord := (.mul w40 w112)
-private def w114 : CWord := (.mul w39 w113)
-private def w115 : CWord := (.mul w38 w114)
-private def w116 : CWord := (.mul w37 w115)
-private def w117 : CWord := (.mul w36 w116)
-private def w118 : CWord := (.mul w35 w117)
-private def w119 : CWord := (.mul w34 w118)
-private def w120 : CWord := (.mul w32 w119)
-private def w121 : CWord := (.mul w31 w120)
-private def w122 : CWord := (.mul w30 w121)
-private def w123 : CWord := (.mul w29 w122)
-private def w124 : CWord := (.mul w28 w123)
-private def w125 : CWord := (.mul w26 w124)
-private def w126 : CWord := (.mul w25 w125)
-private def w127 : CWord := (.mul w23 w126)
-private def w128 : CWord := (.mul w20 w127)
-private def w129 : CWord := (.mul w19 w128)
-private def w130 : CWord := (.mul w18 w129)
-private def w131 : CWord := (.mul w16 w130)
-private def w132 : CWord := (.mul w15 w131)
-private def w133 : CWord := (.mul w12 w132)
-private def w134 : CWord := (.mul w11 w133)
-private def w135 : CWord := (.mul w10 w134)
-private def w136 : CWord := (.mul w8 w135)
-private def w137 : CWord := (.mul w3 w136)
-private def w138 : CWord := (.comm w10 w11)
-private def w139 : CWord := (.mul w11 w10)
-private def w140 : CWord := (.mul w10 w133)
-private def w141 : CWord := (.comm w8 w11)
-private def w142 : CWord := (.mul w11 w8)
-private def w143 : CWord := (.comm w29 w30)
-private def w144 : CWord := (.mul w30 w29)
-private def w145 : CWord := (.mul w29 w121)
-private def w146 : CWord := (.comm w28 w30)
-private def w147 : CWord := (.mul w30 w28)
-private def w148 : CWord := (.mul w28 w145)
-private def w149 : CWord := (.comm w26 w30)
-private def w150 : CWord := (.mul w30 w26)
-private def w151 : CWord := (.mul w26 w148)
-private def w152 : CWord := (.comm w25 w30)
-private def w153 : CWord := (.mul w30 w25)
-private def w154 : CWord := (.mul w25 w151)
-private def w155 : CWord := (.comm w23 w30)
-private def w156 : CWord := (.mul w30 w23)
-private def w157 : CWord := (.mul w23 w154)
-private def w158 : CWord := (.comm w20 w30)
-private def w159 : CWord := (.mul w30 w20)
-private def w160 : CWord := (.mul w20 w157)
-private def w161 : CWord := (.comm w19 w30)
-private def w162 : CWord := (.mul w30 w19)
-private def w163 : CWord := (.mul w19 w160)
-private def w164 : CWord := (.comm w18 w30)
-private def w165 : CWord := (.mul w30 w18)
-private def w166 : CWord := (.mul w18 w163)
-private def w167 : CWord := (.comm w16 w30)
-private def w168 : CWord := (.mul w30 w16)
-private def w169 : CWord := (.mul w16 w166)
-private def w170 : CWord := (.comm w15 w30)
-private def w171 : CWord := (.mul w30 w15)
-private def w172 : CWord := (.mul w15 w169)
-private def w173 : CWord := (.comm w12 w30)
-private def w174 : CWord := (.mul w30 w12)
-private def w175 : CWord := (.mul w12 w172)
-private def w176 : CWord := (.comm w10 w30)
-private def w177 : CWord := (.mul w30 w10)
-private def w178 : CWord := (.mul w10 w175)
-private def w179 : CWord := (.comm w8 w30)
-private def w180 : CWord := (.mul w30 w8)
-private def w181 : CWord := (.mul w8 w178)
-private def w182 : CWord := (.mul w11 w30)
-private def w183 : CWord := (.inv w2)
-private def w184 : CWord := (.inv w11)
-private def w185 : CWord := (.comm w184 w183)
-private def w186 : CWord := (.mul w184 w185)
-private def w187 : CWord := (.mul w185 w183)
-private def w188 : CWord := (.mul w184 w187)
-private def w189 : CWord := (.mul w183 w188)
-private def w190 : CWord := (.mul w11 w189)
-private def w191 : CWord := (.mul w183 w11)
-private def w192 : CWord := (.comm w11 w183)
-private def w193 : CWord := (.mul w192 w188)
-private def w194 : CWord := (.mul w11 w193)
-private def w195 : CWord := (.comm w192 w184)
-private def w196 : CWord := (.mul w184 w192)
-private def w197 : CWord := (.mul w192 w187)
-private def w198 : CWord := (.comm w185 w183)
-private def w199 : CWord := (.mul w183 w185)
-private def w200 : CWord := (.comm w192 w183)
-private def w201 : CWord := (.mul w183 w192)
-private def w202 : CWord := (.mul w192 w185)
-private def w203 : CWord := (.inv w192)
-private def w204 : CWord := (.comm w203 w184)
-private def w205 : CWord := .one
-private def w206 : CWord := (.mul w205 w205)
-private def w207 : CWord := (.comm w205 w1)
-private def w208 : CWord := (.comm w205 w5)
-private def w209 : CWord := (.mul w206 w208)
-private def w210 : CWord := (.comm w28 w29)
-private def w211 : CWord := (.mul w29 w28)
-private def w212 : CWord := (.mul w28 w121)
-private def w213 : CWord := (.comm w26 w29)
-private def w214 : CWord := (.mul w29 w26)
-private def w215 : CWord := (.mul w26 w212)
-private def w216 : CWord := (.comm w25 w29)
-private def w217 : CWord := (.mul w29 w25)
-private def w218 : CWord := (.mul w25 w215)
-private def w219 : CWord := (.comm w6 w21)
-private def w220 : CWord := (.inv w219)
-private def w221 : CWord := (.comm w22 w5)
-private def w222 : CWord := (.inv w22)
-private def w223 : CWord := (.inv w221)
-private def w224 : CWord := (.comm w223 w222)
-private def w225 : CWord := (.mul w223 w224)
-private def w226 : CWord := (.mul w224 w222)
-private def w227 : CWord := (.mul w223 w226)
-private def w228 : CWord := (.mul w222 w227)
-private def w229 : CWord := (.mul w221 w228)
-private def w230 : CWord := (.mul w222 w221)
-private def w231 : CWord := (.comm w221 w222)
-private def w232 : CWord := (.mul w231 w227)
-private def w233 : CWord := (.mul w221 w232)
-private def w234 : CWord := (.comm w231 w223)
-private def w235 : CWord := (.mul w223 w231)
-private def w236 : CWord := (.mul w231 w226)
-private def w237 : CWord := (.comm w224 w222)
-private def w238 : CWord := (.mul w222 w224)
-private def w239 : CWord := (.comm w231 w222)
-private def w240 : CWord := (.mul w222 w231)
-private def w241 : CWord := (.mul w231 w224)
-private def w242 : CWord := (.inv w231)
-private def w243 : CWord := (.comm w242 w223)
-private def w244 : CWord := (.mul w23 w221)
-private def w245 : CWord := (.sq w23)
+def w0 : CWord := (.gen .D)
+def w1 : CWord := (.gen .B)
+def w2 : CWord := (.comm w0 w1)
+def w3 : CWord := (.sq w2)
+def w4 : CWord := (.gen .A)
+def w5 : CWord := (.sq w1)
+def w6 : CWord := (.sq w5)
+def w7 : CWord := (.comm w4 w6)
+def w8 : CWord := (.sq w7)
+def w9 : CWord := (.comm w2 w4)
+def w10 : CWord := (.comm w9 w2)
+def w11 : CWord := (.comm w2 w1)
+def w12 : CWord := (.comm w1 w6)
+def w13 : CWord := (.comm w4 w1)
+def w14 : CWord := (.comm w13 w2)
+def w15 : CWord := (.sq w14)
+def w16 : CWord := (.comm w2 w6)
+def w17 : CWord := (.comm w4 w2)
+def w18 : CWord := (.comm w17 w2)
+def w19 : CWord := (.comm w11 w2)
+def w20 : CWord := (.comm w17 w13)
+def w21 : CWord := (.gen .C)
+def w22 : CWord := (.comm w21 w5)
+def w23 : CWord := (.sq w22)
+def w24 : CWord := (.sq w21)
+def w25 : CWord := (.comm w24 w6)
+def w26 : CWord := (.comm w22 w24)
+def w27 : CWord := (.comm w22 w21)
+def w28 : CWord := (.sq w27)
+def w29 : CWord := (.comm w21 w6)
+def w30 : CWord := (.comm w5 w0)
+def w31 : CWord := (.comm w5 w30)
+def w32 : CWord := (.comm w5 w6)
+def w33 : CWord := (.comm w21 w0)
+def w34 : CWord := (.comm w33 w6)
+def w35 : CWord := (.comm w3 w33)
+def w36 : CWord := (.comm w3 w13)
+def w37 : CWord := (.comm w9 w33)
+def w38 : CWord := (.comm w9 w13)
+def w39 : CWord := (.comm w17 w33)
+def w40 : CWord := (.comm w11 w33)
+def w41 : CWord := (.comm w1 w0)
+def w42 : CWord := (.comm w41 w4)
+def w43 : CWord := (.sq w42)
+def w44 : CWord := (.sq w43)
+def w45 : CWord := (.comm w5 w4)
+def w46 : CWord := (.sq w45)
+def w47 : CWord := (.sq w46)
+def w48 : CWord := (.comm w1 w21)
+def w49 : CWord := (.comm w48 w1)
+def w50 : CWord := (.sq w49)
+def w51 : CWord := (.sq w50)
+def w52 : CWord := (.comm w41 w1)
+def w53 : CWord := (.comm w52 w4)
+def w54 : CWord := (.sq w53)
+def w55 : CWord := (.comm w49 w1)
+def w56 : CWord := (.sq w55)
+def w57 : CWord := (.comm w52 w1)
+def w58 : CWord := (.sq w57)
+def w59 : CWord := (.comm w41 w0)
+def w60 : CWord := (.comm w59 w1)
+def w61 : CWord := (.sq w60)
+def w62 : CWord := (.comm w43 w4)
+def w63 : CWord := (.comm w46 w4)
+def w64 : CWord := (.comm w53 w4)
+def w65 : CWord := (.comm w57 w4)
+def w66 : CWord := (.comm w43 w1)
+def w67 : CWord := (.comm w46 w1)
+def w68 : CWord := (.comm w50 w1)
+def w69 : CWord := (.comm w53 w1)
+def w70 : CWord := (.comm w55 w1)
+def w71 : CWord := (.comm w57 w1)
+def w72 : CWord := (.comm w60 w1)
+def w73 : CWord := (.sq w52)
+def w74 : CWord := (.comm w73 w0)
+def w75 : CWord := (.comm w57 w0)
+def w76 : CWord := (.comm w4 w73)
+def w77 : CWord := (.sq w6)
+def w78 : CWord := (.comm w4 w77)
+def w79 : CWord := (.comm w48 w21)
+def w80 : CWord := (.comm w79 w1)
+def w81 : CWord := (.comm w21 w80)
+def w82 : CWord := (.sq w79)
+def w83 : CWord := (.comm w21 w82)
+def w84 : CWord := (.comm w21 w50)
+def w85 : CWord := (.sq w48)
+def w86 : CWord := (.sq w85)
+def w87 : CWord := (.comm w21 w86)
+def w88 : CWord := (.mul w84 w87)
+def w89 : CWord := (.mul w83 w88)
+def w90 : CWord := (.mul w81 w89)
+def w91 : CWord := (.mul w78 w90)
+def w92 : CWord := (.mul w76 w91)
+def w93 : CWord := (.mul w75 w92)
+def w94 : CWord := (.mul w74 w93)
+def w95 : CWord := (.mul w72 w94)
+def w96 : CWord := (.mul w71 w95)
+def w97 : CWord := (.mul w70 w96)
+def w98 : CWord := (.mul w69 w97)
+def w99 : CWord := (.mul w68 w98)
+def w100 : CWord := (.mul w67 w99)
+def w101 : CWord := (.mul w66 w100)
+def w102 : CWord := (.mul w65 w101)
+def w103 : CWord := (.mul w64 w102)
+def w104 : CWord := (.mul w63 w103)
+def w105 : CWord := (.mul w62 w104)
+def w106 : CWord := (.mul w61 w105)
+def w107 : CWord := (.mul w58 w106)
+def w108 : CWord := (.mul w56 w107)
+def w109 : CWord := (.mul w54 w108)
+def w110 : CWord := (.mul w51 w109)
+def w111 : CWord := (.mul w47 w110)
+def w112 : CWord := (.mul w44 w111)
+def w113 : CWord := (.mul w40 w112)
+def w114 : CWord := (.mul w39 w113)
+def w115 : CWord := (.mul w38 w114)
+def w116 : CWord := (.mul w37 w115)
+def w117 : CWord := (.mul w36 w116)
+def w118 : CWord := (.mul w35 w117)
+def w119 : CWord := (.mul w34 w118)
+def w120 : CWord := (.mul w32 w119)
+def w121 : CWord := (.mul w31 w120)
+def w122 : CWord := (.mul w30 w121)
+def w123 : CWord := (.mul w29 w122)
+def w124 : CWord := (.mul w28 w123)
+def w125 : CWord := (.mul w26 w124)
+def w126 : CWord := (.mul w25 w125)
+def w127 : CWord := (.mul w23 w126)
+def w128 : CWord := (.mul w20 w127)
+def w129 : CWord := (.mul w19 w128)
+def w130 : CWord := (.mul w18 w129)
+def w131 : CWord := (.mul w16 w130)
+def w132 : CWord := (.mul w15 w131)
+def w133 : CWord := (.mul w12 w132)
+def w134 : CWord := (.mul w11 w133)
+def w135 : CWord := (.mul w10 w134)
+def w136 : CWord := (.mul w8 w135)
+def w137 : CWord := (.mul w3 w136)
+def w138 : CWord := (.comm w10 w11)
+def w139 : CWord := (.mul w11 w10)
+def w140 : CWord := (.mul w10 w133)
+def w141 : CWord := (.comm w8 w11)
+def w142 : CWord := (.mul w11 w8)
+def w143 : CWord := (.comm w29 w30)
+def w144 : CWord := (.mul w30 w29)
+def w145 : CWord := (.mul w29 w121)
+def w146 : CWord := (.comm w28 w30)
+def w147 : CWord := (.mul w30 w28)
+def w148 : CWord := (.mul w28 w145)
+def w149 : CWord := (.comm w26 w30)
+def w150 : CWord := (.mul w30 w26)
+def w151 : CWord := (.mul w26 w148)
+def w152 : CWord := (.comm w25 w30)
+def w153 : CWord := (.mul w30 w25)
+def w154 : CWord := (.mul w25 w151)
+def w155 : CWord := (.comm w23 w30)
+def w156 : CWord := (.mul w30 w23)
+def w157 : CWord := (.mul w23 w154)
+def w158 : CWord := (.comm w20 w30)
+def w159 : CWord := (.mul w30 w20)
+def w160 : CWord := (.mul w20 w157)
+def w161 : CWord := (.comm w19 w30)
+def w162 : CWord := (.mul w30 w19)
+def w163 : CWord := (.mul w19 w160)
+def w164 : CWord := (.comm w18 w30)
+def w165 : CWord := (.mul w30 w18)
+def w166 : CWord := (.mul w18 w163)
+def w167 : CWord := (.comm w16 w30)
+def w168 : CWord := (.mul w30 w16)
+def w169 : CWord := (.mul w16 w166)
+def w170 : CWord := (.comm w15 w30)
+def w171 : CWord := (.mul w30 w15)
+def w172 : CWord := (.mul w15 w169)
+def w173 : CWord := (.comm w12 w30)
+def w174 : CWord := (.mul w30 w12)
+def w175 : CWord := (.mul w12 w172)
+def w176 : CWord := (.comm w10 w30)
+def w177 : CWord := (.mul w30 w10)
+def w178 : CWord := (.mul w10 w175)
+def w179 : CWord := (.comm w8 w30)
+def w180 : CWord := (.mul w30 w8)
+def w181 : CWord := (.mul w8 w178)
+def w182 : CWord := (.mul w11 w30)
+def w183 : CWord := (.inv w2)
+def w184 : CWord := (.inv w11)
+def w185 : CWord := (.comm w184 w183)
+def w186 : CWord := (.mul w184 w185)
+def w187 : CWord := (.mul w185 w183)
+def w188 : CWord := (.mul w184 w187)
+def w189 : CWord := (.mul w183 w188)
+def w190 : CWord := (.mul w11 w189)
+def w191 : CWord := (.mul w183 w11)
+def w192 : CWord := (.comm w11 w183)
+def w193 : CWord := (.mul w192 w188)
+def w194 : CWord := (.mul w11 w193)
+def w195 : CWord := (.comm w192 w184)
+def w196 : CWord := (.mul w184 w192)
+def w197 : CWord := (.mul w192 w187)
+def w198 : CWord := (.comm w185 w183)
+def w199 : CWord := (.mul w183 w185)
+def w200 : CWord := (.comm w192 w183)
+def w201 : CWord := (.mul w183 w192)
+def w202 : CWord := (.mul w192 w185)
+def w203 : CWord := (.inv w192)
+def w204 : CWord := (.comm w203 w184)
+def w205 : CWord := .one
+def w206 : CWord := (.mul w205 w205)
+def w207 : CWord := (.comm w205 w1)
+def w208 : CWord := (.comm w205 w5)
+def w209 : CWord := (.mul w206 w208)
+def w210 : CWord := (.comm w28 w29)
+def w211 : CWord := (.mul w29 w28)
+def w212 : CWord := (.mul w28 w121)
+def w213 : CWord := (.comm w26 w29)
+def w214 : CWord := (.mul w29 w26)
+def w215 : CWord := (.mul w26 w212)
+def w216 : CWord := (.comm w25 w29)
+def w217 : CWord := (.mul w29 w25)
+def w218 : CWord := (.mul w25 w215)
+def w219 : CWord := (.comm w6 w21)
+def w220 : CWord := (.inv w219)
+def w221 : CWord := (.comm w22 w5)
+def w222 : CWord := (.inv w22)
+def w223 : CWord := (.inv w221)
+def w224 : CWord := (.comm w223 w222)
+def w225 : CWord := (.mul w223 w224)
+def w226 : CWord := (.mul w224 w222)
+def w227 : CWord := (.mul w223 w226)
+def w228 : CWord := (.mul w222 w227)
+def w229 : CWord := (.mul w221 w228)
+def w230 : CWord := (.mul w222 w221)
+def w231 : CWord := (.comm w221 w222)
+def w232 : CWord := (.mul w231 w227)
+def w233 : CWord := (.mul w221 w232)
+def w234 : CWord := (.comm w231 w223)
+def w235 : CWord := (.mul w223 w231)
+def w236 : CWord := (.mul w231 w226)
+def w237 : CWord := (.comm w224 w222)
+def w238 : CWord := (.mul w222 w224)
+def w239 : CWord := (.comm w231 w222)
+def w240 : CWord := (.mul w222 w231)
+def w241 : CWord := (.mul w231 w224)
+def w242 : CWord := (.inv w231)
+def w243 : CWord := (.comm w242 w223)
+def w244 : CWord := (.mul w23 w221)
+def w245 : CWord := (.sq w23)
 
-private def trace0 : Deriv :=
+def trace0 : Deriv :=
   (.refl w137)
 
 private theorem trace0_checked : trace0.check = true := by decide
@@ -274,7 +278,7 @@ private theorem trace0_sound :
     eval dmModel.val trace0.lhs = eval dmModel.val trace0.rhs :=
   Deriv.sound dmModel trace0 trace0_checked
 
-private def trace1 : Deriv :=
+def trace1 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -315,7 +319,7 @@ private theorem trace1_sound :
     eval dmModel.val trace1.lhs = eval dmModel.val trace1.rhs :=
   Deriv.sound dmModel trace1 trace1_checked
 
-private def trace2 : Deriv :=
+def trace2 : Deriv :=
   (.mul
     (.refl w3)
     (.trans
@@ -353,7 +357,7 @@ private theorem trace2_sound :
     eval dmModel.val trace2.lhs = eval dmModel.val trace2.rhs :=
   Deriv.sound dmModel trace2 trace2_checked
 
-private def trace3 : Deriv :=
+def trace3 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -430,7 +434,7 @@ private theorem trace3_sound :
     eval dmModel.val trace3.lhs = eval dmModel.val trace3.rhs :=
   Deriv.sound dmModel trace3 trace3_checked
 
-private def trace4 : Deriv :=
+def trace4 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -504,7 +508,7 @@ private theorem trace4_sound :
     eval dmModel.val trace4.lhs = eval dmModel.val trace4.rhs :=
   Deriv.sound dmModel trace4 trace4_checked
 
-private def trace5 : Deriv :=
+def trace5 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -575,7 +579,7 @@ private theorem trace5_sound :
     eval dmModel.val trace5.lhs = eval dmModel.val trace5.rhs :=
   Deriv.sound dmModel trace5 trace5_checked
 
-private def trace6 : Deriv :=
+def trace6 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -643,7 +647,7 @@ private theorem trace6_sound :
     eval dmModel.val trace6.lhs = eval dmModel.val trace6.rhs :=
   Deriv.sound dmModel trace6 trace6_checked
 
-private def trace7 : Deriv :=
+def trace7 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -708,7 +712,7 @@ private theorem trace7_sound :
     eval dmModel.val trace7.lhs = eval dmModel.val trace7.rhs :=
   Deriv.sound dmModel trace7 trace7_checked
 
-private def trace8 : Deriv :=
+def trace8 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -770,7 +774,7 @@ private theorem trace8_sound :
     eval dmModel.val trace8.lhs = eval dmModel.val trace8.rhs :=
   Deriv.sound dmModel trace8 trace8_checked
 
-private def trace9 : Deriv :=
+def trace9 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -829,7 +833,7 @@ private theorem trace9_sound :
     eval dmModel.val trace9.lhs = eval dmModel.val trace9.rhs :=
   Deriv.sound dmModel trace9 trace9_checked
 
-private def trace10 : Deriv :=
+def trace10 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -885,7 +889,7 @@ private theorem trace10_sound :
     eval dmModel.val trace10.lhs = eval dmModel.val trace10.rhs :=
   Deriv.sound dmModel trace10 trace10_checked
 
-private def trace11 : Deriv :=
+def trace11 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -938,7 +942,7 @@ private theorem trace11_sound :
     eval dmModel.val trace11.lhs = eval dmModel.val trace11.rhs :=
   Deriv.sound dmModel trace11 trace11_checked
 
-private def trace12 : Deriv :=
+def trace12 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -988,7 +992,7 @@ private theorem trace12_sound :
     eval dmModel.val trace12.lhs = eval dmModel.val trace12.rhs :=
   Deriv.sound dmModel trace12 trace12_checked
 
-private def trace13 : Deriv :=
+def trace13 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -1035,7 +1039,7 @@ private theorem trace13_sound :
     eval dmModel.val trace13.lhs = eval dmModel.val trace13.rhs :=
   Deriv.sound dmModel trace13 trace13_checked
 
-private def trace14 : Deriv :=
+def trace14 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -1079,7 +1083,7 @@ private theorem trace14_sound :
     eval dmModel.val trace14.lhs = eval dmModel.val trace14.rhs :=
   Deriv.sound dmModel trace14 trace14_checked
 
-private def trace15 : Deriv :=
+def trace15 : Deriv :=
   (.mul
     (.refl w3)
     (.mul
@@ -1120,7 +1124,7 @@ private theorem trace15_sound :
     eval dmModel.val trace15.lhs = eval dmModel.val trace15.rhs :=
   Deriv.sound dmModel trace15 trace15_checked
 
-private def trace16 : Deriv :=
+def trace16 : Deriv :=
   (.mul
     (.refl w3)
     (.symm
@@ -1134,7 +1138,7 @@ private theorem trace16_sound :
     eval dmModel.val trace16.lhs = eval dmModel.val trace16.rhs :=
   Deriv.sound dmModel trace16 trace16_checked
 
-private def trace17 : Deriv :=
+def trace17 : Deriv :=
   (.symm
     (.assoc w3 w182 w181)
   )
@@ -1145,7 +1149,7 @@ private theorem trace17_sound :
     eval dmModel.val trace17.lhs = eval dmModel.val trace17.rhs :=
   Deriv.sound dmModel trace17 trace17_checked
 
-private def trace18 : Deriv :=
+def trace18 : Deriv :=
   (.mul
     (.trans
       (.trans
@@ -1424,7 +1428,7 @@ private theorem trace18_sound :
     eval dmModel.val trace18.lhs = eval dmModel.val trace18.rhs :=
   Deriv.sound dmModel trace18 trace18_checked
 
-private def trace19 : Deriv :=
+def trace19 : Deriv :=
   (.one_mul w181)
 
 private theorem trace19_checked : trace19.check = true := by decide
@@ -1433,7 +1437,7 @@ private theorem trace19_sound :
     eval dmModel.val trace19.lhs = eval dmModel.val trace19.rhs :=
   Deriv.sound dmModel trace19 trace19_checked
 
-private def trace20 : Deriv :=
+def trace20 : Deriv :=
   (.mul
     (.refl w8)
     (.mul
@@ -1564,7 +1568,7 @@ private theorem trace20_sound :
     eval dmModel.val trace20.lhs = eval dmModel.val trace20.rhs :=
   Deriv.sound dmModel trace20 trace20_checked
 
-private def trace21 : Deriv :=
+def trace21 : Deriv :=
   (.mul
     (.refl w8)
     (.mul
@@ -1629,7 +1633,7 @@ private theorem trace21_sound :
     eval dmModel.val trace21.lhs = eval dmModel.val trace21.rhs :=
   Deriv.sound dmModel trace21 trace21_checked
 
-private def trace22 : Deriv :=
+def trace22 : Deriv :=
   (.mul
     (.refl w8)
     (.mul
@@ -1691,7 +1695,7 @@ private theorem trace22_sound :
     eval dmModel.val trace22.lhs = eval dmModel.val trace22.rhs :=
   Deriv.sound dmModel trace22 trace22_checked
 
-private def trace23 : Deriv :=
+def trace23 : Deriv :=
   (.mul
     (.refl w8)
     (.mul
@@ -1750,7 +1754,7 @@ private theorem trace23_sound :
     eval dmModel.val trace23.lhs = eval dmModel.val trace23.rhs :=
   Deriv.sound dmModel trace23 trace23_checked
 
-private def trace24 : Deriv :=
+def trace24 : Deriv :=
   (.mul
     (.refl w8)
     (.mul
@@ -2155,7 +2159,7 @@ def checkedLowTrace : List Deriv :=
 
 theorem checkedLowTrace_all_checked : checkedLowTrace.all Deriv.check = true := by decide
 
-private def startFactors : List CWord :=
+def startFactors : List CWord :=
   [ w3, w8, w10, w11, w12,
     w15, w16, w18, w19, w20,
     w23, w25, w26, w28, w29,

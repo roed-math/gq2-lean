@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.KSupply
-import GQ2.Dyadic.Instances.Cores
-import GQ2.Dyadic.Count.ProTwo
-import GQ2.Dyadic.Count.Routine
-import GQ2.Dyadic.Count.WildDischarge
-import GQ2.Dyadic.Count.Marking
-import GQ2.Dyadic.Count.Frozen
+module
+
+public import GQ2.Dyadic.Instances.KSupply
+public import GQ2.Dyadic.Instances.Cores
+public import GQ2.Dyadic.Count.ProTwo
+public import GQ2.Dyadic.Count.Routine
+public import GQ2.Dyadic.Count.WildDischarge
+public import GQ2.Dyadic.Count.Marking
+public import GQ2.Dyadic.Count.Frozen
+
+@[expose] public section
 
 /-!
 # The `ℚ₂(√2)` instance  (dyadic campaign, tickets AS3, AS3-b)

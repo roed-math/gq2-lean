@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.SqCore.CommFrames
-import GQ2.Dyadic.SqCore.EichRefutation
+module
+
+public import GQ2.Dyadic.SqCore.CommFrames
+public import GQ2.Dyadic.SqCore.EichRefutation
+
+@[expose] public section
 
 /-!
 # W47 — the class-two layer of `D_sq h`, and the refutation engine it powers
@@ -472,12 +476,12 @@ The coefficient ring must be `ℤ/4` and not `ℤ/2`: the form realising the `Ū
 section Validation
 
 /-- The coefficient ring of the gate instance. -/
-private abbrev gr2R : Type := ZMod (2 ^ 2)
+abbrev gr2R : Type := ZMod (2 ^ 2)
 
 /-- The reduction `ℤ₂ → ℤ/4`. -/
-private noncomputable abbrev gr2Pi : ℤ_[2] →+* gr2R := PadicInt.toZModPow 2
+noncomputable abbrev gr2Pi : ℤ_[2] →+* gr2R := PadicInt.toZModPow 2
 
-private theorem gr2R_card : Nat.card gr2R = 2 ^ 2 := by
+theorem gr2R_card : Nat.card gr2R = 2 ^ 2 := by
   rw [Nat.card_eq_fintype_card, ZMod.card]
 
 private theorem isProP_two_gr2 : IsProP 2 (SqHeis gr2R) := SqHeis.isProP_two gr2R_card
@@ -653,12 +657,12 @@ private def bProj : ContinuousMonoidHom (SqHeis gr2R) (SqHeis gr2R) where
   continuous_toFun := continuous_of_discreteTopology
 
 /-- The `u`-row of the marking. -/
-private noncomputable abbrev fT (h : ℕ)
+noncomputable abbrev fT (h : ℕ)
     (nu' : ContinuousMonoidHom (DSq h : Type) (Multiplicative ℤ_[2])) (j : Fin h) : gr2R :=
   gr2Pi (toAdd (nu' (sqGen h (sqHandleIdxU j))))
 
 /-- The `v`-row of the marking. -/
-private noncomputable abbrev fS (h : ℕ)
+noncomputable abbrev fS (h : ℕ)
     (nu' : ContinuousMonoidHom (DSq h : Type) (Multiplicative ℤ_[2])) (j : Fin h) : gr2R :=
   gr2Pi (toAdd (nu' (sqGen h (sqHandleIdxV j))))
 
@@ -666,7 +670,7 @@ variable (h j nu') in
 /-- **The forcing marking**: the form `(2·χ) ∧ ν'` with `χ` given by the two free weights
 `A, B` on the `j`-th handle.  The `x₁`-slot's central coordinate solves the relator's central
 equation, which is possible **because** the `a`-column is even. -/
-private noncomputable def fMark (A B : gr2R) : Fin (sqRank h) → SqHeis gr2R :=
+noncomputable def fMark (A B : gr2R) : Fin (sqRank h) → SqHeis gr2R :=
   fun i =>
     if (i : ℕ) = 0 then ⟨0, 1, 0⟩ else
     if (i : ℕ) = 2 then ⟨0, 0, B * fT h nu' j - A * fS h nu' j⟩ else
@@ -675,27 +679,27 @@ private noncomputable def fMark (A B : gr2R) : Fin (sqRank h) → SqHeis gr2R :=
 
 variable {A B : gr2R}
 
-@[simp] private theorem fMark_zero : fMark h nu' j A B 0 = ⟨0, 1, 0⟩ := by
+@[simp] theorem fMark_zero : fMark h nu' j A B 0 = ⟨0, 1, 0⟩ := by
   simp only [fMark, sqVal_zero]
   norm_num
 
-@[simp] private theorem fMark_one : fMark h nu' j A B 1 = 1 := by
+@[simp] theorem fMark_one : fMark h nu' j A B 1 = 1 := by
   simp only [fMark, sqVal_one, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
 
-@[simp] private theorem fMark_two :
+@[simp] theorem fMark_two :
     fMark h nu' j A B 2 = ⟨0, 0, B * fT h nu' j - A * fS h nu' j⟩ := by
   simp only [fMark, sqVal_two, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega)]
   norm_num
 
-@[simp] private theorem fMark_handleU :
+@[simp] theorem fMark_handleU :
     fMark h nu' j A B (sqHandleIdxU j) = ⟨2 * A, fT h nu' j, 0⟩ := by
   simp only [fMark, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega)]
   simp
 
-@[simp] private theorem fMark_handleV :
+@[simp] theorem fMark_handleV :
     fMark h nu' j A B (sqHandleIdxV j) = ⟨2 * B, fS h nu' j, 0⟩ := by
   simp only [fMark, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
@@ -721,7 +725,7 @@ private theorem fMark_handleV_ne {j' : Fin h} (hne : j' ≠ j) :
 
 /-- ⭐ **The forcing marking kills the relator** — and the `x₁`-slot's central coordinate is
 exactly what it takes.  This is the realizability of the form `(2·χ) ∧ ν'`. -/
-private theorem sqRelWord_fMark : sqRelWord (fMark h nu' j A B) = 1 := by
+theorem sqRelWord_fMark : sqRelWord (fMark h nu' j A B) = 1 := by
   rw [SqHeis.sqRelWord_eq_one_iff]
   refine ⟨by simp, by simp, ?_⟩
   rw [sqHeisDefect, Finset.sum_eq_single j (fun j' _ hne => by
@@ -733,10 +737,10 @@ private theorem sqRelWord_fMark : sqRelWord (fMark h nu' j A B) = 1 := by
 
 variable (h nu' j) in
 /-- The forcing test homomorphism. -/
-private noncomputable def fHom (A B : gr2R) : ContinuousMonoidHom (DSq h : Type) (SqHeis gr2R) :=
+noncomputable def fHom (A B : gr2R) : ContinuousMonoidHom (DSq h : Type) (SqHeis gr2R) :=
   sqHeisHom gr2R_card h (fMark h nu' j A B) sqRelWord_fMark
 
-@[simp] private theorem fHom_gen (i : Fin (sqRank h)) :
+@[simp] theorem fHom_gen (i : Fin (sqRank h)) :
     fHom h nu' j A B (sqGen h i) = fMark h nu' j A B i :=
   sqHeisHom_gen _ _ _ i
 

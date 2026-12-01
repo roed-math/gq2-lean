@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLOddCompatibleRamified
+module
+
+public import GQ2.Dyadic.Instances.GammaLOddCompatibleRamified
+
+@[expose] public section
 
 /-!
 # Exact arithmetic residuals for instance-aware compatible ramified data
@@ -38,7 +42,7 @@ noncomputable section
 
 open GQ2
 
-private theorem distribMulAction_muN_two_unique {G : Type} [Group G]
+theorem distribMulAction_muN_two_unique {G : Type} [Group G]
     (a b : DistribMulAction G (MuN 2)) : a = b := by
   apply DistribMulAction.ext
   funext g x

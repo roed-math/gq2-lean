@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.NpcHessianCertificates
-import GQ2.Dyadic.Instances.NpcBoundaryFinal
-import GQ2.Dyadic.Instances.WordPhaseHeadProfiles
+module
+
+public import GQ2.Dyadic.Instances.NpcHessianCertificates
+public import GQ2.Dyadic.Instances.NpcBoundaryFinal
+public import GQ2.Dyadic.Instances.WordPhaseHeadProfiles
+
+@[expose] public section
 
 /-!
 # Branch-free original Npc Hessian records at actual boundary lifts

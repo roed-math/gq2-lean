@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedGammaTwoCensus
+module
+
+public import GQ2.Dyadic.SqCore.GradedGammaTwoCensus
+
+@[expose] public section
 
 /-!
 # W65-HORN1: horn 1 of the census criterion, CLOSED, and the form it was recorded in CORRECTED

@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMMobileSourceModel
-import GQ2.Dyadic.Instances.MWordCertificateOrbit
-import GQ2.Dyadic.Instances.MOrientationCharacteristic
-import GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
-import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyFinal
-import GQ2.Dyadic.Count.WildDischarge
+module
+
+public import GQ2.Dyadic.Instances.EvenMMobileSourceModel
+public import GQ2.Dyadic.Instances.MWordCertificateOrbit
+public import GQ2.Dyadic.Instances.MOrientationCharacteristic
+public import GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamilyFinal
+public import GQ2.Dyadic.Count.WildDischarge
+
+@[expose] public section
 
 /-!
 # Adapted even-M boundaries preserve the pivot obstruction

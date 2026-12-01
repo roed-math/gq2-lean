@@ -5,7 +5,11 @@ import closure of `GQ2.TauCeti.B10K` contains neither the census-axiom file
 `GQ2/Foundations/Axioms.lean` nor any legacy input name.  Scratch file, outside every
 `lean_lib`; run it with `tools.sh chk` or `lake env lean` from the worktree root (see `README.md`).
 -/
-import GQ2.TauCeti.B10K
+module
+
+public import GQ2.TauCeti.B10K
+meta import GQ2.TauCeti.B10K
+public import Lean
 
 open Lean Elab Command
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.HTwoRelationModuleInverse
-import GQ2.Dyadic.Instances.GammaLRelationModuleRefined
-import GQ2.Dyadic.Instances.GammaLRelatorRealizationQTwo
+module
+
+public import GQ2.Dyadic.Count.HTwoRelationModuleInverse
+public import GQ2.Dyadic.Instances.GammaLRelationModuleRefined
+public import GQ2.Dyadic.Instances.GammaLRelatorRealizationQTwo
+
+@[expose] public section
 
 /-!
 # Vectorwise refined relation characters for the improved L presentation

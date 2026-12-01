@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3FiniteBarFoxReverse
+module
+
+public import GQ2.Dyadic.Count.H3FiniteBarFoxReverse
+
+@[expose] public section
 
 /-!
 # Relation-module reduction for section-refinement coordinates
@@ -269,7 +273,7 @@ theorem freeGroupLift_groupToUnit_surjective
     Function.Surjective (FreeGroup.lift (fun i ↦ groupToUnit Q (m i))) :=
   Function.surjective_to_subsingleton _
 
-private abbrev SqFirstParityQuotient (h : ℕ) :=
+abbrev SqFirstParityQuotient (h : ℕ) :=
   (DSq h : Type) ⧸ (sqFirstParityKernel h).toSubgroup
 
 /-- The terminal homomorphism out of the actual first-parity quotient. -/
@@ -367,7 +371,7 @@ theorem not_nonempty_sqFirstParity_terminalSectionRefinementRelatorCoordinates (
 
 /-! ## The correct eventual/completed replacement -/
 
-private abbrev SqFiniteInputThree (h : ℕ)
+abbrev SqFiniteInputThree (h : ℕ)
     (V : OpenNormalSubgroup (DSq h : Type)) :=
   FiniteModTwoBarCochainThree ((DSq h : Type) ⧸ V.toSubgroup)
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
-import GQ2.Devissage.ElemDualPack
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
+public import GQ2.Devissage.ElemDualPack
+
+@[expose] public section
 
 /-!
 # Elementary dual detection of the direct one-handle obstruction
@@ -32,7 +36,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
 open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 theorem oneHandleDirectCoordinateCokernel_sq
     {m : Fin (coreRank 1) → H} {k : ℕ} (hk : 3 ≤ k)

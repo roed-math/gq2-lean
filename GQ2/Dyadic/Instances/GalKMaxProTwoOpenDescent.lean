@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
-import GQ2.Dyadic.Instances.GammaLDualityBoundary
-import GQ2.Dyadic.LocalGauss.PairingK
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
+public import GQ2.Dyadic.Instances.GammaLDualityBoundary
+public import GQ2.Dyadic.LocalGauss.PairingK
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The open-neighbourhood reduction for the maximal pro-two kernel

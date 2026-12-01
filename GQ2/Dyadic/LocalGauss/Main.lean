@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.LocalGauss.Ramified
-import GQ2.Dyadic.LocalGauss.VanishCloseK
+module
+
+public import GQ2.Dyadic.LocalGauss.Ramified
+public import GQ2.Dyadic.LocalGauss.VanishCloseK
+
+@[expose] public section
 
 /-!
 # The general local Gauss theorem (LG5) — packet Thm. 6.15

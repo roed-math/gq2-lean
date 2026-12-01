@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenStratumPoint
-import GQ2.Dyadic.Instances.StageAbstractionEvenFinite
-import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
+module
+
+public import GQ2.Dyadic.Instances.EvenStratumPoint
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFinite
+public import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
+
+@[expose] public section
 
 /-!
 # W72-STRATUM: no cup-adapted stage frame on the third stratum

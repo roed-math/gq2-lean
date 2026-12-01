@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Certificates.M0Fox
-import GQ2.Dyadic.Certificates.N0
-import GQ2.Dyadic.Word.Stokes
-import GQ2.Dyadic.Word.Hessian
+module
+
+public import GQ2.Dyadic.Certificates.M0Fox
+public import GQ2.Dyadic.Certificates.N0
+public import GQ2.Dyadic.Word.Stokes
+public import GQ2.Dyadic.Word.Hessian
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket WM0-c: Stokes, scalar, Hessian and phase certificates for compact `M_α`
@@ -1417,7 +1421,7 @@ variable {C V : Type} [Group C] [AddCommGroup V] [DistribMulAction C V]
   {h α : ℕ} (s u : C) (vv : Fin (2 + 2 * h + 1) → V) (E : Zhat → ℤ) (E₂ : ℤ_[2] → ℤ)
 
 /-- Abbreviation for the evaluated marking. -/
-private noncomputable abbrev mk :=
+noncomputable abbrev mk :=
   WordCoh.lift (Certificates.hessMark s u vv) (kappa0Cocycle dat hdat)
 
 /-- `σ₂` evaluates onto the `C`-line at the resolved 2-primary part of `σ`. -/

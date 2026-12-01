@@ -95,7 +95,7 @@ noncomputable def rootUnit (hpos : 0 < orderOf t)
     (hdvd : P ∣ (X ^ orderOf t - 1 : Polynomial (ZMod 2))) : (AdjoinRoot P)ˣ :=
   Units.mk0 (AdjoinRoot.root P) (root_ne_zero t P hpos hdvd)
 
-@[simp] private theorem rootUnit_val (hpos : 0 < orderOf t)
+@[simp] theorem rootUnit_val (hpos : 0 < orderOf t)
     (hdvd : P ∣ (X ^ orderOf t - 1 : Polynomial (ZMod 2))) :
     ((rootUnit t P hpos hdvd : (AdjoinRoot P)ˣ) : AdjoinRoot P) = AdjoinRoot.root P := rfl
 
@@ -552,7 +552,7 @@ noncomputable def frobEquiv (hmon : P.Monic) :
       (RingHom.injective ((frobAlg P : AdjoinRoot P →ₐ[ZMod 2] AdjoinRoot P) :
         AdjoinRoot P →+* AdjoinRoot P)))
 
-@[simp] private theorem frobEquiv_apply (hmon : P.Monic) (y : AdjoinRoot P) :
+@[simp] theorem frobEquiv_apply (hmon : P.Monic) (y : AdjoinRoot P) :
     frobEquiv P hmon y = y ^ 2 := rfl
 
 private theorem frobEquiv_pow_apply (hmon : P.Monic) (m : ℕ) (y : AdjoinRoot P) :

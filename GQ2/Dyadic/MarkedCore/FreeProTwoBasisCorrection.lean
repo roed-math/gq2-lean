@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
-import GQ2.Roe.Labute.TwoCentralTower
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
+public import GQ2.Roe.Labute.TwoCentralTower
+
+@[expose] public section
 
 /-!
 # Actual free bases survive corrections in lambda two
@@ -80,7 +84,7 @@ theorem freeTwoBasisCorrectionHom_surjective (n : ℕ)
   rw [e.apply_symm_apply] at hh
   exact hh
 
-private theorem basisCorrection_topGen (n : ℕ) :
+theorem basisCorrection_topGen (n : ℕ) :
     ∃ s : Finset (FreeTwoRank n : Type),
       (Subgroup.closure (s : Set (FreeTwoRank n : Type))).topologicalClosure = ⊤ := by
   classical

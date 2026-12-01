@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.GeneralAssembly
-import GQ2.Dyadic.Instances.Cores
-import GQ2.Dyadic.Instances.FieldUnimodularity
+module
+
+public import GQ2.Dyadic.GeneralAssembly
+public import GQ2.Dyadic.Instances.Cores
+public import GQ2.Dyadic.Instances.FieldUnimodularity
+
+@[expose] public section
 
 /-!
 # W79-MPC: the marked-core certificate producer for the procyclic `M` rows

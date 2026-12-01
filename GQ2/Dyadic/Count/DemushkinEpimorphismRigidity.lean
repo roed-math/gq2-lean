@@ -3,14 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Demushkin
-import GQ2.FrattiniCriterion
-import GQ2.Dyadic.Count.H2SylowPreimageDevissage
-import GQ2.Dyadic.Count.Scalar
-import GQ2.Dyadic.LocalGauss.PairingK
-import GQ2.MaxProPCohomology
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import GQ2.Demushkin
+public import GQ2.FrattiniCriterion
+public import GQ2.Dyadic.Count.H2SylowPreimageDevissage
+public import GQ2.Dyadic.Count.Scalar
+public import GQ2.Dyadic.LocalGauss.PairingK
+public import GQ2.MaxProPCohomology
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 /-!
 # Epimorphism rigidity for pro-two Demushkin groups
@@ -513,7 +517,7 @@ local instance scalarContinuousH_fiveTerm : ContinuousSMul H (ZMod 2) :=
 
 variable (f : ContinuousMonoidHom G H)
 
-private abbrev EpiKernel : Subgroup G := f.toMonoidHom.ker
+abbrev EpiKernel : Subgroup G := f.toMonoidHom.ker
 
 local instance scalarActionKernel : DistribMulAction (EpiKernel f) (ZMod 2) :=
   scalarActionZmodTwo (EpiKernel f)

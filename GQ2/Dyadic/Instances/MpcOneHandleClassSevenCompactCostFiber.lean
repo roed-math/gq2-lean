@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenFinitePacket
-import GQ2.Dyadic.Instances.MpcMarkedUniform
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenFinitePacket
+public import GQ2.Dyadic.Instances.MpcMarkedUniform
+
+@[expose] public section
 
 /-!
 # The compact class-seven packets form one raw-cost fiber
@@ -38,7 +42,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
 open GQ2.Roe.Labute
 
-private theorem compactFactor_depth (E : OneHandleC7RelativeLift)
+theorem compactFactor_depth (E : OneHandleC7RelativeLift)
     (i : Fin (coreRank 1)) :
     E.compactFactors i ∈ twoCentralSeries (DM 2 0 : Type) 5 := by
   have hmap := map_twoCentralSeries_le

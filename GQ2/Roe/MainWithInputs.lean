@@ -3,18 +3,22 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SourceData
-import GQ2.SectionTenSourcesWithInputs
-import GQ2.PresentationLiteralWithInputs
-import GQ2.Roe.Prop23
-import GQ2.Roe.Supply
-import GQ2.Roe.MarkedPro2
-import GQ2.RStage.GammaR
-import GQ2.MStageCountGammaR
-import GQ2.HalfTorsorGammaR
-import GQ2.Phase140.GammaR
-import GQ2.GaussZ.GammaRD
-import GQ2.Roe.Labute.Assembly
+module
+
+public import GQ2.SourceData
+public import GQ2.SectionTenSourcesWithInputs
+public import GQ2.PresentationLiteralWithInputs
+public import GQ2.Roe.Prop23
+public import GQ2.Roe.Supply
+public import GQ2.Roe.MarkedPro2
+public import GQ2.RStage.GammaR
+public import GQ2.MStageCountGammaR
+public import GQ2.HalfTorsorGammaR
+public import GQ2.Phase140.GammaR
+public import GQ2.GaussZ.GammaRD
+public import GQ2.Roe.Labute.Assembly
+
+@[expose] public section
 
 /-!
 # The `Γ_R` assembly: `sourceR`, eq. (154), and the Replacement theorem  (R32)
@@ -332,17 +336,17 @@ Boundary points to hit: the pinned pairs of the `SourceData` interface.  Members
 `∂bd` is the `ν`-equation, discharged by the generator values of `ν_t` and `ν₂`. -/
 
 /-- The pinned `σ`-boundary point `(σ_t, σ_Π) ∈ ∂bd`. -/
-private noncomputable def sigmaBd : ↥boundarySubgroup :=
+noncomputable def sigmaBd : ↥boundarySubgroup :=
   ⟨(tameSigma, piSigma), by show nuT tameSigma = nuTwo piSigma
                             rw [nuT_tameSigma, nuTwo_piSigma]⟩
 
 /-- The pinned `x₀`-boundary point `(1, x₀_Π) ∈ ∂bd`. -/
-private noncomputable def x0Bd : ↥boundarySubgroup :=
+noncomputable def x0Bd : ↥boundarySubgroup :=
   ⟨(1, piX0), by show nuT 1 = nuTwo piX0
                  rw [map_one, nuTwo_piX0]⟩
 
 /-- The pinned `x₁`-boundary point `(1, x₁_Π) ∈ ∂bd`. -/
-private noncomputable def x1Bd : ↥boundarySubgroup :=
+noncomputable def x1Bd : ↥boundarySubgroup :=
   ⟨(1, piX1), by show nuT 1 = nuTwo piX1
                  rw [map_one, nuTwo_piX1]⟩
 

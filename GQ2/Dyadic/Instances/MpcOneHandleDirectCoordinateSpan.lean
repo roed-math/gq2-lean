@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectFiniteSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectFiniteSpan
+
+@[expose] public section
 
 /-!
 # The four literal rows of the direct one-handle span
@@ -29,7 +33,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectLimit
 open GQ2.Dyadic.Instances.MpcOneHandleDirectFiniteSpan
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 /-! ## Coordinate inclusions and their span -/
 
@@ -143,24 +147,24 @@ private theorem directCoreIdx_ne {i j : Fin (coreRank 1)}
     (hij : (i : ℕ) ≠ (j : ℕ)) : i ≠ j :=
   fun h ↦ hij (congrArg Fin.val h)
 
-@[simp] private theorem directIdx01 : (0 : Fin (coreRank 1)) ≠ 1 :=
+@[simp] theorem directIdx01 : (0 : Fin (coreRank 1)) ≠ 1 :=
   directCoreIdx_ne (by rw [coreVal_zero, coreVal_one]; omega)
-@[simp] private theorem directIdx10 : (1 : Fin (coreRank 1)) ≠ 0 := directIdx01.symm
-@[simp] private theorem directIdx02 : (0 : Fin (coreRank 1)) ≠ 2 :=
+@[simp] theorem directIdx10 : (1 : Fin (coreRank 1)) ≠ 0 := directIdx01.symm
+@[simp] theorem directIdx02 : (0 : Fin (coreRank 1)) ≠ 2 :=
   directCoreIdx_ne (by rw [coreVal_zero, coreVal_two]; omega)
-@[simp] private theorem directIdx20 : (2 : Fin (coreRank 1)) ≠ 0 := directIdx02.symm
-@[simp] private theorem directIdx03 : (0 : Fin (coreRank 1)) ≠ 3 :=
+@[simp] theorem directIdx20 : (2 : Fin (coreRank 1)) ≠ 0 := directIdx02.symm
+@[simp] theorem directIdx03 : (0 : Fin (coreRank 1)) ≠ 3 :=
   directCoreIdx_ne (by rw [coreVal_zero, coreVal_three]; omega)
-@[simp] private theorem directIdx30 : (3 : Fin (coreRank 1)) ≠ 0 := directIdx03.symm
-@[simp] private theorem directIdx12 : (1 : Fin (coreRank 1)) ≠ 2 :=
+@[simp] theorem directIdx30 : (3 : Fin (coreRank 1)) ≠ 0 := directIdx03.symm
+@[simp] theorem directIdx12 : (1 : Fin (coreRank 1)) ≠ 2 :=
   directCoreIdx_ne (by rw [coreVal_one, coreVal_two]; omega)
-@[simp] private theorem directIdx21 : (2 : Fin (coreRank 1)) ≠ 1 := directIdx12.symm
-@[simp] private theorem directIdx13 : (1 : Fin (coreRank 1)) ≠ 3 :=
+@[simp] theorem directIdx21 : (2 : Fin (coreRank 1)) ≠ 1 := directIdx12.symm
+@[simp] theorem directIdx13 : (1 : Fin (coreRank 1)) ≠ 3 :=
   directCoreIdx_ne (by rw [coreVal_one, coreVal_three]; omega)
-@[simp] private theorem directIdx31 : (3 : Fin (coreRank 1)) ≠ 1 := directIdx13.symm
-@[simp] private theorem directIdx23 : (2 : Fin (coreRank 1)) ≠ 3 :=
+@[simp] theorem directIdx31 : (3 : Fin (coreRank 1)) ≠ 1 := directIdx13.symm
+@[simp] theorem directIdx23 : (2 : Fin (coreRank 1)) ≠ 3 :=
   directCoreIdx_ne (by rw [coreVal_two, coreVal_three]; omega)
-@[simp] private theorem directIdx32 : (3 : Fin (coreRank 1)) ≠ 2 := directIdx23.symm
+@[simp] theorem directIdx32 : (3 : Fin (coreRank 1)) ≠ 2 := directIdx23.symm
 
 private theorem directHandleU_ne_core (j : Fin 1) {i : Fin (coreRank 1)}
     (hi : (i : ℕ) < 4) : handleIdxU j ≠ i := by

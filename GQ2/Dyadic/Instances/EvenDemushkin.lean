@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenModelDemushkin
-import GQ2.Dyadic.Instances.StageAbstractionEvenAssembly
-import GQ2.Dyadic.MarkedCore.MFrameExists
-import GQ2.Dyadic.MarkedCore.NFrameExists
+module
+
+public import GQ2.Dyadic.Instances.EvenModelDemushkin
+public import GQ2.Dyadic.Instances.StageAbstractionEvenAssembly
+public import GQ2.Dyadic.MarkedCore.MFrameExists
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+
+@[expose] public section
 
 /-!
 # W52-EV1E: the model Demushkin package, audited, and hypothesis 1 of the assembly discharged

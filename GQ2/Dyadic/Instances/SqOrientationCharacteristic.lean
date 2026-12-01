@@ -1,5 +1,9 @@
-import GQ2.Dyadic.OrientationMasterTransport
-import GQ2.Dyadic.SqCore.GradedDeltaFunctionals
+module
+
+public import GQ2.Dyadic.OrientationMasterTransport
+public import GQ2.Dyadic.SqCore.GradedDeltaFunctionals
+
+@[expose] public section
 
 /-!
 # The square-core orientation is characteristic in every rank

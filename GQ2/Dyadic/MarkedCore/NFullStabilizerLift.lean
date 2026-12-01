@@ -1,5 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NBasisFullFrameLift
-import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
+module
+
+public import GQ2.Dyadic.MarkedCore.NBasisFullFrameLift
+public import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
+public import TauCeti.Topology.Separation.TypeTags
+
+@[expose] public section
 
 /-!
 # Lifting the full N-frame orientation/cup stabilizer

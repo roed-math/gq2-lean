@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenRangePolish
-import GQ2.Dyadic.GeneralAssembly
-import GQ2.Dyadic.GeneralCertificates
-import GQ2.Dyadic.MarkedCore.MScalingHandles
+module
+
+public import GQ2.Dyadic.Instances.EvenRangePolish
+public import GQ2.Dyadic.GeneralAssembly
+public import GQ2.Dyadic.GeneralCertificates
+public import GQ2.Dyadic.MarkedCore.MScalingHandles
+
+@[expose] public section
 
 /-!
 # W77-FIELD: the branch identification at the five committed quadratic model fields

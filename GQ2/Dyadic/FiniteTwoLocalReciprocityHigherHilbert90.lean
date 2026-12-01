@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummerExact
-import GQ2.DiscreteModule
-import GQ2.KummerKrullBridge
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+module
+
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummerExact
+public import GQ2.DiscreteModule
+public import GQ2.KummerKrullBridge
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+
+@[expose] public section
 
 /-!
 # Finite-factorization Hilbert 90 for higher Kummer theory

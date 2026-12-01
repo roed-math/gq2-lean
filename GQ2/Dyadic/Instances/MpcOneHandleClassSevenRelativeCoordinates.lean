@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenBaseReduction
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenBaseReduction
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+
+@[expose] public section
 
 /-!
 # Four coordinate rows of the standard class-seven relative shift
@@ -36,7 +40,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenBaseReduction
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 noncomputable def oneHandleRelativeCoordA :
     oneHandleRelativeLambdaImage 5 7 →*

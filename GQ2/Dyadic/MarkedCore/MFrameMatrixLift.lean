@@ -1,7 +1,11 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
-import GQ2.Dyadic.MarkedCore.MFrameApi
-import GQ2.Dyadic.MarkedCore.MFullFrameStages
-import GQ2.Dyadic.MarkedCore.N
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+public import GQ2.Dyadic.MarkedCore.MFrameApi
+public import GQ2.Dyadic.MarkedCore.MFullFrameStages
+public import GQ2.Dyadic.MarkedCore.N
+
+@[expose] public section
 
 /-!
 # Actual full M-frame automorphisms lifted to free bases
@@ -801,7 +805,7 @@ theorem mFrameLiftHom_surjective : Function.Surjective (mFrameLiftHom hα h φ) 
   change q (mFrameLiftHom hα h φ y) = q x
   rw [← hf, mFrameLiftHom_projection, hy, φ.apply_symm_apply, hf]
 
-private theorem mFrameLift_topGen :
+theorem mFrameLift_topGen :
     ∃ s : Finset (FreeTwoRank (coreRank h) : Type),
       (Subgroup.closure (s : Set (FreeTwoRank (coreRank h) : Type))).topologicalClosure = ⊤ := by
   classical

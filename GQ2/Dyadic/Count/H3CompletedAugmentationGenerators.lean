@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3CompletedMagnusGradedBridge
-import GQ2.Dyadic.Count.H3FiniteBarFoxReverse
-import Mathlib.CategoryTheory.CofilteredSystem
-import Mathlib.Data.Finsupp.Fintype
+module
+
+public import GQ2.Dyadic.Count.H3CompletedMagnusGradedBridge
+public import GQ2.Dyadic.Count.H3FiniteBarFoxReverse
+public import Mathlib.CategoryTheory.CofilteredSystem
+public import Mathlib.Data.Finsupp.Fintype
+
+@[expose] public section
 
 /-!
 # Finite generator differences and the completed augmentation kernel

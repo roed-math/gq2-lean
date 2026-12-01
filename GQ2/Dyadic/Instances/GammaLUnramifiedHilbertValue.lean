@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkedFrame
-import GQ2.UnramifiedQuadraticNorms
-import GQ2.UnramifiedNorm
-import GQ2.Dyadic.RamificationInertiaBridge
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkedFrame
+public import GQ2.UnramifiedQuadraticNorms
+public import GQ2.UnramifiedNorm
+public import GQ2.Dyadic.RamificationInertiaBridge
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The unramified Hilbert value `(2, u)_K = −1`

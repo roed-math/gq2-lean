@@ -48,39 +48,38 @@ Both theorems at the end of this file say the candidate is isomorphic, as a topo
 Conventions: `x^g = g⁻¹xg`, `[x,y] = x⁻¹y⁻¹xy`, and `x^ω₂` is the 2-primary part of a finite-order
 element `x`.
 
-Every declaration imports Mathlib only.  The definitions are those of the library
-(`GQ2/Vocabulary/`), copied by `scripts/palomar/make_challenge.py` with shortened docstrings.
+Every declaration depends on Mathlib only.  The definitions are those of the library
+(`GQ2/Vocabulary/`), copied verbatim by `scripts/palomar/make_challenge.py`.
 -/
 
-/-! ### from `GQ2.Words` -/
+/-! ### Conventions: the exponent `ω₂` and conjugation -/
 namespace GQ2
 open scoped Classical
-/-- A concrete nonnegative-integer representative of the profinite idempotent `ω₂` modulo `n`:
-the unique `e ∈ [0, n)` with `e ≡ 1 (mod 2^{v₂ n})` and `e ≡ 0 (mod oddpart n)`.
-Realised as `(oddpart n) ^ (2^{v₂ n - 1})` (Euler: `m^{φ(2^a)} ≡ 1 mod 2^a`, and it is
-`≡ 0 mod m`). -/
+/-- An integer representative modulo `n` of the profinite idempotent `ω₂ ∈ ℤ̂`: the residue
+`e ∈ [0, n)` with `e ≡ 1` modulo the 2-part `2^{v₂ n}` of `n` and `e ≡ 0` modulo its odd part `m`,
+computed as `m ^ (2^{v₂ n - 1}) % n`.  It is `0` when `n` is odd. -/
 def omega2Exp (n : ℕ) : ℕ :=
   let a := n.factorization 2
   if a = 0 then 0 else (n / 2 ^ a) ^ (2 ^ (a - 1)) % n
-/-- Right conjugation `x ^ g = g⁻¹ x g` (paper's convention). -/
+/-- Right conjugation `x ^c g = g⁻¹ x g`. -/
 def conjP {G : Type*} [Group G] (x g : G) : G := g⁻¹ * x * g
 @[inherit_doc] scoped notation:max x " ^c " g => conjP x g
 end GQ2
 
-/-! ### from `GQ2.FreeProfinite` -/
+/-! ### Free profinite groups -/
 open CategoryTheory
 namespace GQ2
 universe u
-/-- The **free profinite group** on a type `X`: the profinite completion of the discrete free
-group `FreeGroup X`. -/
+/-- The free profinite group on a type `X`: the profinite completion of the discrete free group
+`FreeGroup X`. -/
 noncomputable def FreeProfiniteGroup (X : Type u) : ProfiniteGrp.{u} :=
   ProfiniteGrp.profiniteCompletion.obj (GrpCat.of (FreeGroup X))
-/-- The canonical inclusion of the generators `X → FreeProfiniteGroup X`. -/
+/-- The generator of `FreeProfiniteGroup X` attached to `x : X`. -/
 noncomputable def FreeProfiniteGroup.of {X : Type u} (x : X) : FreeProfiniteGroup X :=
   ProfiniteGrp.ProfiniteCompletion.etaFn (GrpCat.of (FreeGroup X)) (FreeGroup.of x)
 end GQ2
 
-/-! ### from `GQ2.ProfiniteQuotient` -/
+/-! ### Quotients of profinite groups by closed normal subgroups -/
 open scoped Pointwise
 namespace GQ2
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -115,39 +114,37 @@ theorem isTopologicalBasis_clopen_quotient [IsClosed (N : Set G)] :
     rintro _ ⟨_, ⟨g, hg, rfl⟩, rfl⟩
     have : p * g ∈ QuotientGroup.mk ⁻¹' u := hUW hg
     simpa using this
-/-- **Total disconnectedness of `G ⧸ N`** for `G` profinite and `N` closed normal.  Together with
-the ambient `CompactSpace`, `T2Space`, and `IsTopologicalGroup` instances this is the last piece of
-profiniteness. -/
+/-- `G ⧸ N` is totally disconnected for `G` profinite and `N` closed normal.  With the ambient
+compactness, Hausdorff and topological-group instances, this makes `G ⧸ N` profinite. -/
 instance instTotallyDisconnectedSpace_quotient [IsClosed (N : Set G)] :
     TotallyDisconnectedSpace (G ⧸ N) :=
   haveI : TotallySeparatedSpace (G ⧸ N) :=
     totallySeparatedSpace_of_t0_of_basis_clopen (isTopologicalBasis_clopen_quotient N)
   inferInstance
-/-- The quotient of a profinite group `G` by a closed normal subgroup `N`, packaged as an object of
-`ProfiniteGrp`.  This is the construction underlying profinite presentations (e.g. the paper's
-`Γ_A`): quotient the free profinite group by the closed normal closure of the relators. -/
+/-- The quotient of a profinite group `G` by a closed normal subgroup `N`, as an object of
+`ProfiniteGrp`. -/
 def profiniteQuotient [IsClosed (N : Set G)] : ProfiniteGrp :=
   ProfiniteGrp.of (G ⧸ N)
 end GQ2
 
-/-! ### from `GQ2.Statement` -/
+/-! ### The absolute Galois group of `ℚ₂` -/
 namespace GQ2
 open scoped Classical
-/-- `G_{ℚ₂}`, the absolute Galois group of the 2-adic numbers, as a topological group. -/
+/-- `G_{ℚ₂} = Gal(ℚ̄₂/ℚ₂)`, the absolute Galois group of the 2-adic numbers, as a topological group.
+-/
 noncomputable abbrev AbsGalQ2 : Type := Field.absoluteGaloisGroup ℚ_[2]
 end GQ2
 
-/-! ### from `GQ2.Words` -/
+/-! ### Markings `(σ, τ, x₀, x₁)` and the relations of `Γ_A` -/
 namespace GQ2
 open scoped Classical
-/-- `x ^ ω₂`: the 2-primary part of a finite-order element.
-Noncomputable because it uses `orderOf`; a computable variant parametrized by an explicit
-exponent (a multiple of `Monoid.exponent G`) is a follow-up for the App. B cross-check. -/
+/-- `x ^ω₂`: the 2-primary part `x ^ omega2Exp (orderOf x)` of a finite-order element `x`.  It is
+`1` when `x` has infinite order. -/
 noncomputable def powOmega2 {G : Type*} [Monoid G] (x : G) : G := x ^ omega2Exp (orderOf x)
 @[inherit_doc] scoped notation:max x "^ω₂" => powOmega2 x
-/-- Commutator `[x, y] = x⁻¹ y⁻¹ x y` (paper's convention). -/
+/-- Commutator `[x, y] = x⁻¹ y⁻¹ x y`. -/
 def commP {G : Type*} [Group G] (x y : G) : G := x⁻¹ * y⁻¹ * x * y
-/-- A "marking": an ordered quadruple of group elements `(σ, τ, x₀, x₁)`. -/
+/-- A marking: an ordered quadruple `(σ, τ, x₀, x₁)` of elements of `G`. -/
 structure Marking (G : Type*) where
   σ : G
   τ : G
@@ -159,7 +156,7 @@ variable {G : Type*} [Group G] (t : Marking G)
 noncomputable section
 /-- `σ₂ = σ ^ ω₂`. -/
 def sigma2 : G := powOmega2 t.σ
-/-- `u i = (xᵢ τ) ^ ω₂`, with `u 0` and `u 1` the two used in the paper. -/
+/-- `(x τ) ^ω₂`, for an element `x` of `G`. -/
 def u (xi : G) : G := powOmega2 (xi * t.τ)
 /-- `u₀ = (x₀ τ) ^ ω₂`. -/
 def u0 : G := t.u t.x₀
@@ -177,28 +174,24 @@ def g0 : G := t.sigma2 ^ 2
 def dg : G := conjP t.d0 t.g0
 /-- `h_c = [d_g, d₀]`. -/
 def hc : G := commP t.dg t.d0
-/-- `h₀ = (x₀ ^ g₀) · x₀ · d_g · d₀ · d₀² · h_c`.  (Note the bare `d₀` between `d_g` and `d₀²` —
-paper eq. (3) and the App. B machine block agree on `dg*d0*d0^2`; it is what makes `h₀` an
-instance of the class-two word `h_ϕ(X,D) = ϕ(X)·X·ϕ(D)·D·D²·[ϕ(D),D]` of paper Lemma 5.2.
-A step-1 transcription dropped it; see `docs/erratum-h0-transcription.md`.) -/
+/-- `h₀ = x₀^{g₀} · x₀ · d_g · d₀ · d₀² · h_c`. -/
 def h0 : G := (conjP t.x₀ t.g0) * t.x₀ * t.dg * t.d0 * t.d0 ^ 2 * t.hc
-/-- The tame relation `τ^σ = τ²`  (eq. 5). -/
+/-- The tame relation `τ^σ = τ²`. -/
 def TameRel : Prop := conjP t.τ t.σ = t.τ ^ 2
-/-- The wild relation `h₀ u₁⁻¹ x₁^σ c₀ = 1`  (eq. 6). -/
+/-- The wild relation `h₀ u₁⁻¹ x₁^σ c₀ = 1` of `Γ_A`. -/
 def WildRel : Prop := t.h0 * t.u1⁻¹ * (conjP t.x₁ t.σ) * t.c0 = 1
-/-- The marking generates the whole group. -/
+/-- The marking generates `G`. -/
 def Generates : Prop := Subgroup.closure {t.σ, t.τ, t.x₀, t.x₁} = ⊤
-/-- The 2-core condition: the normal closure of `{x₀, x₁}` is a 2-group (paper Prop. 2.3:
-equivalent to `x₀, x₁ ∈ O₂(G)`). -/
+/-- The normal closure of `{x₀, x₁}` is a 2-group. -/
 def Pro2Core : Prop := IsPGroup 2 (Subgroup.normalClosure {t.x₀, t.x₁})
-/-- A marking is **admissible** if it generates, satisfies both relations, and its wild
-generators have 2-group normal closure (paper §2, "admissible marked generating quadruple"). -/
+/-- A marking is admissible if it generates `G`, satisfies the tame relation and the wild relation,
+and the normal closure of its wild generators `x₀, x₁` is a 2-group. -/
 def Admissible : Prop := t.Generates ∧ t.TameRel ∧ t.WildRel ∧ t.Pro2Core
 end -- noncomputable section
 end Marking
 end GQ2
 
-/-! ### from `GQ2.Subdirect` -/
+/-! ### Pushing a marking forward -/
 namespace GQ2
 open scoped Classical
 namespace Marking
@@ -208,22 +201,20 @@ def map (f : G →* H) (t : Marking G) : Marking H := ⟨f t.σ, f t.τ, f t.x�
 end Marking
 end GQ2
 
-/-! ### from `GQ2.GammaA` -/
+/-! ### The group `Γ_A` -/
 open CategoryTheory ProfiniteGrp
 namespace GQ2
-/-- The **universal marking**: the four generators of the free profinite group on four letters,
-in the paper's order `σ, τ, x₀, x₁`. -/
+/-- The universal marking: the four generators of the free profinite group `F₄` on four letters,
+in the order `σ, τ, x₀, x₁`. -/
 noncomputable def univMarking : Marking (FreeProfiniteGroup (Fin 4)) :=
   ⟨FreeProfiniteGroup.of 0, FreeProfiniteGroup.of 1,
    FreeProfiniteGroup.of 2, FreeProfiniteGroup.of 3⟩
-/-- An open normal subgroup `U ≤ F₄` is **admissible** (paper §2.1) if the canonical finite
-quotient `F₄ ⧸ U` carries an admissible pushed marking: the images of `σ, τ, x₀, x₁` generate,
-satisfy relations (5) and (6) — equivalently (by `map_tameRelator_eq_one_iff` /
-`map_wildRelator_eq_one_iff`) the profinite relator words die — and the normal closure of the -/
+/-- An open normal subgroup `U ≤ F₄` is admissible if the image of the universal marking in the
+finite quotient `F₄ ⧸ U` is admissible.  Open normal subgroups are exactly the kernels of
+continuous homomorphisms to finite groups, so these are the admissible finite quotients of `F₄`. -/
 def IsAdmissibleU (U : OpenNormalSubgroup (FreeProfiniteGroup (Fin 4))) : Prop :=
   (univMarking.map (QuotientGroup.mk' U.toSubgroup)).Admissible
-/-- **`N_A`** (paper eq. (7)): the intersection of the kernels of all admissible finite
-quotients of `F₄`, encoded as the intersection of all admissible open normal subgroups. -/
+/-- `N_A`: the intersection of all admissible open normal subgroups of `F₄`. -/
 noncomputable def NA : Subgroup (FreeProfiniteGroup (Fin 4)) :=
   ⨅ U : {U : OpenNormalSubgroup (FreeProfiniteGroup (Fin 4)) // IsAdmissibleU U}, U.1.toSubgroup
 instance NA_normal : NA.Normal :=
@@ -232,58 +223,45 @@ lemma NA_isClosed : IsClosed (NA : Set (FreeProfiniteGroup (Fin 4))) := by
   unfold NA
   rw [Subgroup.coe_iInf]
   exact isClosed_iInter fun U => U.1.toOpenSubgroup.isClosed
-/-- **`Γ_A`** (paper §2.1, eq. (7)): the marked quotient `F₄ ⧸ N_A` — the profinite group
-"topologically generated by `σ, τ, x₀, x₁`, with the closed normal subgroup generated by
-`x₀, x₁` pro-2, subject to relations (5) and (6)" of Theorem 1.2, constructed exactly as in the
-paper as the largest quotient of `F₄` all of whose finite quotients are admissible. -/
+/-- `Γ_A = F₄ ⧸ N_A`: the largest quotient of `F₄` all of whose finite quotients are admissible.
+It is the profinite group topologically generated by `σ, τ, x₀, x₁`, subject to the tame relation
+and the wild relation, in which the closed normal subgroup generated by `x₀, x₁` is pro-2. -/
 noncomputable def GammaA : ProfiniteGrp :=
   haveI : IsClosed (NA : Set (FreeProfiniteGroup (Fin 4))) := NA_isClosed
   profiniteQuotient NA
 end GQ2
 
-/-! ### from `GQ2.Roe.Words` -/
+/-! ### The wild relation of `Γ_R` -/
 namespace GQ2
 open scoped Classical
 namespace Marking
 variable {G : Type*} [Group G] (t : Marking G)
 noncomputable section
-/-- `a = (x₀⁻³ τ)^ω₂` — note eq. (1.1) ⟦eq:defwords⟧, verbatim `a=(x_0^{-3}\tau)^{\omegaTwo}`.
-Here `x₀⁻³ = (x₀³)⁻¹`.  (The `R` suffix avoids clashing with variables named `a`.) -/
+/-- `a = (x₀⁻³ τ) ^ω₂`. -/
 def aR : G := powOmega2 ((t.x₀ ^ 3)⁻¹ * t.τ)
-/-- `y₁ = x₁ ^ σ₂` — note eq. (1.1) ⟦eq:defwords⟧, verbatim `y_1=x_1^{\sigma_2}`, with
-`σ₂ = σ^ω₂ = Marking.sigma2` (shared with `Γ_A`) and the conjugation convention
-`x ^c g = g⁻¹xg`. -/
+/-- `y₁ = x₁ ^ σ₂`. -/
 def y1R : G := conjP t.x₁ t.sigma2
-/-- `c = [x₁, y₁]` — note eq. (1.1) ⟦eq:defwords⟧, verbatim `c=[x_1,y_1]`, with the commutator
-convention `[x, y] = x⁻¹y⁻¹xy`. -/
+/-- `c = [x₁, y₁]`. -/
 def cR : G := commP t.x₁ t.y1R
-/-- The **Roe wild relator value** `r_R` at a marking — note eq. (1.2) ⟦eq:relators⟧, verbatim
-`\rR=(x_0^\sigma)^{-1}a\,x_1^2c`, i.e. -/
+/-- The wild relator `r_R = (x₀^σ)⁻¹ · a · x₁² · c` of `Γ_R`. -/
 def wildValueR : G := (conjP t.x₀ t.σ)⁻¹ * t.aR * t.x₁ ^ 2 * t.cR
-/-- The **Roe wild relation** `r_R = 1` (note eq. (1.2) ⟦eq:relators⟧ / Definition 1.1
-⟦def:GammaR⟧) — the Roe-candidate counterpart of `Marking.WildRel`. -/
+/-- The wild relation `r_R = 1` of `Γ_R`. -/
 def WildRelR : Prop := t.wildValueR = 1
-/-- A marking is **`R`-admissible** if it generates, satisfies the tame relation and the Roe wild
-relation, and its wild generators have 2-group normal closure — note Definition 1.1 ⟦def:GammaR⟧:
-"the distinguished tuple generates the quotient, the two words in eq. (1.2) vanish, and the normal
-closure of the images of `x₀, x₁` is a 2-group". -/
+/-- A marking is `R`-admissible if it generates `G`, satisfies the tame relation and the wild
+relation `r_R = 1`, and the normal closure of its wild generators `x₀, x₁` is a 2-group. -/
 def AdmissibleR : Prop := t.Generates ∧ t.TameRel ∧ t.WildRelR ∧ t.Pro2Core
 end -- noncomputable section
 end Marking
 end GQ2
 
-/-! ### from `GQ2.Roe.GammaR` -/
+/-! ### The group `Γ_R` -/
 open CategoryTheory ProfiniteGrp
 namespace GQ2
-/-- An open normal subgroup `U ≤ F₄` is **`R`-admissible** (note Definition 1.1 ⟦def:GammaR⟧) if
-the canonical finite quotient `F₄ ⧸ U` carries an `R`-admissible pushed marking: the images of
-`σ, τ, x₀, x₁` generate, satisfy the tame relation and the Roe wild relation — equivalently (by
-`map_tameRelator_eq_one_iff` / `map_wildRelatorR_eq_one_iff`) the profinite relator words die — -/
+/-- An open normal subgroup `U ≤ F₄` is `R`-admissible if the image of the universal marking in the
+finite quotient `F₄ ⧸ U` is `R`-admissible. -/
 def IsAdmissibleUR (U : OpenNormalSubgroup (FreeProfiniteGroup (Fin 4))) : Prop :=
   (univMarking.map (QuotientGroup.mk' U.toSubgroup)).AdmissibleR
-/-- **`N_R`** (note Definition 1.1 ⟦def:GammaR⟧): the intersection of the kernels of all
-`R`-admissible finite quotients of `F₄`, encoded as the intersection of all `R`-admissible open
-normal subgroups.  Roe counterpart of `GQ2.NA`. -/
+/-- `N_R`: the intersection of all `R`-admissible open normal subgroups of `F₄`. -/
 noncomputable def NR : Subgroup (FreeProfiniteGroup (Fin 4)) :=
   ⨅ U : {U : OpenNormalSubgroup (FreeProfiniteGroup (Fin 4)) // IsAdmissibleUR U}, U.1.toSubgroup
 instance NR_normal : NR.Normal :=
@@ -292,9 +270,8 @@ lemma NR_isClosed : IsClosed (NR : Set (FreeProfiniteGroup (Fin 4))) := by
   unfold NR
   rw [Subgroup.coe_iInf]
   exact isClosed_iInter fun U => U.1.toOpenSubgroup.isClosed
-/-- **`Γ_R`** (note Definition 1.1 ⟦def:GammaR⟧): the marked quotient `F₄ ⧸ N_R` — the largest
-quotient of `F₄` all of whose finite quotients are `R`-admissible, constructed exactly as `Γ_A`
-but with the Roe wild relation.  Roe counterpart of `GQ2.GammaA`. -/
+/-- `Γ_R = F₄ ⧸ N_R`: the largest quotient of `F₄` all of whose finite quotients are `R`-admissible.
+It is built as `Γ_A` is, with the wild relation `r_R = 1` in place of that of `Γ_A`. -/
 noncomputable def GammaR : ProfiniteGrp :=
   haveI : IsClosed (NR : Set (FreeProfiniteGroup (Fin 4))) := NR_isClosed
   profiniteQuotient NR

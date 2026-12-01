@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.GammaRNielsenTransport
+module
+
+public import GQ2.Dyadic.Instances.GammaRNielsenTransport
+
+@[expose] public section
 
 /-!
 # Syntactic Nielsen pairs for the dyadic alphabet

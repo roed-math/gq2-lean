@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteUnramifiedQuotientComparison
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteUnramifiedQuotientComparison
+
+@[expose] public section
 
 /-!
 # The full unramified tame quotient and its Frobenius coordinate
@@ -40,7 +44,7 @@ private theorem tameToZhat_of_one_for_qur :
     tameToZhat (FreeProfiniteGroup.of 1) = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-private theorem tameToZhat_tameWordQ_for_qur (q : ℕ) :
+theorem tameToZhat_tameWordQ_for_qur (q : ℕ) :
     tameToZhat (tameWordQ q) = 1 := by
   simp only [tameWordQ, conjP, map_mul, map_inv, map_pow,
     tameToZhat_of_zero_for_qur, tameToZhat_of_one_for_qur]

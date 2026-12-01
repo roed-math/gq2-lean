@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLRelationCharacterVectorwise
-import GQ2.Dyadic.Instances.LH2ComparisonDevissage
-import GQ2.Dyadic.Count.H2SplitRightExact
+module
+
+public import GQ2.Dyadic.Instances.GammaLRelationCharacterVectorwise
+public import GQ2.Dyadic.Instances.LH2ComparisonDevissage
+public import GQ2.Dyadic.Count.H2SplitRightExact
+
+@[expose] public section
 
 /-!
 # Refined L relation characters for trivial elementary actions
@@ -33,7 +37,7 @@ open ContCoh
 open GQ2.Dyadic GQ2.Dyadic.Count
 open GQ2.Dyadic.Certificates.LSqStokes
 
-private theorem continuousSMul_comp_trivialAction
+theorem continuousSMul_comp_trivialAction
     {G C A : Type*} [Monoid G] [TopologicalSpace G]
     [Monoid C] [TopologicalSpace C] [DiscreteTopology C]
     [TopologicalSpace A] [DiscreteTopology A] [SMul C A]

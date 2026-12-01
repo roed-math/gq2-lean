@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenHeisPure
-import GQ2.Dyadic.Instances.EvenScalarSeparation
-import GQ2.Dyadic.Instances.MpcUnramifiedBranch
-import GQ2.Dyadic.Instances.NpcUnramifiedScalar
+module
+
+public import GQ2.Dyadic.Instances.EvenHeisPure
+public import GQ2.Dyadic.Instances.EvenScalarSeparation
+public import GQ2.Dyadic.Instances.MpcUnramifiedBranch
+public import GQ2.Dyadic.Instances.NpcUnramifiedScalar
+
+@[expose] public section
 
 /-!
 # The second-order pairings of the corrected procyclic-`M` row

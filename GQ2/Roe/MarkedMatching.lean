@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.ChiR
-import GQ2.Roe.MaxPro2Bridge
-import GQ2.LocalMarked
+module
+
+public import GQ2.Roe.ChiR
+public import GQ2.Roe.MaxPro2Bridge
+public import GQ2.LocalMarked
+
+@[expose] public section
 
 /-!
 # The marked matching engine: `ν`-compatible correction of the B-Lab isomorphism  (ticket R15)
@@ -74,21 +78,21 @@ profinite 2-group: an extension of the pro-2 `ℤ₂ˣ` by the pro-2 `ℤ₂`. -
 noncomputable local instance instTopWordLift : TopologicalSpace (WordLift ℤ_[2] ℤ_[2]ˣ) :=
   TopologicalSpace.induced (WordLift.equivProd (A := ℤ_[2]) (C := ℤ_[2]ˣ)) inferInstance
 
-private lemma isInducing_equivProd :
+lemma isInducing_equivProd :
     Topology.IsInducing (WordLift.equivProd (A := ℤ_[2]) (C := ℤ_[2]ˣ)) :=
   ⟨rfl⟩
 
 /-- `WordLift ℤ₂ ℤ₂ˣ ≃ₜ ℤ₂ × ℤ₂ˣ`. -/
-private noncomputable def wordLiftHomeo : WordLift ℤ_[2] ℤ_[2]ˣ ≃ₜ ℤ_[2] × ℤ_[2]ˣ :=
+noncomputable def wordLiftHomeo : WordLift ℤ_[2] ℤ_[2]ˣ ≃ₜ ℤ_[2] × ℤ_[2]ˣ :=
   (WordLift.equivProd (A := ℤ_[2]) (C := ℤ_[2]ˣ)).toHomeomorphOfIsInducing isInducing_equivProd
 
-private lemma continuous_wordLift_u : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.u :=
+lemma continuous_wordLift_u : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.u :=
   continuous_fst.comp wordLiftHomeo.continuous
 
-private lemma continuous_wordLift_g : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.g :=
+lemma continuous_wordLift_g : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.g :=
   continuous_snd.comp wordLiftHomeo.continuous
 
-private lemma continuous_wordLift_mk {X : Type*} [TopologicalSpace X]
+lemma continuous_wordLift_mk {X : Type*} [TopologicalSpace X]
     {u : X → ℤ_[2]} {g : X → ℤ_[2]ˣ} (hu : Continuous u) (hg : Continuous g) :
     Continuous fun x => (⟨u x, g x⟩ : WordLift ℤ_[2] ℤ_[2]ˣ) := by
   rw [isInducing_equivProd.continuous_iff]

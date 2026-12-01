@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
+
+@[expose] public section
 
 /-!
 # The finite cokernel obstruction for the direct one-handle span
@@ -30,7 +34,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectFiniteSpan
 open GQ2.Dyadic.Instances.MpcOneHandleDirectCoordinateSpan
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 noncomputable instance oneHandleDirectZLayer_isMulCommutative (k : ℕ) :
     IsMulCommutative (zLayer H k) where

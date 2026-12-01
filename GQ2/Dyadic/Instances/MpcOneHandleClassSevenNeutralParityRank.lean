@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralParityQuotient
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralParityQuotient
+
+@[expose] public section
 
 /-!
 # The class-seven neutral and parity-interaction ranks
@@ -31,10 +35,10 @@ open GQ2.Dyadic.Instances.MpcBalancedNeutralityParity
 open GQ2.FoxH
 open scoped IsMulCommutative
 
-private abbrev ParityPlane :=
+abbrev ParityPlane :=
   Multiplicative (ZMod 2) × Multiplicative (ZMod 2)
 
-private abbrev StandardParityInteractionRange : Subgroup ParityPlane :=
+abbrev StandardParityInteractionRange : Subgroup ParityPlane :=
   (oneHandleBalancedCoreNeutralityParityRow
     oneHandleStandardBalancedPoint 6 (by omega)).range
 
@@ -59,7 +63,7 @@ private theorem parityPlane_add_self (v : Additive ParityPlane) :
   · change w * w = 1
     simpa [pow_two] using zmodTwoMultiplicative_sq w
 
-private theorem parityInteractionRange_add_self
+theorem parityInteractionRange_add_self
     (v : Additive StandardParityInteractionRange) : v + v = 0 := by
   apply Subtype.ext
   exact parityPlane_add_self (Additive.ofMul v.1)

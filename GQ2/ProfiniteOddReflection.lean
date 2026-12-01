@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.AnabelianBridge.Construction
-import GQ2.TameSimple
+module
+
+public import GQ2.AnabelianBridge.Construction
+public import GQ2.TameSimple
+
+@[expose] public section
 
 /-!
 # The odd-primary reflection of an abelian profinite group

@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
+
+@[expose] public section
 
 /-!
 # The literal class-seven ordinary-relative equation
@@ -36,7 +40,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
 open GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 theorem standardRelativeTarget_mem_relaxed_iff_exists_rows
     (E : OneHandleC7RelativeLift) :

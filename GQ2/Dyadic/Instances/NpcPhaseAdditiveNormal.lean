@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.WordPhaseAdditiveNormal
-import GQ2.Dyadic.Instances.NpcUnramifiedComparison
-import GQ2.Dyadic.Instances.NpcRamifiedComparison
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseAdditiveNormal
+public import GQ2.Dyadic.Instances.NpcUnramifiedComparison
+public import GQ2.Dyadic.Instances.NpcRamifiedComparison
+
+@[expose] public section
 
 /-!
 # Additivity of the actual full-offset procyclic-N normal coordinates

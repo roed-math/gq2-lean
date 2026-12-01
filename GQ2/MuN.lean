@@ -83,7 +83,7 @@ instance galRootsOfUnity : MulDistribMulAction (L ≃ₐ[K] L) (rootsOfUnity n L
   smul_one g := Subtype.ext (smul_one g)
   smul_mul g ζ ξ := Subtype.ext (smul_mul' g (ζ : Lˣ) (ξ : Lˣ))
 
-@[simp] private lemma galRootsOfUnity_val (g : L ≃ₐ[K] L) (ζ : rootsOfUnity n L) :
+@[simp] lemma galRootsOfUnity_val (g : L ≃ₐ[K] L) (ζ : rootsOfUnity n L) :
     ((g • ζ : rootsOfUnity n L) : Lˣ) = g • (ζ : Lˣ) := rfl
 
 /-- **`μₙ` as an additive `Gal(L/K)`-module.**  The project's cohomology takes additive modules;
@@ -107,7 +107,7 @@ instance galRootsOfUnityAdd :
         = Additive.ofMul (g • x.toMul) + Additive.ofMul (g • y.toMul)
     rw [smul_mul']; rfl
 
-@[simp] private lemma galRootsOfUnityAdd_toMul (g : L ≃ₐ[K] L) (x : Additive (rootsOfUnity n L)) :
+@[simp] lemma galRootsOfUnityAdd_toMul (g : L ≃ₐ[K] L) (x : Additive (rootsOfUnity n L)) :
     (g • x).toMul = g • x.toMul := rfl
 
 /-- The units action and the field action agree under the coercion `Lˣ → L`. -/

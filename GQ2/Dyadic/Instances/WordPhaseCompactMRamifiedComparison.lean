@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
+
+@[expose] public section
 
 /-!
 # Ramified compact-M source/word comparison
@@ -28,7 +32,7 @@ open GQ2.Dyadic.Instances.WordPhaseSeam
 open GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
 open GQ2.Dyadic.LSquare
 
-private def wPcMRamified_marking
+def wPcMRamified_marking
     {alpha q : Nat}
     {Bg : Type} [Group Bg] [Finite Bg] [TopologicalSpace Bg] [DiscreteTopology Bg]
     {D : RadicalCoverData Bg} {DD : DescData D}
@@ -39,7 +43,7 @@ private def wPcMRamified_marking
   ⟨fun i ↦ Count.rho0Continuous DD rho
     (gammaGen 2 q (MCompact.mCompactW alpha 0) i)⟩
 
-private theorem wPcMRamified_resolves
+theorem wPcMRamified_resolves
     {alpha q : Nat}
     {Bg : Type} [Group Bg] [Finite Bg] [TopologicalSpace Bg] [DiscreteTopology Bg]
     {D : RadicalCoverData Bg} {DD : DescData D}
@@ -57,7 +61,7 @@ private theorem wPcMRamified_resolves
   exact Count.resolvesAt_mCompactFam
     (Count.fourMulExponent_ne_zero_and_even DD.C0).1 horder alpha 0 q
 
-private theorem wPcMRamified_tameRel
+theorem wPcMRamified_tameRel
     {alpha q : Nat}
     {Bg : Type} [Group Bg] [Finite Bg] [TopologicalSpace Bg] [DiscreteTopology Bg]
     {D : RadicalCoverData Bg} {DD : DescData D}
@@ -73,7 +77,7 @@ private theorem wPcMRamified_tameRel
   rw [← Marking.eval_def, Certificates.eval_tameRelW] at hrel
   exact mul_inv_eq_one.mp hrel
 
-private def wPcMRamified_row
+def wPcMRamified_row
     {alpha q : Nat}
     {Bg : Type} [Group Bg] [Finite Bg] [TopologicalSpace Bg] [DiscreteTopology Bg]
     {D : RadicalCoverData Bg} {DD : DescData D}
@@ -93,7 +97,7 @@ private def wPcMRamified_row
     (wPcMRamified_marking (DD := DD) rho) hA2
     (wPcMRamified_tameRel (DD := DD) rho) hwildAct htauFpf hTodd
 
-private theorem wPcMRamified_lowerRel
+theorem wPcMRamified_lowerRel
     {alpha q : Nat}
     {Bg : Type} [Group Bg] [Finite Bg] [TopologicalSpace Bg] [DiscreteTopology Bg]
     {D : RadicalCoverData Bg} {DD : DescData D}
@@ -112,7 +116,7 @@ private theorem wPcMRamified_lowerRel
   exact Count.lower_rel (A := DD.Vmod) theta (fun _ ↦ rfl)
     (isAdmissibleMarkedPresentation_gammaR 2 q (MCompact.mCompactW alpha 0)) hres k
 
-private noncomputable def wPcMRamified_assemble
+noncomputable def wPcMRamified_assemble
     {alpha q : Nat}
     {Bg : Type} [Group Bg] [Finite Bg] [TopologicalSpace Bg] [DiscreteTopology Bg]
     {D : RadicalCoverData Bg} {DD : DescData D}

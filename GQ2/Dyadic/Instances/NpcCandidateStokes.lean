@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.NpcCandidateScalar
-import GQ2.Dyadic.Count.LocalDuality
+module
+
+public import GQ2.Dyadic.Instances.NpcCandidateScalar
+public import GQ2.Dyadic.Count.LocalDuality
+
+@[expose] public section
 
 /-!
 # Full Stokes certificate for the corrected procyclic-N candidate

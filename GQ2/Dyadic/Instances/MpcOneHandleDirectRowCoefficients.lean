@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectRowSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectRowSpan
+
+@[expose] public section
 
 /-!
 # Explicit coefficients for the direct one-handle target row
@@ -34,12 +38,12 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectRowSpan
 open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
-private abbrev DirectSource (k : ℕ) :=
+abbrev DirectSource (k : ℕ) :=
   Additive (oneHandleDirectLambdaImage (k - 1) (k + 1))
 
-private abbrev DirectNeutralSource (k : ℕ) :=
+abbrev DirectNeutralSource (k : ℕ) :=
   Additive (oneHandleDirectNeutralLambdaImage (k - 1) (k + 1))
 
 private abbrev DirectTransposeTarget (k : ℕ) :=

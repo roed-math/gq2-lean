@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTupleDerivative
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTupleDerivative
+
+@[expose] public section
 
 /-!
 # The closed actual N correction-kernel subgroup
@@ -16,12 +20,12 @@ open Roe.Labute
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-private theorem correction_project_mem {h k : ℕ} {t : Fin (coreRank h) → G}
+theorem correction_project_mem {h k : ℕ} {t : Fin (coreRank h) → G}
     (ht : ∀ i, t i ∈ twoCentralSeries G (k - 1)) :
     ∀ i, levelMk G (k + 1) (t i) ∈ lambdaImage G (k - 1) (k + 1) :=
   fun i => ⟨t i, ht i, rfl⟩
 
-private theorem correction_derivative_one {H : Type*} [Group H] {h : ℕ}
+theorem correction_derivative_one {H : Type*} [Group H] {h : ℕ}
     (m : Fin (coreRank h) → H) : nFilteredDerivative m (1 : Fin (coreRank h) → H) = 1 := by
   simp [nFilteredDerivative, nFilteredCoreDerivative, nFilteredHandleDerivative, commP]
 

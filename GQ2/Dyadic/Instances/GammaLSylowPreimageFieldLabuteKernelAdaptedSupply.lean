@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionals
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteForwardCapstone
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionals
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteForwardCapstone
+
+@[expose] public section
 
 /-!
 # The kernel-adapted supply from a coordinate derivation family

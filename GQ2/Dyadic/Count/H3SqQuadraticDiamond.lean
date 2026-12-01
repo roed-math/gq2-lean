@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3SqQuadraticPBW
+module
+
+public import GQ2.Dyadic.Count.H3SqQuadraticPBW
+
+@[expose] public section
 
 /-!
 # The overlap-free normal representation of the square quadratic algebra
@@ -70,7 +74,7 @@ def quadraticNormalPrependLinear (R : Type*) [Semiring R]
 
 /-! ## Square-index inequalities -/
 
-private theorem sqFin_zero_ne_one (h : ℕ) :
+theorem sqFin_zero_ne_one (h : ℕ) :
     (0 : Fin (sqRank h)) ≠ 1 := by
   intro e
   have hv : ((1 : Fin (sqRank h)) : Nat) = 1 := by
@@ -82,7 +86,7 @@ private theorem sqFin_zero_ne_one (h : ℕ) :
   rw [hv] at he
   simp at he
 
-private theorem sqFin_two_ne_one (h : ℕ) :
+theorem sqFin_two_ne_one (h : ℕ) :
     (2 : Fin (sqRank h)) ≠ 1 := by
   intro e
   have hv₁ : ((1 : Fin (sqRank h)) : Nat) = 1 := by
@@ -99,11 +103,11 @@ private theorem sqFin_two_ne_one (h : ℕ) :
   rw [hv₁, hv₂] at he
   omega
 
-private theorem sqHandleIdxU_ne_one {h : ℕ} (j : Fin h) :
+theorem sqHandleIdxU_ne_one {h : ℕ} (j : Fin h) :
     sqHandleIdxU j ≠ (1 : Fin (sqRank h)) :=
   SqHandleIdx.u_ne_of_val_lt j (by rw [sqVal_one]; omega)
 
-private theorem sqHandleIdxV_ne_one {h : ℕ} (j : Fin h) :
+theorem sqHandleIdxV_ne_one {h : ℕ} (j : Fin h) :
     sqHandleIdxV j ≠ (1 : Fin (sqRank h)) :=
   SqHandleIdx.v_ne_of_val_lt j (by rw [sqVal_one]; omega)
 

@@ -158,13 +158,13 @@ variable {M : Type*} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGrou
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace M]
   [IsTopologicalAddGroup M] [ContinuousSMul G M] in
-@[simp] private lemma mem_H0_iff {m : M} : m ∈ H0 G M ↔ ∀ g : G, g • m = m := Iff.rfl
+@[simp] lemma mem_H0_iff {m : M} : m ∈ H0 G M ↔ ∀ g : G, g • m = m := Iff.rfl
 
 omit [Group G] [IsTopologicalGroup G] [DistribMulAction G M] [ContinuousSMul G M] in
 @[simp] lemma mem_C1_iff {φ : G → M} : φ ∈ C1 G M ↔ Continuous φ := Iff.rfl
 
 omit [Group G] [IsTopologicalGroup G] [DistribMulAction G M] [ContinuousSMul G M] in
-@[simp] private lemma mem_C2_iff {φ : G × G → M} : φ ∈ C2 G M ↔ Continuous φ := Iff.rfl
+@[simp] lemma mem_C2_iff {φ : G × G → M} : φ ∈ C2 G M ↔ Continuous φ := Iff.rfl
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace M]
   [IsTopologicalAddGroup M] [ContinuousSMul G M] in

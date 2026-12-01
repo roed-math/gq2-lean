@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.SqrtNeg2
-import GQ2.Dyadic.Instances.Sqrt2
-import GQ2.Dyadic.Instances.Sqrt10
-import GQ2.Dyadic.Instances.SqrtNeg10
-import GQ2.Dyadic.OrientedTameBundle
-import GQ2.UnitFiltrationCounts
-import Mathlib.Algebra.Polynomial.SpecificDegree
+module
+
+public import GQ2.Dyadic.Instances.SqrtNeg2
+public import GQ2.Dyadic.Instances.Sqrt2
+public import GQ2.Dyadic.Instances.Sqrt10
+public import GQ2.Dyadic.Instances.SqrtNeg10
+public import GQ2.Dyadic.OrientedTameBundle
+public import GQ2.UnitFiltrationCounts
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+
+@[expose] public section
 
 /-!
 # Literal quadratic fields over `ℚ₂`  (dyadic campaign, ticket AS-F)

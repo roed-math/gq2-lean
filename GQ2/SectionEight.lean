@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionEight.Fourier
-import GQ2.SectionEight.Covers
-import GQ2.SectionEight.ScalarCount
-import GQ2.SectionEight.Partition
-import GQ2.SectionEight.Recursion
+module
+
+public import GQ2.SectionEight.Fourier
+public import GQ2.SectionEight.Covers
+public import GQ2.SectionEight.ScalarCount
+public import GQ2.SectionEight.Partition
+public import GQ2.SectionEight.Recursion
+
+@[expose] public section
 
 /-!
 # §8: central covers, affine fibres, and Fourier inversion — statements

@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NPlaneCompactness
-import GQ2.Dyadic.MarkedCore.NFrameExists
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneCompactness
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+
+@[expose] public section
 
 /-!
 # Exact full-abelianization compactness for arbitrary N markings

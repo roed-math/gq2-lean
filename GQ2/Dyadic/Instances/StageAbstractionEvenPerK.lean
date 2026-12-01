@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenCyclotomicRange
-import GQ2.Dyadic.Instances.EvenDemushkin
-import GQ2.Dyadic.Instances.StageAbstractionEvenClimbFinal
+module
+
+public import GQ2.Dyadic.Instances.EvenCyclotomicRange
+public import GQ2.Dyadic.Instances.EvenDemushkin
+public import GQ2.Dyadic.Instances.StageAbstractionEvenClimbFinal
+
+@[expose] public section
 
 /-!
 # W52-RECUT: the honest per-`K` endpoints of the even forward route

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3FiniteBarFoxAdjoint
-import GQ2.Dyadic.Count.H3UniversalRelationLift
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import GQ2.Dyadic.Count.H3FiniteBarFoxAdjoint
+public import GQ2.Dyadic.Count.H3UniversalRelationLift
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+
+@[expose] public section
 
 /-!
 # From the finite adjoint identity to the universal degree-three interface
@@ -25,11 +29,11 @@ open GQ2.ContCoh GQ2.FoxH
 open GQ2.Dyadic.SqCore
 open CategoryTheory
 
-private abbrev SqAdjointInputThree (h : ℕ)
+abbrev SqAdjointInputThree (h : ℕ)
     (V : OpenNormalSubgroup (DSq h : Type)) :=
   FiniteModTwoBarCochainThree ((DSq h : Type) ⧸ V.toSubgroup)
 
-private abbrev SqAdjointInputFour (h : ℕ)
+abbrev SqAdjointInputFour (h : ℕ)
     (V : OpenNormalSubgroup (DSq h : Type)) :=
   FiniteModTwoBarCochainFour ((DSq h : Type) ⧸ V.toSubgroup)
 
@@ -1914,13 +1918,14 @@ theorem nonempty_sqCompatibleUniversalCocycleCancellingSyzygyAt_of_eventuallyNon
   nonempty_sqCompatibleUniversalCocycleCancellingSyzygyAt_of_fibers h V hclosed
     (sqUniversalCocycleOutputFiber_nonempty_of_eventuallyNonempty hclosed heventual)
 
-/-- Fox-zero on cocycles is exactly the kernel condition needed to factor the completed
-universal Fox output through `d³`.  The factorization is independent of the later adjoint
-reconstruction factorization. -/
-noncomputable def SqCompatibleUniversalCocycleCancellingSyzygyAt.syzygyBoundary
+/-- The boundary defect of `syzygyBoundary` with its defining property.  Kept out of the exposed
+part of the module: only the property is used. -/
+@[no_expose] noncomputable def SqCompatibleUniversalCocycleCancellingSyzygyAt.syzygyBoundaryDefect
     {h : ℕ} {V : OpenNormalSubgroup (DSq h : Type)}
     (S : SqCompatibleUniversalCocycleCancellingSyzygyAt h V) :
-    SqFiniteInputUniversalSyzygyBoundaryAt h V := by
+    {D : FiniteModTwoBarCochainFour ((DSq h : Type) ⧸ V.toSubgroup) →+
+        ModTwoCompletedRegularModule (DSq h : Type) (Fin (sqRank h)) //
+      ∀ c, S.universalSyzygy.toCompletedFox c = D (finiteModTwoBarDThree _ c)} := by
   let d := (finiteModTwoBarDThree
     ((DSq h : Type) ⧸ V.toSubgroup)).toZModLinearMap 2
   let T := S.universalSyzygy.toCompletedFox.toZModLinearMap 2
@@ -1939,11 +1944,7 @@ noncomputable def SqCompatibleUniversalCocycleCancellingSyzygyAt.syzygyBoundary
     (V' := ModTwoCompletedRegularModule (DSq h : Type) (Fin (sqRank h))) onRange
   let D := Classical.choose hExtend
   have hD := Classical.choose_spec hExtend
-  refine {
-    universalSyzygy := S.universalSyzygy
-    boundaryDefect := D.toAddMonoidHom
-    boundary_universalSyzygy := fun c => ?_
-  }
+  refine ⟨D.toAddMonoidHom, fun c => ?_⟩
   change T c = D (d c)
   let dc : LinearMap.range d := ⟨d c, LinearMap.mem_range_self d c⟩
   symm
@@ -1951,6 +1952,17 @@ noncomputable def SqCompatibleUniversalCocycleCancellingSyzygyAt.syzygyBoundary
     D (d c) = D ((LinearMap.range d).subtype dc) := rfl
     _ = onRange dc := LinearMap.congr_fun hD dc
     _ = T c := by simp [onRange, dc]
+
+/-- Fox-zero on cocycles is exactly the kernel condition needed to factor the completed
+universal Fox output through `d³`.  The factorization is independent of the later adjoint
+reconstruction factorization. -/
+noncomputable def SqCompatibleUniversalCocycleCancellingSyzygyAt.syzygyBoundary
+    {h : ℕ} {V : OpenNormalSubgroup (DSq h : Type)}
+    (S : SqCompatibleUniversalCocycleCancellingSyzygyAt h V) :
+    SqFiniteInputUniversalSyzygyBoundaryAt h V where
+  universalSyzygy := S.universalSyzygy
+  boundaryDefect := S.syzygyBoundaryDefect.1
+  boundary_universalSyzygy := S.syzygyBoundaryDefect.2
 
 /-- The combined fixed-quotient residual that must factor through `d³`.  It contains the
 refined input, the `d²H₂†` term, and the finite-support universal correction chosen by the

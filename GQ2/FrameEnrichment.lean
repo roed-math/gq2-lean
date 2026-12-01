@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.FrattiniNongen
-import GQ2.RadicalEdge.Data
-import GQ2.OrbitData
+module
+
+public import GQ2.FrattiniNongen
+public import GQ2.RadicalEdge.Data
+public import GQ2.OrbitData
+
+@[expose] public section
 
 /-!
 # §8 frame-enrichment, block layer

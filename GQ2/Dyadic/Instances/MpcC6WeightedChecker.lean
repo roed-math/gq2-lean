@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMarkedSixCertificate
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedSixCertificate
+
+@[expose] public section
 
 /-!
 A bounded prototype of a reflected collector for the one remaining Mpc class-six equality.

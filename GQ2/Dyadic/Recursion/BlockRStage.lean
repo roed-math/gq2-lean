@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.RStage
-import GQ2.Block.RStage
+module
+
+public import GQ2.Dyadic.Recursion.RStage
+public import GQ2.Block.RStage
+
+@[expose] public section
 
 /-!
 # The block frame's (136) at the `K`-boundary (dyadic campaign, ticket SD-R3)

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.SqCore.GradedClassFourKnob
-import GQ2.Dyadic.SqCore.GradedGammaFourFive
+module
+
+public import GQ2.Dyadic.SqCore.GradedClassFourKnob
+public import GQ2.Dyadic.SqCore.GradedGammaFourFive
+
+@[expose] public section
 
 /-!
 # W72-FIVE: the row repair at `γ₃`, and the relations half of `γ₄/γ₅`

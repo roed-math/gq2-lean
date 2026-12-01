@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Word.GeneralFoxTemplate
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Word.GeneralFoxTemplate
+public import GQ2.Dyadic.Word.Export
+
+@[expose] public section
 
 /-!
 # STAGED JSON export of the same typed symbolic Fox profile
@@ -80,7 +84,7 @@ def Profile.toJson {n : ℕ} (p : Profile n) : String :=
 def foxTemplateSchema : String := "gq2.w361.fox-template.v1.staged"
 def foxTemplateHashDomain : String := "GQ2-W361-FOX-TEMPLATE\x00"
 
-private def sectorJson {n : ℕ} (name interpretation period : String) (p : Profile n) : String :=
+def sectorJson {n : ℕ} (name interpretation period : String) (p : Profile n) : String :=
   "{\"certificate_bridges\":{\"mobile\":" ++
     jsonString ("GQ2.Dyadic.GeneralFoxTemplate." ++ name ++ "_mobile_signature") ++
     ",\"pair\":" ++ jsonString ("GQ2.Dyadic.GeneralFoxTemplate." ++ name ++ "_pair_signature") ++

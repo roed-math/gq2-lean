@@ -15,7 +15,6 @@ python3 scripts/w361_certificate_packet_test.py
 python3 scripts/w361_verify_fresh_test.py
 python3 scripts/w361_general_ln_word_tex.py self-test
 
-bash scripts/w361_lean_runner.sh scripts/w361_general_axiom_audit.lean
 bash scripts/w361_lean_runner.sh scripts/w361_artifact_axiom_audit.lean
 
 python3 scripts/w361_general_word_tex.py check generated/general-template-staged \

@@ -170,10 +170,10 @@ noncomputable def ztwoOne : Ztwo := maxProPMk 2 Zhat (Zhat.ofInt 1)
 noncomputable def tameToZhat : ContinuousMonoidHom (FreeProfiniteGroup (Fin 2)) Zhat :=
   ((FreeProfiniteGroup.homEquiv (Fin 2) Zhat).symm ![Zhat.ofInt 1, 1]).hom
 
-@[simp] private theorem tameToZhat_of_zero : tameToZhat (FreeProfiniteGroup.of 0) = Zhat.ofInt 1 :=
+@[simp] theorem tameToZhat_of_zero : tameToZhat (FreeProfiniteGroup.of 0) = Zhat.ofInt 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private theorem tameToZhat_of_one : tameToZhat (FreeProfiniteGroup.of 1) = 1 :=
+@[simp] theorem tameToZhat_of_one : tameToZhat (FreeProfiniteGroup.of 1) = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
 private theorem tameToZhat_tameWord : tameToZhat tameWord = 1 := by
@@ -201,13 +201,13 @@ noncomputable def nuT : ContinuousMonoidHom Ttame Ztwo :=
 noncomputable def wildToZhat : ContinuousMonoidHom (FreeProfiniteGroup (Fin 3)) Zhat :=
   ((FreeProfiniteGroup.homEquiv (Fin 3) Zhat).symm ![Zhat.ofInt 1, 1, 1]).hom
 
-@[simp] private theorem wildToZhat_of_zero : wildToZhat (FreeProfiniteGroup.of 0) = Zhat.ofInt 1 :=
+@[simp] theorem wildToZhat_of_zero : wildToZhat (FreeProfiniteGroup.of 0) = Zhat.ofInt 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private theorem wildToZhat_of_one : wildToZhat (FreeProfiniteGroup.of 1) = 1 :=
+@[simp] theorem wildToZhat_of_one : wildToZhat (FreeProfiniteGroup.of 1) = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private theorem wildToZhat_of_two : wildToZhat (FreeProfiniteGroup.of 2) = 1 :=
+@[simp] theorem wildToZhat_of_two : wildToZhat (FreeProfiniteGroup.of 2) = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
 private theorem wildToZhat_piRelator : wildToZhat piRelator = 1 := by

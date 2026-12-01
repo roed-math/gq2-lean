@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSimpleDualSurjectivity
-import GQ2.Dyadic.Instances.LDeltaComparison
-import GQ2.Dyadic.Instances.LWordExact
+module
+
+public import GQ2.Dyadic.Instances.GammaLSimpleDualSurjectivity
+public import GQ2.Dyadic.Instances.LDeltaComparison
+public import GQ2.Dyadic.Instances.LWordExact
+
+@[expose] public section
 
 /-!
 # Coefficient devissage for the L degree-two comparison
@@ -45,7 +49,7 @@ noncomputable abbrev GammaLH2RightExactSupply (h q : ℕ) : Prop :=
     (∀ a : A, a + a = 0) → (∀ a : A'', a + a = 0) →
       Function.Surjective g → H2RightExactAt g hg hgeq
 
-private theorem continuousSMul_comp_finite_devissage
+theorem continuousSMul_comp_finite_devissage
     {G C A : Type} [Monoid G] [TopologicalSpace G]
     [Monoid C] [TopologicalSpace C] [DiscreteTopology C]
     [TopologicalSpace A] [DiscreteTopology A] [SMul C A]

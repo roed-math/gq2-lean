@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.MarkedCore.MInitialCupDepth
-import GQ2.Dyadic.MarkedCore.MFullFrameCompactness
-import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
-import GQ2.Dyadic.Instances.M0C0PivotAutomorphism
+module
+
+public import GQ2.Dyadic.MarkedCore.MInitialCupDepth
+public import GQ2.Dyadic.MarkedCore.MFullFrameCompactness
+public import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
+public import GQ2.Dyadic.Instances.M0C0PivotAutomorphism
+
+@[expose] public section
 
 /-!
 # The full M frame cup condition, its reduced coordinates, and the converse
@@ -90,7 +94,7 @@ def MCupFrameCupIsometry {alpha h : ℕ} (ha : 2 ≤ alpha)
 /-- The M relator obligation for a mod-two coordinate marking. Unlike the N
 obligation this one has two blocks; the `C` block dies because `2 ^ alpha` is
 even, which is why the `i = 2` coordinate exists as a character. -/
-private theorem mCupFrameCoordinate_head_relation {alpha h : ℕ} (ha : 2 ≤ alpha)
+theorem mCupFrameCoordinate_head_relation {alpha h : ℕ} (ha : 2 ≤ alpha)
     (i : Fin (coreRank h)) :
     (ofAdd (if (0 : Fin (coreRank h)) = i then (1 : ZMod 2) else 0)) ^ 2 *
       (ofAdd (if (2 : Fin (coreRank h)) = i then (1 : ZMod 2) else 0)) ^ (2 ^ alpha)

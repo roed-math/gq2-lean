@@ -1,4 +1,8 @@
-import GQ2.Roe.Labute.GradedLie.SpanIdentities
+module
+
+public import GQ2.Roe.Labute.GradedLie.SpanIdentities
+
+@[expose] public section
 
 /-!
 # The actual group mixed-power congruence

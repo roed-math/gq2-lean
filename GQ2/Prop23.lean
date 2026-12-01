@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.AdmissibleLimit
+module
+
+public import GQ2.AdmissibleLimit
+
+@[expose] public section
 
 /-!
 # Proposition 2.3: `|Sur(Γ_A, G)| = N(G)`
@@ -133,7 +137,7 @@ noncomputable def Marking.classify (t : Marking G) :
     ContinuousMonoidHom (FreeProfiniteGroup (Fin 4)) G :=
   (Marking.toHom (P := ProfiniteGrp.of G) t).hom
 
-private lemma Marking.classify_ker (t : Marking G) (ht : t.Admissible) :
+lemma Marking.classify_ker (t : Marking G) (ht : t.Admissible) :
     NA ≤ (Marking.classify t).toMonoidHom.ker := by
   refine NA_le_ker _ ?_
   rwa [Marking.classify, univMarking_map_toHom]
@@ -143,7 +147,7 @@ noncomputable def Marking.descend (t : Marking G) (ht : t.Admissible) :
     ContinuousMonoidHom (FreeProfiniteGroup (Fin 4) ⧸ NA) G :=
   quotientLift NA (Marking.classify t) (Marking.classify_ker t ht)
 
-@[simp] private lemma Marking.descend_quotientMk (t : Marking G) (ht : t.Admissible)
+@[simp] lemma Marking.descend_quotientMk (t : Marking G) (ht : t.Admissible)
     (x : FreeProfiniteGroup (Fin 4)) :
     Marking.descend t ht (quotientMk NA x) = Marking.classify t x := rfl
 

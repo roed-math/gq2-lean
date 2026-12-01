@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.NPlaneFullRowRefinement
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneFullRowRefinement
+
+@[expose] public section
 
 /-!
 # Exact correction rows at an arbitrary current free basis

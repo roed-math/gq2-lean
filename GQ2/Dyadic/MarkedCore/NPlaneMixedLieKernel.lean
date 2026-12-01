@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Lie.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Lie.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # A relative N-derivative kernel vector in a mixed Lie calculation

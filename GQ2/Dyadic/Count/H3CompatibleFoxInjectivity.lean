@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.CompletedModTwoFoxBoundary
+module
+
+public import GQ2.Dyadic.Count.CompletedModTwoFoxBoundary
+
+@[expose] public section
 
 /-!
 # Compatible-family form of completed Fox injectivity
@@ -29,10 +33,10 @@ noncomputable section
 
 open GQ2.Dyadic.Count GQ2.Dyadic.SqCore
 
-private abbrev SqRelationCompletion (h : ℕ) :=
+abbrev SqRelationCompletion (h : ℕ) :=
   ModTwoCompletedRegularModule (DSq h : Type) Unit
 
-private abbrev SqGeneratorCompletion (h : ℕ) :=
+abbrev SqGeneratorCompletion (h : ℕ) :=
   ModTwoCompletedRegularModule (DSq h : Type) (Fin (sqRank h))
 
 /-- The exact finite-refinement statement needed for completed Fox injectivity.

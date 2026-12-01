@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.HTwoModuleAsphericityConverse
-import GQ2.Dyadic.Instances.GammaLRelatorRealization
-import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
+module
+
+public import GQ2.Dyadic.Count.HTwoModuleAsphericityConverse
+public import GQ2.Dyadic.Instances.GammaLRelatorRealization
+public import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
+
+@[expose] public section
 
 /-!
 # Direct finite-extension asphericity at generating L targets

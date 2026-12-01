@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.SourceDataRN
-import GQ2.Dyadic.Recursion.Prop89Close
-import GQ2.Dyadic.Recursion.Induction
+module
+
+public import GQ2.Dyadic.SourceDataRN
+public import GQ2.Dyadic.Recursion.Prop89Close
+public import GQ2.Dyadic.Recursion.Induction
+
+@[expose] public section
 
 /-!
 # Closed recursion with the degree-indexed R-stage coefficient

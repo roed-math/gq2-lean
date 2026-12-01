@@ -177,7 +177,7 @@ def frobFixed (D : Type*) [Field D] [CharP D 2] (m : ℕ) : AddSubgroup D where
     rw [CharTwo.neg_eq, ha]
 
 omit [Fintype D] in
-@[simp] private theorem mem_frobFixed [CharP D 2] (m : ℕ) (y : D) :
+@[simp] theorem mem_frobFixed [CharP D 2] (m : ℕ) (y : D) :
     y ∈ frobFixed D m ↔ y ^ 2 ^ m = y := Iff.rfl
 
 /-- `#𝔽_{2^m} = 2^m` inside `D = 𝔽_{2^{2m}}` (cyclic `gcd` count on the units). -/

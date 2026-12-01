@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Phase140.Obstruction
-import GQ2.SectionSix
-import GQ2.DeepPart
+module
+
+public import GQ2.Phase140.Obstruction
+public import GQ2.SectionSix
+public import GQ2.DeepPart
+
+@[expose] public section
 
 /-!
 # The `ι_Γ ↔ inv_{ℚ₂}` obstruction bridge

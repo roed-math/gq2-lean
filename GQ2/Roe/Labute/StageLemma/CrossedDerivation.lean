@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.Labute.StageLemma.DigitToolkit
+module
+
+public import GQ2.Roe.Labute.StageLemma.DigitToolkit
+
+@[expose] public section
 
 /-!
 # The χ-twisted crossed derivations, `d̄`-additivity, and tail separation
@@ -66,7 +70,7 @@ private theorem isPGroup_WL {N : ℕ} (hN : 1 ≤ N) : IsPGroup 2 (WL N) := by
   exact IsPGroup.of_card hcard
 
 /-- `WL N` is pro-2, hence a legal target for `drLiftHom` / `d0LiftHom`. -/
-private theorem isProP_WL {N : ℕ} (hN : 1 ≤ N) : IsProP 2 (WL N) :=
+theorem isProP_WL {N : ℕ} (hN : 1 ≤ N) : IsProP 2 (WL N) :=
   isProP_of_isPGroup (isPGroup_WL hN)
 
 /-- The reduction `ℤ₂ ⋊ ℤ₂ˣ → ℤ/2^N ⋊ (ℤ/2^N)ˣ` (a group hom: reduction is a ring hom, so it
@@ -83,7 +87,7 @@ noncomputable def redWL (N : ℕ) : WordLift ℤ_[2] ℤ_[2]ˣ →* WL N where
       simp
     · exact map_mul _ _ _
 
-@[simp] private theorem redWL_u (N : ℕ) (p : WordLift ℤ_[2] ℤ_[2]ˣ) :
+@[simp] theorem redWL_u (N : ℕ) (p : WordLift ℤ_[2] ℤ_[2]ˣ) :
     (redWL N p).u = PadicInt.toZModPow N p.u := rfl
 
 @[simp] theorem redWL_g (N : ℕ) (p : WordLift ℤ_[2] ℤ_[2]ˣ) :
@@ -193,7 +197,7 @@ private theorem wl_commutator {R : Type*} [CommRing R] (p q : WordLift R Rˣ) :
 
 /-- The **congruence subgroup** `K_j = {(u,g) : 2^{j-1} ∣ u, 2^j ∣ g − 1}` of `WL N`: the
 receptacle of the lower 2-central series (Labute's filtration bound in its finite shadow). -/
-private def wlCong (N j : ℕ) : Subgroup (WL N) where
+def wlCong (N j : ℕ) : Subgroup (WL N) where
   carrier := {p | (2 : ZMod (2 ^ N)) ^ (j - 1) ∣ p.u ∧
     (2 : ZMod (2 ^ N)) ^ j ∣ (p.g : ZMod (2 ^ N)) - 1}
   one_mem' := by
@@ -619,7 +623,7 @@ open FoxH
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- The mod-2 reduction of `ℤ/2^N`. -/
-private def redTwo {N : ℕ} (hN : 1 ≤ N) : ZMod (2 ^ N) →+* ZMod (2 ^ 1) :=
+def redTwo {N : ℕ} (hN : 1 ≤ N) : ZMod (2 ^ N) →+* ZMod (2 ^ 1) :=
   ZMod.castHom (pow_dvd_pow 2 hN) (ZMod (2 ^ 1))
 
 /-- Units reduce to `1` mod `2`. -/
@@ -642,7 +646,7 @@ private theorem redTwo_odd {N : ℕ} (hN : 1 ≤ N) {c : ℤ_[2]} (hc : ¬ (2 : 
   decide
 
 /-- The mod-2 coordinate vector of the derivations at the three coordinate directions. -/
-private noncomputable def thetaVec {N : ℕ} (hN : 1 ≤ N) (Φ : (Fin 3 → ℤ_[2]) → ContinuousMonoidHom G (WL N))
+noncomputable def thetaVec {N : ℕ} (hN : 1 ≤ N) (Φ : (Fin 3 → ℤ_[2]) → ContinuousMonoidHom G (WL N))
     (x : G) : Fin 3 → ZMod (2 ^ 1) :=
   fun j => redTwo hN ((Φ (Pi.single j 1) x).u)
 

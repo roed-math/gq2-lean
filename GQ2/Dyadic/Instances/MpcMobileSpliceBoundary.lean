@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMobileUnramifiedComparison
-import GQ2.Dyadic.Instances.TameSpliceRamifiedComparison
-import GQ2.Dyadic.Instances.WordPhaseHeadProfiles
-import GQ2.Dyadic.Instances.GammaRUniformDeterminant
+module
+
+public import GQ2.Dyadic.Instances.MpcMobileUnramifiedComparison
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedComparison
+public import GQ2.Dyadic.Instances.WordPhaseHeadProfiles
+public import GQ2.Dyadic.Instances.GammaRUniformDeterminant
+
+@[expose] public section
 
 /-!
 # Complete boundary phase supply for the mobile Mpc splice

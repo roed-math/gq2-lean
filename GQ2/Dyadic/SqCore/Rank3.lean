@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.SqCore.Cores
-import GQ2.Roe.MarkedPro2
-import GQ2.Roe.Labute.Assembly
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.SqCore.Cores
+public import GQ2.Roe.MarkedPro2
+public import GQ2.Roe.Labute.Assembly
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # `marked_square_core_rank3`: the rank-three marked core of the `L_sq` family

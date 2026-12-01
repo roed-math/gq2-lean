@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.MpcOrbit
-import GQ2.Dyadic.SqCore.GradedClassFive
+module
+
+public import GQ2.Dyadic.Instances.MpcOrbit
+public import GQ2.Dyadic.SqCore.GradedClassFive
+
+@[expose] public section
 
 /-!
 # W84-WORD: the `M6` identity, stripped to one equation

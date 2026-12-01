@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Count.HTwo
-import GQ2.Dyadic.Recursion.Induction
+module
+
+public import GQ2.Dyadic.Count.HTwo
+public import GQ2.Dyadic.Recursion.Induction
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket CB-3: the `liftsOver_card` clause

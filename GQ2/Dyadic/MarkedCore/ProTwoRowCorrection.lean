@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+
+@[expose] public section
 
 /-!
 # Exact finite-row correction inside a closed pro-two subgroup

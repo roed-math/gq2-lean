@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcUnramifiedHessian
-import GQ2.Dyadic.Instances.MpcJetGeneral
-import GQ2.Dyadic.Instances.WordPhase
-import GQ2.Dyadic.Instances.KappaResolverTransport
+module
+
+public import GQ2.Dyadic.Instances.MpcUnramifiedHessian
+public import GQ2.Dyadic.Instances.MpcJetGeneral
+public import GQ2.Dyadic.Instances.WordPhase
+public import GQ2.Dyadic.Instances.KappaResolverTransport
+
+@[expose] public section
 
 /-!
 # Procyclic-M word-phase data for the pp-zero Mpc row

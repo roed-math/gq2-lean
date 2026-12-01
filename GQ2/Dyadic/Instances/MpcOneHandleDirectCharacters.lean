@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
-import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+
+@[expose] public section
 
 /-!
 # Character detection of the direct one-handle obstruction
@@ -33,7 +37,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectCokernel
 
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 def OneHandleDirectTargetCharacterVanishing
     {m : Fin (coreRank 1) → H} {k : ℕ} (hk : 3 ≤ k)

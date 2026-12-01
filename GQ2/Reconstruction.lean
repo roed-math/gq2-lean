@@ -154,7 +154,7 @@ noncomputable def projMap {U U' : Subgroup R} [U.Normal] [U'.Normal]
     ContinuousMonoidHom (R ⧸ U) (R ⧸ U') :=
   ⟨QuotientGroup.map U U' (MonoidHom.id R) hle, continuous_of_discreteTopology⟩
 
-@[simp] private theorem projMap_mk {U U' : Subgroup R} [U.Normal] [U'.Normal]
+@[simp] theorem projMap_mk {U U' : Subgroup R} [U.Normal] [U'.Normal]
     [DiscreteTopology (R ⧸ U)] (hle : U ≤ U') (x : R) :
     projMap hle (QuotientGroup.mk x) = QuotientGroup.mk x := rfl
 
@@ -165,11 +165,11 @@ theorem projMap_surjective {U U' : Subgroup R} [U.Normal] [U'.Normal]
   obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective y
   exact ⟨QuotientGroup.mk x, rfl⟩
 
-@[simp] private theorem projMap_id {U : Subgroup R} [U.Normal] [DiscreteTopology (R ⧸ U)] (hle : U ≤ U) :
+@[simp] theorem projMap_id {U : Subgroup R} [U.Normal] [DiscreteTopology (R ⧸ U)] (hle : U ≤ U) :
     projMap hle = ContinuousMonoidHom.id (R ⧸ U) := by
   exact ContinuousMonoidHom.ext fun y => QuotientGroup.induction_on y fun _ => rfl
 
-@[simp] private theorem projMap_comp_apply {U U' U'' : Subgroup R} [U.Normal] [U'.Normal] [U''.Normal]
+@[simp] theorem projMap_comp_apply {U U' U'' : Subgroup R} [U.Normal] [U'.Normal] [U''.Normal]
     [DiscreteTopology (R ⧸ U)] [DiscreteTopology (R ⧸ U')]
     (hle : U ≤ U') (hle' : U' ≤ U'') (y : R ⧸ U) :
     projMap hle' (projMap hle y) = projMap (hle.trans hle') y := by

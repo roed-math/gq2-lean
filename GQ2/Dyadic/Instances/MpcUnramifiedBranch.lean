@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.MpcActionImageDevissage
-import GQ2.Dyadic.Instances.N0M0CompactBranches
-import GQ2.Dyadic.Instances.NpcUnramifiedProcyclic
-import GQ2.Dyadic.Certificates.FoxDeltaRows
+module
+
+public import GQ2.Dyadic.Instances.MpcActionImageDevissage
+public import GQ2.Dyadic.Instances.N0M0CompactBranches
+public import GQ2.Dyadic.Instances.NpcUnramifiedProcyclic
+public import GQ2.Dyadic.Certificates.FoxDeltaRows
+
+@[expose] public section
 
 /-!
 # The unramified Fox row of the corrected procyclic-`M` word

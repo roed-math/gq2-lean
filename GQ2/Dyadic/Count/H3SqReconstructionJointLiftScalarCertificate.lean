@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3SqReconstructionJointLiftObstruction
-import GQ2.Dyadic.Count.H3SqReconstructionJointLiftCapstone
-import GQ2.Dyadic.Count.H3SectionRefinementCoordinates
-import Mathlib.LinearAlgebra.Dimension.Finite
+module
+
+public import GQ2.Dyadic.Count.H3SqReconstructionJointLiftObstruction
+public import GQ2.Dyadic.Count.H3SqReconstructionJointLiftCapstone
+public import GQ2.Dyadic.Count.H3SectionRefinementCoordinates
+public import Mathlib.LinearAlgebra.Dimension.Finite
+
+@[expose] public section
 
 /-!
 # Scalar and rank certificates for the joint square reconstruction lift

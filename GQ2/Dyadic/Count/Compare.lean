@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Count.Spike
-import GQ2.CentralObstruction
-import GQ2.VCocycle
-import GQ2.RadicalEdge.GammaA
+module
+
+public import GQ2.Dyadic.Count.Spike
+public import GQ2.CentralObstruction
+public import GQ2.VCocycle
+public import GQ2.RadicalEdge.GammaA
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket CB-1: the comparison isomorphism

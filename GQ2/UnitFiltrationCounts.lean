@@ -61,7 +61,7 @@ noncomputable def maxIdeal : Ideal ↥(Osub k) where
   smul_mem' c {x} hx :=
     (norm_mul _ _).trans_lt ((mul_le_of_le_one_left (norm_nonneg _) c.2).trans_lt hx)
 
-@[simp] private theorem mem_maxIdeal {x : ↥(Osub k)} : x ∈ maxIdeal k ↔ ‖(x : ↥k)‖ < 1 := Iff.rfl
+@[simp] theorem mem_maxIdeal {x : ↥(Osub k)} : x ∈ maxIdeal k ↔ ‖(x : ↥k)‖ < 1 := Iff.rfl
 
 /-- `𝔪` is prime: `‖xy‖ = ‖x‖‖y‖ < 1` forces a factor `< 1`; `1 ∉ 𝔪`. -/
 instance : (maxIdeal k).IsPrime where
@@ -149,7 +149,7 @@ noncomputable def normUnitToOsub (u : ↥(normUnits k)) : ↥(Osub k) :=
   ⟨(u.1 : ↥k), ((mem_normUnits k u.1).mp u.2).le⟩
 
 omit [FiniteDimensional ℚ_[2] ↥k] in
-@[simp] private theorem normUnitToOsub_coe (u : ↥(normUnits k)) : (normUnitToOsub k u : ↥k) = (u.1 : ↥k) :=
+@[simp] theorem normUnitToOsub_coe (u : ↥(normUnits k)) : (normUnitToOsub k u : ↥k) = (u.1 : ↥k) :=
   rfl
 
 omit [FiniteDimensional ℚ_[2] ↥k] in

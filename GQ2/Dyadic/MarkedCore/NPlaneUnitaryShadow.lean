@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.NPlaneCentralCorrection
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneCentralCorrection
+
+@[expose] public section
 
 /-!
 # A concrete integral two-evaluation unitary shadow of N plane scaling

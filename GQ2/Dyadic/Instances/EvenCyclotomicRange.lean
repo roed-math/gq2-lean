@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenRowSupply
-import GQ2.Dyadic.Instances.StageAbstractionEvenAssembly
-import GQ2.Dyadic.OrientationCorrection
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRowSupply
+public import GQ2.Dyadic.Instances.StageAbstractionEvenAssembly
+public import GQ2.Dyadic.OrientationCorrection
+
+@[expose] public section
 
 /-!
 # The even-degree cyclotomic range identity  (W52-RANGE)

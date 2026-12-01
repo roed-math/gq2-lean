@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralMaximalRank
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralMaximalRank
+
+@[expose] public section
 
 /-!
 # The parity plane covered by compact class-seven corrections
@@ -35,7 +39,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutralMaximalRank
 open GQ2.FoxH
 open scoped IsMulCommutative
 
-private abbrev ParityPlane :=
+abbrev ParityPlane :=
   Multiplicative (ZMod 2) × Multiplicative (ZMod 2)
 
 private abbrev NeutralTarget := Additive OneHandleC7StandardNeutralityCokernel

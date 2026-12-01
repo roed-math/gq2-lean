@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.LExact
-import GQ2.Dyadic.LiftingDualityG
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Instances.LExact
+public import GQ2.Dyadic.LiftingDualityG
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The truth-side boundary for Euler characteristic and Tate duality on `GammaL`

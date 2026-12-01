@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Word.Export
-import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+module
+
+public import GQ2.Dyadic.Word.Export
+public import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+
+@[expose] public section
 
 /-!
 # STAGED typed compact quadratic-phase templates
@@ -172,7 +176,7 @@ def Tree.toJson {h : ℕ} : Tree h → String
   | .polar x y => "{\"left\":" ++ x.toJson ++ ",\"op\":\"polar\",\"right\":" ++ y.toJson ++ "}"
   | .add a b => "{\"left\":" ++ a.toJson ++ ",\"op\":\"add\",\"right\":" ++ b.toJson ++ "}"
 
-private def jsonArray (xs : List String) : String := "[" ++ String.intercalate "," xs ++ "]"
+def jsonArray (xs : List String) : String := "[" ++ String.intercalate "," xs ++ "]"
 
 /-- Serializes existing matrix entries, without a second hand-entered matrix formula. -/
 def matrixJson (h : ℕ) (M : Matrix (BlockIndex h) (BlockIndex h) (ZMod 2)) : String :=

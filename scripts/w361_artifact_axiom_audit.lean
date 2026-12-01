@@ -3,96 +3,99 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameSpliceFoxNormal
-import GQ2.Dyadic.Instances.TameSpliceRamifiedFoxNormal
-import GQ2.Dyadic.Instances.WordPhasePolarNormal
-import GQ2.Dyadic.Word.GeneralTemplateSplice
-import GQ2.Dyadic.Word.GeneralTemplateEval
-import GQ2.Dyadic.SigmaNormalFoxPolynomialInverse
-import GQ2.Dyadic.Instances.TameSpliceScalarFoxNormal
-import GQ2.Dyadic.Instances.WordPhaseSpliceAdditiveNormal
-import GQ2.Dyadic.Instances.TameSpliceUnramifiedFoxRows
-import GQ2.Dyadic.SigmaRamifiedFoxPolynomialInverse
-import GQ2.Dyadic.Instances.TameSpliceFoxCertificates
-import GQ2.Dyadic.Certificates.LJacobian
-import GQ2.Dyadic.Word.GeneralTemplateLN
-import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
-import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
-import GQ2.Dyadic.Instances.TameSpliceHessianCertificates
-import GQ2.Dyadic.Instances.TameSplicePolynomialFoxCertificates
-import GQ2.Dyadic.Instances.TameSpliceRamifiedPolynomialFoxCertificates
-import GQ2.Dyadic.MarkedCore.NScalingAudit
-import GQ2.Dyadic.Instances.NpcPhaseAdditiveNormal
-import GQ2.Dyadic.Instances.NpcPhaseAdditiveHead
-import GQ2.Dyadic.Instances.NpcHessianCertificates
-import GQ2.Dyadic.Instances.CompactNHessianCertificates
-import GQ2.Dyadic.Instances.WordPhaseWallHandlePolarInverse
-import GQ2.Dyadic.Instances.WordPhaseOddCertificates
-import GQ2.Dyadic.Instances.LPhaseAdditiveNormal
-import GQ2.Dyadic.Instances.LHessianCertificates
-import GQ2.Dyadic.Instances.NpcBoundaryHessianCertificates
-import GQ2.Dyadic.Instances.CompactNBoundaryHessianCertificates
-import GQ2.Dyadic.Instances.TameSpliceBoundaryHessianCertificates
-import GQ2.Dyadic.Instances.WordPhaseOddPolynomialInverse
-import GQ2.Dyadic.Word.GeneralPhaseTemplate
-import GQ2.Dyadic.Word.GeneralFoxTemplate
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
-import GQ2.Dyadic.Instances.LBoundaryHessianCertificates
-import GQ2.Dyadic.Word.GeneralPhaseCoverTemplate
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateInputBinding
-import GQ2.Dyadic.MarkedCore.NPlaneCentralCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneUnitaryShadow
-import GQ2.Dyadic.MarkedCore.NPlanePowerSeries
-import GQ2.Dyadic.MarkedCore.NPlaneRelativeBoundary
-import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
-import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
-import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneMixedLieKernel
-import GQ2.Roe.Labute.AdditiveCharacters
-import GQ2.Dyadic.MarkedCore.NPlaneCompactness
-import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
-import GQ2.Dyadic.MarkedCore.FreeProTwoUnitPower
-import GQ2.Roe.Labute.MixedPowerCongruence
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivative
-import GQ2.Dyadic.MarkedCore.FreeNOrientation
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivativeLinear
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
-import GQ2.Dyadic.MarkedCore.NPlaneMixedGroupKernel
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlots
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTupleDerivative
-import GQ2.Dyadic.MarkedCore.NPlaneCrossedDefect
-import GQ2.Dyadic.MarkedCore.ProTwoRowCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
-import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
-import GQ2.ProTwoFiniteProduct
-import GQ2.Dyadic.MarkedCore.FreeProTwoFiniteProduct
-import GQ2.Dyadic.MarkedCore.NPlaneRowRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
-import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
-import GQ2.Dyadic.MarkedCore.NPlaneUnrestrictedReduction
-import GQ2.Dyadic.MarkedCore.NPlaneKernelAllRows
-import GQ2.Dyadic.MarkedCore.NPlaneFullRowRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneFullRelativeRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
-import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
-import GQ2.Dyadic.Instances.DNAutomorphismCup
-import GQ2.Dyadic.MarkedCore.NTorsionAdjust
-import GQ2.Dyadic.MarkedCore.FreeProTwoModTwoCharacters
-import GQ2.Dyadic.MarkedCore.NStabilizerFullRows
-import GQ2.Dyadic.MarkedCore.NStabilizerFullLift
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
-import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
-import GQ2.Dyadic.MarkedCore.NBasisRelativeRefinement
-import GQ2.Dyadic.MarkedCore.NBasisExactStages
-import GQ2.Dyadic.MarkedCore.NFullFrameCompactness
-import GQ2.Dyadic.MarkedCore.NFullFrameStageTransfer
-import GQ2.Dyadic.MarkedCore.NBasisFullFrameLift
-import GQ2.Dyadic.MarkedCore.NFrameMatrixLift
-import GQ2.Dyadic.MarkedCore.NInitialCupDepth
-import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
-import GQ2.Dyadic.MarkedCore.NFullStabilizerLift
+module
+
+public import GQ2.Dyadic.Instances.TameSpliceFoxNormal
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedFoxNormal
+public import GQ2.Dyadic.Instances.WordPhasePolarNormal
+public import GQ2.Dyadic.Word.GeneralTemplateSplice
+public import GQ2.Dyadic.Word.GeneralTemplateEval
+public import GQ2.Dyadic.SigmaNormalFoxPolynomialInverse
+public import GQ2.Dyadic.Instances.TameSpliceScalarFoxNormal
+public import GQ2.Dyadic.Instances.WordPhaseSpliceAdditiveNormal
+public import GQ2.Dyadic.Instances.TameSpliceUnramifiedFoxRows
+public import GQ2.Dyadic.SigmaRamifiedFoxPolynomialInverse
+public import GQ2.Dyadic.Instances.TameSpliceFoxCertificates
+public import GQ2.Dyadic.Certificates.LJacobian
+public import GQ2.Dyadic.Word.GeneralTemplateLN
+public import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+public import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
+public import GQ2.Dyadic.Instances.TameSpliceHessianCertificates
+public import GQ2.Dyadic.Instances.TameSplicePolynomialFoxCertificates
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedPolynomialFoxCertificates
+public import GQ2.Dyadic.MarkedCore.NScalingAudit
+public import GQ2.Dyadic.Instances.NpcPhaseAdditiveNormal
+public import GQ2.Dyadic.Instances.NpcPhaseAdditiveHead
+public import GQ2.Dyadic.Instances.NpcHessianCertificates
+public import GQ2.Dyadic.Instances.CompactNHessianCertificates
+public import GQ2.Dyadic.Instances.WordPhaseWallHandlePolarInverse
+public import GQ2.Dyadic.Instances.WordPhaseOddCertificates
+public import GQ2.Dyadic.Instances.LPhaseAdditiveNormal
+public import GQ2.Dyadic.Instances.LHessianCertificates
+public import GQ2.Dyadic.Instances.NpcBoundaryHessianCertificates
+public import GQ2.Dyadic.Instances.CompactNBoundaryHessianCertificates
+public import GQ2.Dyadic.Instances.TameSpliceBoundaryHessianCertificates
+public import GQ2.Dyadic.Instances.WordPhaseOddPolynomialInverse
+public import GQ2.Dyadic.Word.GeneralPhaseTemplate
+public import GQ2.Dyadic.Word.GeneralFoxTemplate
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
+public import GQ2.Dyadic.Instances.LBoundaryHessianCertificates
+public import GQ2.Dyadic.Word.GeneralPhaseCoverTemplate
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateInputBinding
+public import GQ2.Dyadic.MarkedCore.NPlaneCentralCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneUnitaryShadow
+public import GQ2.Dyadic.MarkedCore.NPlanePowerSeries
+public import GQ2.Dyadic.MarkedCore.NPlaneRelativeBoundary
+public import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneMixedLieKernel
+public import GQ2.Roe.Labute.AdditiveCharacters
+public import GQ2.Dyadic.MarkedCore.NPlaneCompactness
+public import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
+public import GQ2.Dyadic.MarkedCore.FreeProTwoUnitPower
+public import GQ2.Roe.Labute.MixedPowerCongruence
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivative
+public import GQ2.Dyadic.MarkedCore.FreeNOrientation
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivativeLinear
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
+public import GQ2.Dyadic.MarkedCore.NPlaneMixedGroupKernel
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlots
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTupleDerivative
+public import GQ2.Dyadic.MarkedCore.NPlaneCrossedDefect
+public import GQ2.Dyadic.MarkedCore.ProTwoRowCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
+public import GQ2.ProTwoFiniteProduct
+public import GQ2.Dyadic.MarkedCore.FreeProTwoFiniteProduct
+public import GQ2.Dyadic.MarkedCore.NPlaneRowRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+public import GQ2.Dyadic.MarkedCore.NPlaneUnrestrictedReduction
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelAllRows
+public import GQ2.Dyadic.MarkedCore.NPlaneFullRowRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneFullRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
+public import GQ2.Dyadic.MarkedCore.NPlaneGeneralScaling
+public import GQ2.Dyadic.Instances.DNAutomorphismCup
+public import GQ2.Dyadic.MarkedCore.NTorsionAdjust
+public import GQ2.Dyadic.MarkedCore.FreeProTwoModTwoCharacters
+public import GQ2.Dyadic.MarkedCore.NStabilizerFullRows
+public import GQ2.Dyadic.MarkedCore.NStabilizerFullLift
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+public import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
+public import GQ2.Dyadic.MarkedCore.NBasisRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.NBasisExactStages
+public import GQ2.Dyadic.MarkedCore.NFullFrameCompactness
+public import GQ2.Dyadic.MarkedCore.NFullFrameStageTransfer
+public import GQ2.Dyadic.MarkedCore.NBasisFullFrameLift
+public import GQ2.Dyadic.MarkedCore.NFrameMatrixLift
+public import GQ2.Dyadic.MarkedCore.NInitialCupDepth
+public import GQ2.Dyadic.MarkedCore.NFrameCupCoordinates
+public import GQ2.Dyadic.MarkedCore.NFullStabilizerLift
+public import Lean
 
 /-!
 Checked acceptance-artifact dependencies. Every selected pin must exist and depend on no

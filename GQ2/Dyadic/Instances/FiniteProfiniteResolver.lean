@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameInertiaPrimeToTwo
-import GQ2.Dyadic.Count.Frozen
+module
+
+public import GQ2.Dyadic.Instances.TameInertiaPrimeToTwo
+public import GQ2.Dyadic.Count.Frozen
+
+@[expose] public section
 
 /-!
 # A resolver for every profinite exponent in a finite target

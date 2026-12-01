@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.Labute.StageLemma.Congruence
-import GQ2.Roe.Labute.StageLemma.Defect
-import GQ2.Roe.Labute.StageLemma.DigitToolkit
-import GQ2.Roe.Labute.StageLemma.CrossedDerivation
-import GQ2.Roe.Labute.StageLemma.StageOne
-import GQ2.Roe.Labute.StageLemma.StageTwo
+module
+
+public import GQ2.Roe.Labute.StageLemma.Congruence
+public import GQ2.Roe.Labute.StageLemma.Defect
+public import GQ2.Roe.Labute.StageLemma.DigitToolkit
+public import GQ2.Roe.Labute.StageLemma.CrossedDerivation
+public import GQ2.Roe.Labute.StageLemma.StageOne
+public import GQ2.Roe.Labute.StageLemma.StageTwo
+
+@[expose] public section
 
 /-!
 # The defect calculus, the span theorem, and the stage lemma  (L-campaign ticket L1/L4)

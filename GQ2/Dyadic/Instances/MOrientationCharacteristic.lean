@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MOrientationNaturalityBoundary
-import GQ2.Roe.MarkedMatching
+module
+
+public import GQ2.Dyadic.Instances.MOrientationNaturalityBoundary
+public import GQ2.Roe.MarkedMatching
+
+@[expose] public section
 
 /-!
 # Characteristic orientation of the general M core
@@ -31,21 +35,21 @@ open GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
 noncomputable local instance instTopWordLift : TopologicalSpace (WordLift ℤ_[2] ℤ_[2]ˣ) :=
   TopologicalSpace.induced (WordLift.equivProd (A := ℤ_[2]) (C := ℤ_[2]ˣ)) inferInstance
 
-private lemma isInducing_equivProd :
+lemma isInducing_equivProd :
     Topology.IsInducing (WordLift.equivProd (A := ℤ_[2]) (C := ℤ_[2]ˣ)) :=
   ⟨rfl⟩
 
-private noncomputable def wordLiftHomeo : WordLift ℤ_[2] ℤ_[2]ˣ ≃ₜ ℤ_[2] × ℤ_[2]ˣ :=
+noncomputable def wordLiftHomeo : WordLift ℤ_[2] ℤ_[2]ˣ ≃ₜ ℤ_[2] × ℤ_[2]ˣ :=
   (WordLift.equivProd (A := ℤ_[2]) (C := ℤ_[2]ˣ)).toHomeomorphOfIsInducing
     isInducing_equivProd
 
-private lemma continuous_wordLift_u : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.u :=
+lemma continuous_wordLift_u : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.u :=
   continuous_fst.comp wordLiftHomeo.continuous
 
-private lemma continuous_wordLift_g : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.g :=
+lemma continuous_wordLift_g : Continuous fun p : WordLift ℤ_[2] ℤ_[2]ˣ => p.g :=
   continuous_snd.comp wordLiftHomeo.continuous
 
-private lemma continuous_wordLift_mk {X : Type*} [TopologicalSpace X]
+lemma continuous_wordLift_mk {X : Type*} [TopologicalSpace X]
     {u : X → ℤ_[2]} {g : X → ℤ_[2]ˣ} (hu : Continuous u) (hg : Continuous g) :
     Continuous fun x => (⟨u x, g x⟩ : WordLift ℤ_[2] ℤ_[2]ˣ) := by
   rw [isInducing_equivProd.continuous_iff]
@@ -77,7 +81,7 @@ local instance : TotallyDisconnectedSpace (WordLift ℤ_[2] ℤ_[2]ˣ) :=
   wordLiftHomeo.isEmbedding.isTotallyDisconnected_range.mp
     (isTotallyDisconnected_of_totallyDisconnectedSpace _)
 
-private theorem isProP_two_wordLift' : IsProP 2 (WordLift ℤ_[2] ℤ_[2]ˣ) := by
+theorem isProP_two_wordLift' : IsProP 2 (WordLift ℤ_[2] ℤ_[2]ˣ) := by
   exact GQ2.isProP_two_wordLift
 
 /-- The arbitrary-rank master crossed derivation on `DM`. -/
@@ -150,7 +154,7 @@ private lemma continuous_toZModPow_one : Continuous (PadicInt.toZModPow (p := 2)
   intro T _
   exact isOpen_preimage_toZModPow 1 T
 
-private lemma zmod2_eq_one_of_isUnit {z : ZMod (2 ^ 1)} (hz : IsUnit z) : z = 1 := by
+lemma zmod2_eq_one_of_isUnit {z : ZMod (2 ^ 1)} (hz : IsUnit z) : z = 1 := by
   haveI : Fact (1 < 2 ^ 1) := ⟨by norm_num⟩
   exact (by decide : ∀ w : ZMod (2 ^ 1), w ≠ 0 → w = 1) z hz.ne_zero
 

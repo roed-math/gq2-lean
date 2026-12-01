@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import Mathlib.FieldTheory.AbsoluteGaloisGroup
-import Mathlib.NumberTheory.Padics.PadicNumbers
+module
+
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+
+@[expose] public section
 
 /-!
 Sanity check: the absolute Galois group of `ℚ₂` is expressible with current Mathlib.

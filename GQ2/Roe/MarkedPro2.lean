@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.DRDemushkin
-import GQ2.Roe.CrossedDerivation
-import GQ2.Roe.MarkedMatching
-import GQ2.Roe.MaxPro2Bridge
-import GQ2.DyadicPresentation
-import GQ2.BoundaryFrame
-import GQ2.Reciprocity
+module
+
+public import GQ2.Roe.DRDemushkin
+public import GQ2.Roe.CrossedDerivation
+public import GQ2.Roe.MarkedMatching
+public import GQ2.Roe.MaxPro2Bridge
+public import GQ2.DyadicPresentation
+public import GQ2.BoundaryFrame
+public import GQ2.Reciprocity
+
+@[expose] public section
 
 /-!
 # The marked pro-2 identification `(D_R, ν_R) ≅ (G_{ℚ₂}(2), ν_ur)`  (Roe note §3.3)

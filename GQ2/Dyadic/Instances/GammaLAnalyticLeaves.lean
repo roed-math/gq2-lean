@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLActionImageDevissage
-import GQ2.Dyadic.Count.Marking
-import GQ2.Dyadic.Count.LocalDuality
-import GQ2.Dyadic.CertificateSupplyFamilyRN
+module
+
+public import GQ2.Dyadic.Instances.GammaLActionImageDevissage
+public import GQ2.Dyadic.Count.Marking
+public import GQ2.Dyadic.Count.LocalDuality
+public import GQ2.Dyadic.CertificateSupplyFamilyRN
+
+@[expose] public section
 
 /-!
 # Analytic certificate leaves for the improved odd/L presentation

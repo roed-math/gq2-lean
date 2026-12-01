@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Count.Separation
-import GQ2.Dyadic.Count.Variation
+module
+
+public import GQ2.Dyadic.Count.Separation
+public import GQ2.Dyadic.Count.Variation
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket CB-5: the word-side suppliers of CB-4's separation forks

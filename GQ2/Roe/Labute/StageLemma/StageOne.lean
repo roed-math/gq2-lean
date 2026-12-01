@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Roe.Labute.StageLemma.CrossedDerivation
+module
+
+public import GQ2.Roe.Labute.StageLemma.CrossedDerivation
+
+@[expose] public section
 
 /-!
 # Reference words and SL1
@@ -40,7 +44,7 @@ private theorem toZModPow_surj {N : ℕ} (z : ZMod (2 ^ N)) :
   exact ⟨(m : ℤ_[2]), by rw [map_intCast]⟩
 
 /-- The two-sided mod-`2^k` congruence subgroup of `WL N`. -/
-private def wlKer (N k : ℕ) : Subgroup (WL N) where
+def wlKer (N k : ℕ) : Subgroup (WL N) where
   carrier := {p | (2 : ZMod (2 ^ N)) ^ k ∣ p.u ∧
     (2 : ZMod (2 ^ N)) ^ k ∣ (p.g : ZMod (2 ^ N)) - 1}
   one_mem' := by
@@ -73,7 +77,7 @@ private def wlKer (N k : ℕ) : Subgroup (WL N) where
       rw [hexp]
       exact (Dvd.dvd.mul_right hpg _).neg_right
 
-private instance wlKer_normal (N k : ℕ) : (wlKer N k).Normal := by
+instance wlKer_normal (N k : ℕ) : (wlKer N k).Normal := by
   constructor
   rintro p ⟨hpu, hpg⟩ q
   refine ⟨?_, ?_⟩

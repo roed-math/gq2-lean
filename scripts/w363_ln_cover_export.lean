@@ -3,10 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
-import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
-import GQ2.Dyadic.Instances.NpcDeterminantFinal
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
+meta import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
+public import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
+meta import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
+public import GQ2.Dyadic.Instances.NpcDeterminantFinal
+meta import GQ2.Dyadic.Instances.NpcDeterminantFinal
+public import GQ2.Dyadic.Word.Export
+meta import GQ2.Dyadic.Word.Export
 
 /-!
 # STAGED serializer for the L/N0/Npc affine phase-cover certificate (ledger item 9)
@@ -236,4 +242,4 @@ def exportMain (args : List String) : IO Unit := do
 
 end GQ2.Dyadic.W363LNCover
 
-def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNCover.exportMain args
+public def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNCover.exportMain args

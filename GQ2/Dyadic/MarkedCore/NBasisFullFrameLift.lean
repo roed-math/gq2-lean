@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NBasisExactStages
-import GQ2.Dyadic.MarkedCore.NFullFrameStageTransfer
+module
+
+public import GQ2.Dyadic.MarkedCore.NBasisExactStages
+public import GQ2.Dyadic.MarkedCore.NFullFrameStageTransfer
+
+@[expose] public section
 
 /-!
 # Arbitrary full N markings reduce to one actual initial depth-three basis

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedUniformJoin
-import GQ2.Dyadic.SqCore.GradedBaseDecide
+module
+
+public import GQ2.Dyadic.SqCore.GradedUniformJoin
+public import GQ2.Dyadic.SqCore.GradedBaseDecide
+
+@[expose] public section
 
 /-!
 # W78-ABSORB: the leftover normal form and Labute's Theorem 5 absorption

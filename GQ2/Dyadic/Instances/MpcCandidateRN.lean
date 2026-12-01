@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.MpcCandidateScalar
-import GQ2.Dyadic.Instances.MpcCandidateStokes
+module
+
+public import GQ2.Dyadic.Instances.MpcCandidateScalar
+public import GQ2.Dyadic.Instances.MpcCandidateStokes
+
+@[expose] public section
 
 /-!
 # Corrected procyclic-M candidate scaffolding

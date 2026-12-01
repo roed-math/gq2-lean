@@ -1,7 +1,11 @@
-import GQ2.Dyadic.MarkedCore.NPlaneMixedGroupKernel
-import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivativeLinear
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlots
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneMixedGroupKernel
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelTuple
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivativeLinear
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlots
+
+@[expose] public section
 
 /-!
 # The actual relative N correction tuple is in the derivative kernel

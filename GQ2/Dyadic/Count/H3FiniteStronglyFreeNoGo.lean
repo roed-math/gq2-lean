@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3FiniteLevelFoxBoundary
-import GQ2.Dyadic.Count.HTwoFoxStronglyFree
+module
+
+public import GQ2.Dyadic.Count.H3FiniteLevelFoxBoundary
+public import GQ2.Dyadic.Count.HTwoFoxStronglyFree
+
+@[expose] public section
 
 /-!
 # Why finite-level strong freeness cannot prove completed Fox injectivity
@@ -32,10 +36,10 @@ open GQ2.FoxH GQ2.Dyadic GQ2.ContCoh
 open GQ2.Dyadic.SqCore
 
 /-- The trivial marking used by the terminal finite quotient of every completed presentation. -/
-private def sqUnitMark (h : ℕ) : Fin (sqRank h) → Unit := fun _ => ()
+def sqUnitMark (h : ℕ) : Fin (sqRank h) → Unit := fun _ => ()
 
 /-- The improved discrete relator dies at the trivial marking. -/
-private theorem sqUnitMark_relator (h : ℕ) :
+theorem sqUnitMark_relator (h : ℕ) :
     FreeGroup.lift (sqUnitMark h) (sqDiscreteRelator h) = 1 := by
   exact Subsingleton.elim _ _
 

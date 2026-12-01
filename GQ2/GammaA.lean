@@ -105,37 +105,37 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {P : Type} [Group P] [TopologicalSpace P] [DiscreteTopology P] [Finite P]
   (f : ContinuousMonoidHom G P) (t : Marking G)
 
-@[simp] private lemma map_sigma2Hat : (t.map f.toMonoidHom).sigma2 = f.toMonoidHom t.sigma2Hat := by
+@[simp] lemma map_sigma2Hat : (t.map f.toMonoidHom).sigma2 = f.toMonoidHom t.sigma2Hat := by
   simp only [sigma2, map_σ, sigma2Hat]
   exact (map_zpowHat_omega2 f t.σ).symm
 
-@[simp] private lemma map_u0Hat : (t.map f.toMonoidHom).u0 = f.toMonoidHom t.u0Hat := by
+@[simp] lemma map_u0Hat : (t.map f.toMonoidHom).u0 = f.toMonoidHom t.u0Hat := by
   simp only [u0, u, map_x₀, map_τ, ← map_mul, u0Hat, uHat]
   exact (map_zpowHat_omega2 f _).symm
 
-@[simp] private lemma map_u1Hat : (t.map f.toMonoidHom).u1 = f.toMonoidHom t.u1Hat := by
+@[simp] lemma map_u1Hat : (t.map f.toMonoidHom).u1 = f.toMonoidHom t.u1Hat := by
   simp only [u1, u, map_x₁, map_τ, ← map_mul, u1Hat, uHat]
   exact (map_zpowHat_omega2 f _).symm
 
-@[simp] private lemma map_d0Hat : (t.map f.toMonoidHom).d0 = f.toMonoidHom t.d0Hat := by
+@[simp] lemma map_d0Hat : (t.map f.toMonoidHom).d0 = f.toMonoidHom t.d0Hat := by
   simp only [d0, map_u0Hat, map_x₀, d0Hat, map_mul, map_inv]
 
-@[simp] private lemma map_z0Hat : (t.map f.toMonoidHom).z0 = f.toMonoidHom t.z0Hat := by
+@[simp] lemma map_z0Hat : (t.map f.toMonoidHom).z0 = f.toMonoidHom t.z0Hat := by
   simp only [z0, map_x₀, map_sigma2Hat, z0Hat, map_conjP]
 
-@[simp] private lemma map_c0Hat : (t.map f.toMonoidHom).c0 = f.toMonoidHom t.c0Hat := by
+@[simp] lemma map_c0Hat : (t.map f.toMonoidHom).c0 = f.toMonoidHom t.c0Hat := by
   simp only [c0, map_d0Hat, map_z0Hat, c0Hat, map_commP]
 
-@[simp] private lemma map_g0Hat : (t.map f.toMonoidHom).g0 = f.toMonoidHom t.g0Hat := by
+@[simp] lemma map_g0Hat : (t.map f.toMonoidHom).g0 = f.toMonoidHom t.g0Hat := by
   simp only [g0, map_sigma2Hat, g0Hat, map_pow]
 
-@[simp] private lemma map_dgHat : (t.map f.toMonoidHom).dg = f.toMonoidHom t.dgHat := by
+@[simp] lemma map_dgHat : (t.map f.toMonoidHom).dg = f.toMonoidHom t.dgHat := by
   simp only [dg, map_d0Hat, map_g0Hat, dgHat, map_conjP]
 
-@[simp] private lemma map_hcHat : (t.map f.toMonoidHom).hc = f.toMonoidHom t.hcHat := by
+@[simp] lemma map_hcHat : (t.map f.toMonoidHom).hc = f.toMonoidHom t.hcHat := by
   simp only [hc, map_dgHat, map_d0Hat, hcHat, map_commP]
 
-@[simp] private lemma map_h0Hat : (t.map f.toMonoidHom).h0 = f.toMonoidHom t.h0Hat := by
+@[simp] lemma map_h0Hat : (t.map f.toMonoidHom).h0 = f.toMonoidHom t.h0Hat := by
   simp only [h0, map_x₀, map_g0Hat, map_dgHat, map_d0Hat, map_hcHat, h0Hat, map_conjP,
     map_mul, map_pow]
 

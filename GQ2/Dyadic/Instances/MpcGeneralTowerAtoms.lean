@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.MpcGeneralTowerReduction
-import GQ2.Dyadic.MarkedCore.MFrameApi
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralTowerReduction
+public import GQ2.Dyadic.MarkedCore.MFrameApi
+
+@[expose] public section
 
 /-!
 # The uniform `B`, `C`, and handle absorption families

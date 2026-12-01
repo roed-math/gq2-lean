@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.CompletedRankOneFox
-import GQ2.Dyadic.Count.H3AugmentationFiltration
-import GQ2.Dyadic.Count.H3CompatibleFoxInjectivity
-import GQ2.Dyadic.Count.H3FiniteBarFoxAssembly
+module
+
+public import GQ2.Dyadic.Count.CompletedRankOneFox
+public import GQ2.Dyadic.Count.H3AugmentationFiltration
+public import GQ2.Dyadic.Count.H3CompatibleFoxInjectivity
+public import GQ2.Dyadic.Count.H3FiniteBarFoxAssembly
+
+@[expose] public section
 
 /-!
 # End-to-end reduction through the completed Fox row

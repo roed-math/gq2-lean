@@ -571,7 +571,7 @@ noncomputable def abLift {H : Type} [CommGroup H] [TopologicalSpace H] [IsTopolo
     rw [hset]
     exact isClosed_singleton.preimage g.continuous_toFun)
 
-@[simp] private lemma abLift_abMk {H : Type} [CommGroup H] [TopologicalSpace H] [IsTopologicalGroup H]
+@[simp] lemma abLift_abMk {H : Type} [CommGroup H] [TopologicalSpace H] [IsTopologicalGroup H]
     [T2Space H] (g : ContinuousMonoidHom D0 H) (d : D0) : abLift g (abMk d) = g d := rfl
 
 /-- Source-generic `abLift`: descend a continuous hom `G → H` (H abelian, T2) through `abMk`. -/
@@ -618,15 +618,15 @@ noncomputable def tHom : ContinuousMonoidHom (topAbelianization D0) (Multiplicat
         Matrix.cons_val_two, Matrix.tail_cons, commP, ← ofAdd_nsmul, ← ofAdd_neg, ← ofAdd_add]
       rw [← ofAdd_zero]; congr 1))
 
-@[simp] private lemma sHom_A : sHom (abMk d0A) = ofAdd (-2 : ℤ_[2]) := by simp [sHom]
-@[simp] private lemma sHom_S : sHom (abMk d0S) = ofAdd (1 : ℤ_[2]) := by simp [sHom]
-@[simp] private lemma sHom_Y : sHom (abMk d0Y) = ofAdd (0 : ℤ_[2]) := by simp [sHom]
-@[simp] private lemma yHom_A : yHom (abMk d0A) = ofAdd (0 : ℤ_[2]) := by simp [yHom]
-@[simp] private lemma yHom_S : yHom (abMk d0S) = ofAdd (0 : ℤ_[2]) := by simp [yHom]
-@[simp] private lemma yHom_Y : yHom (abMk d0Y) = ofAdd (1 : ℤ_[2]) := by simp [yHom]
-@[simp] private lemma tHom_A : tHom (abMk d0A) = ofAdd (1 : ZMod 2) := by simp [tHom]
-@[simp] private lemma tHom_S : tHom (abMk d0S) = ofAdd (0 : ZMod 2) := by simp [tHom]
-@[simp] private lemma tHom_Y : tHom (abMk d0Y) = ofAdd (0 : ZMod 2) := by simp [tHom]
+@[simp] lemma sHom_A : sHom (abMk d0A) = ofAdd (-2 : ℤ_[2]) := by simp [sHom]
+@[simp] lemma sHom_S : sHom (abMk d0S) = ofAdd (1 : ℤ_[2]) := by simp [sHom]
+@[simp] lemma sHom_Y : sHom (abMk d0Y) = ofAdd (0 : ℤ_[2]) := by simp [sHom]
+@[simp] lemma yHom_A : yHom (abMk d0A) = ofAdd (0 : ℤ_[2]) := by simp [yHom]
+@[simp] lemma yHom_S : yHom (abMk d0S) = ofAdd (0 : ℤ_[2]) := by simp [yHom]
+@[simp] lemma yHom_Y : yHom (abMk d0Y) = ofAdd (1 : ℤ_[2]) := by simp [yHom]
+@[simp] lemma tHom_A : tHom (abMk d0A) = ofAdd (1 : ZMod 2) := by simp [tHom]
+@[simp] lemma tHom_S : tHom (abMk d0S) = ofAdd (0 : ZMod 2) := by simp [tHom]
+@[simp] lemma tHom_Y : tHom (abMk d0Y) = ofAdd (0 : ZMod 2) := by simp [tHom]
 
 /-! ### The combined coordinate hom `φ = (τ, σ, γ)` -/
 
@@ -647,13 +647,13 @@ private lemma continuous_phiHom : Continuous phiHom := by
       ((continuous_toAdd.comp sHom.continuous_toFun).prodMk
         (continuous_toAdd.comp yHom.continuous_toFun)))
 
-@[simp] private lemma phiHom_A : phiHom (abMk d0A) = ofAdd ((1 : ZMod 2), (-2 : ℤ_[2]), (0 : ℤ_[2])) := by
+@[simp] lemma phiHom_A : phiHom (abMk d0A) = ofAdd ((1 : ZMod 2), (-2 : ℤ_[2]), (0 : ℤ_[2])) := by
   simp only [phiHom, MonoidHom.coe_mk, OneHom.coe_mk, sHom_A, tHom_A, yHom_A, toAdd_ofAdd]
 
-@[simp] private lemma phiHom_S : phiHom (abMk d0S) = ofAdd ((0 : ZMod 2), (1 : ℤ_[2]), (0 : ℤ_[2])) := by
+@[simp] lemma phiHom_S : phiHom (abMk d0S) = ofAdd ((0 : ZMod 2), (1 : ℤ_[2]), (0 : ℤ_[2])) := by
   simp only [phiHom, MonoidHom.coe_mk, OneHom.coe_mk, sHom_S, tHom_S, yHom_S, toAdd_ofAdd]
 
-@[simp] private lemma phiHom_Y : phiHom (abMk d0Y) = ofAdd ((0 : ZMod 2), (0 : ℤ_[2]), (1 : ℤ_[2])) := by
+@[simp] lemma phiHom_Y : phiHom (abMk d0Y) = ofAdd ((0 : ZMod 2), (0 : ℤ_[2]), (1 : ℤ_[2])) := by
   simp only [phiHom, MonoidHom.coe_mk, OneHom.coe_mk, sHom_Y, tHom_Y, yHom_Y, toAdd_ofAdd]
 
 /-! ### Coordinate computations on `Ā^a S̄^s Ȳ^y` -/
@@ -781,7 +781,7 @@ noncomputable def phiEquiv :
   continuousMulEquivOfBijective ⟨phiHom, continuous_phiHom⟩
     ⟨phiHom_injective, phiHom_surjective⟩
 
-@[simp] private lemma phiEquiv_apply (z : topAbelianization D0) : phiEquiv z = phiHom z := rfl
+@[simp] lemma phiEquiv_apply (z : topAbelianization D0) : phiEquiv z = phiHom z := rfl
 
 /-- **Equation (11)** (paper §3.1 preamble): the marked decomposition of `B` exists.
 (Proof the Lemmas 3.4–3.5 proof, std-3: the marked pro-2 abelianization `D₀^ab ≅ ℤ/2 × ℤ₂ × ℤ₂` via the
@@ -905,7 +905,7 @@ noncomputable def neg3Int : ℤ_[2]ˣ :=
       PadicInt.norm_int_lt_one_iff_dvd]
     norm_num).unit
 
-@[simp] private lemma neg3Int_val : (neg3Int : ℤ_[2]) = -3 := IsUnit.unit_spec _
+@[simp] lemma neg3Int_val : (neg3Int : ℤ_[2]) = -3 := IsUnit.unit_spec _
 
 /-- A norm-`1` element of `ℚ₂ˣ` comes from a `ℤ₂`-unit. -/
 lemma norm_one_unit (u : ℚ_[2]ˣ) (h : ‖(u : ℚ_[2])‖ = 1) :
@@ -1170,15 +1170,15 @@ noncomputable def markedHom (R : LocalReciprocity) :
         norm_num
       rw [hc, mul_one, inv_pow, ← map_pow, ← map_pow, ← map_inv, ← map_mul, hu, map_one]))
 
-@[simp] private lemma markedHom_A (R : LocalReciprocity) :
+@[simp] lemma markedHom_A (R : LocalReciprocity) :
     markedHom R (abMk d0A) = markedPi (R.recip unitNeg4) := by
   rw [markedHom, abLift_abMk, d0LiftHom_A]; rfl
 
-@[simp] private lemma markedHom_S (R : LocalReciprocity) :
+@[simp] lemma markedHom_S (R : LocalReciprocity) :
     markedHom R (abMk d0S) = (markedPi (R.recip uniformizer))⁻¹ := by
   rw [markedHom, abLift_abMk, d0LiftHom_S]; rfl
 
-@[simp] private lemma markedHom_Y (R : LocalReciprocity) :
+@[simp] lemma markedHom_Y (R : LocalReciprocity) :
     markedHom R (abMk d0Y) = markedPi (R.recip unitNeg3) := by
   rw [markedHom, abLift_abMk, d0LiftHom_Y]; rfl
 

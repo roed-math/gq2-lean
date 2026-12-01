@@ -128,19 +128,19 @@ noncomputable def gammaX1R : FreeProfiniteGroup (Fin 4) ⧸ NR := quotientMk NR 
 
 /-- Local copies of the (private) `Γ_A` classifier generator values, re-derived from the
 presentation universal property. -/
-@[simp] private lemma tameClassifier_σ' :
+@[simp] lemma tameClassifier_σ' :
     tameClassifier.hom.toMonoidHom univMarking.σ = tameSigma :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private lemma tameClassifier_τ' :
+@[simp] lemma tameClassifier_τ' :
     tameClassifier.hom.toMonoidHom univMarking.τ = tameTau :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private lemma tameClassifier_x0' :
+@[simp] lemma tameClassifier_x0' :
     tameClassifier.hom.toMonoidHom univMarking.x₀ = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private lemma tameClassifier_x1' :
+@[simp] lemma tameClassifier_x1' :
     tameClassifier.hom.toMonoidHom univMarking.x₁ = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
@@ -232,11 +232,11 @@ noncomputable def chiBaseR : FreeProfiniteGroup (Fin 2) ⟶ TameR :=
   (FreeProfiniteGroup.homEquiv (Fin 2) TameR).symm
     ![quotientMk wildCoreR gammaSigmaR, quotientMk wildCoreR gammaTauR]
 
-@[simp] private lemma chiBaseR_of_zero :
+@[simp] lemma chiBaseR_of_zero :
     chiBaseR.hom.toMonoidHom (FreeProfiniteGroup.of 0) = quotientMk wildCoreR gammaSigmaR :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private lemma chiBaseR_of_one :
+@[simp] lemma chiBaseR_of_one :
     chiBaseR.hom.toMonoidHom (FreeProfiniteGroup.of 1) = quotientMk wildCoreR gammaTauR :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
@@ -259,11 +259,11 @@ noncomputable def chiWR : ContinuousMonoidHom Ttame TameR :=
     rcases hr with rfl
     exact chiBaseR_tameWord
 
-@[simp] private lemma chiWR_tameSigma : chiWR tameSigma = quotientMk wildCoreR gammaSigmaR := by
+@[simp] lemma chiWR_tameSigma : chiWR tameSigma = quotientMk wildCoreR gammaSigmaR := by
   show chiWR (quotientMk (relatorSubgroup {tameWord}) (FreeProfiniteGroup.of 0)) = _
   exact (presentationLift_mk _ _ _ _).trans chiBaseR_of_zero
 
-@[simp] private lemma chiWR_tameTau : chiWR tameTau = quotientMk wildCoreR gammaTauR := by
+@[simp] lemma chiWR_tameTau : chiWR tameTau = quotientMk wildCoreR gammaTauR := by
   show chiWR (quotientMk (relatorSubgroup {tameWord}) (FreeProfiniteGroup.of 1)) = _
   exact (presentationLift_mk _ _ _ _).trans chiBaseR_of_one
 
@@ -272,11 +272,11 @@ noncomputable def psiWR :
     ContinuousMonoidHom ((FreeProfiniteGroup (Fin 4) ⧸ NR) ⧸ wildCoreR) Ttame :=
   quotientLift wildCoreR phiR wildCoreR_le_ker_phiR
 
-@[simp] private lemma psiWR_mk_gammaSigmaR :
+@[simp] lemma psiWR_mk_gammaSigmaR :
     psiWR (quotientMk wildCoreR gammaSigmaR) = tameSigma :=
   (quotientLift_quotientMk _ _ _ _).trans phiR_gammaSigma
 
-@[simp] private lemma psiWR_mk_gammaTauR :
+@[simp] lemma psiWR_mk_gammaTauR :
     psiWR (quotientMk wildCoreR gammaTauR) = tameTau :=
   (quotientLift_quotientMk _ _ _ _).trans phiR_gammaTau
 

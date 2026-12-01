@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedRowResidue
-import GQ2.Dyadic.SqCore.GradedUniformGen
-import GQ2.Dyadic.SqCore.GradedXFree
+module
+
+public import GQ2.Dyadic.SqCore.GradedRowResidue
+public import GQ2.Dyadic.SqCore.GradedUniformGen
+public import GQ2.Dyadic.SqCore.GradedXFree
+
+@[expose] public section
 
 /-!
 # W88-UNIFORM: the uniform-in-class supply on the row-move ladder

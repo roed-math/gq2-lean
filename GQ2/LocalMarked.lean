@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.DyadicNielsen
-import GQ2.PropOneOneAssembly
+module
+
+public import GQ2.DyadicNielsen
+public import GQ2.PropOneOneAssembly
+
+@[expose] public section
 
 /-!
 # Prop 3.10, local half: `(Π, ν₂) ≅ (G_{ℚ₂}(2), ν_ur)`
@@ -33,10 +37,10 @@ noncomputable def zetaNuTwo : ContinuousMonoidHom PiBd (Multiplicative ℤ_[2]) 
   (⟨ztwoEquivPadic.toMulEquiv.toMonoidHom, ztwoEquivPadic.continuous_toFun⟩ :
     ContinuousMonoidHom Ztwo (Multiplicative ℤ_[2])).comp nuTwo
 
-@[simp] private lemma zetaNuTwo_piX0 : zetaNuTwo piX0 = 1 := by
+@[simp] lemma zetaNuTwo_piX0 : zetaNuTwo piX0 = 1 := by
   show ztwoEquivPadic (nuTwo piX0) = 1
   rw [nuTwo_piX0]; exact map_one _
-@[simp] private lemma zetaNuTwo_piSigma : zetaNuTwo piSigma = Multiplicative.ofAdd (1 : ℤ_[2]) := by
+@[simp] lemma zetaNuTwo_piSigma : zetaNuTwo piSigma = Multiplicative.ofAdd (1 : ℤ_[2]) := by
   show ztwoEquivPadic (nuTwo piSigma) = _
   rw [nuTwo_piSigma, ztwoEquivPadic_ztwoOne]
 

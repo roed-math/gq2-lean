@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMarkedCarrierAudit
-import GQ2.Dyadic.MarkedCore.MFrameExists
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedCarrierAudit
+public import GQ2.Dyadic.MarkedCore.MFrameExists
+
+@[expose] public section
 
 /-!
 # The D-coordinate obstruction for the marked Mpc successor
@@ -97,7 +101,7 @@ def mpcMkDeltaDMod (k : ℕ) :
     exact continuous_ofAdd.comp
       (hred.comp (continuous_toAdd.comp mpcMkDeltaD.continuous_toFun))
 
-private theorem mpcMkDeltaDMod_pow (k : ℕ)
+theorem mpcMkDeltaDMod_pow (k : ℕ)
     (x : Multiplicative (ZMod (2 ^ k))) : x ^ 2 ^ k = 1 := by
   obtain ⟨a, rfl⟩ : ∃ a : ZMod (2 ^ k), Multiplicative.ofAdd a = x :=
     ⟨Multiplicative.toAdd x, rfl⟩

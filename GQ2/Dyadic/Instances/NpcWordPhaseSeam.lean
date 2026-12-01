@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.NpcWordPhaseTrace
-import GQ2.Dyadic.Instances.GammaLGraphHessian
+module
+
+public import GQ2.Dyadic.Instances.NpcWordPhaseTrace
+public import GQ2.Dyadic.Instances.GammaLGraphHessian
+
+@[expose] public section
 
 /-!
 # The scalar orientation and graph-Hessian seam for procyclic N

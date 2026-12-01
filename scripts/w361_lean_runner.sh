@@ -8,7 +8,7 @@
 # GQ2_W361_ARTIFACTS  complete local artifact root; defaults to .lake/build/lib/lean
 # GQ2_W361_TOOLCHAIN toolchain root; defaults to the pinned lean-toolchain under elan
 #
-# Usage: bash scripts/w361_lean_runner.sh scripts/w361_general_axiom_audit.lean
+# Usage: bash scripts/w361_lean_runner.sh scripts/w361_artifact_axiom_audit.lean
 #        python3 scripts/w361_general_word_tex.py check generated/general-template-staged \
 #          --lean-runner scripts/w361_lean_runner.sh
 set -euo pipefail

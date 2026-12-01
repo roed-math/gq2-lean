@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.MOrientationCharacteristic
+module
+
+public import GQ2.Dyadic.Instances.MOrientationCharacteristic
+
+@[expose] public section
 
 /-!
 # Transport of a full crossed-derivation basis under automorphisms
@@ -59,7 +63,7 @@ private theorem continuous_toZModPow_one : Continuous (PadicInt.toZModPow (p := 
   intro T _
   exact isOpen_preimage_toZModPow 1 T
 
-private theorem modTwo_unit_eq_one {z : ZMod (2 ^ 1)} (hz : IsUnit z) : z = 1 := by
+theorem modTwo_unit_eq_one {z : ZMod (2 ^ 1)} (hz : IsUnit z) : z = 1 := by
   haveI : Fact (1 < 2 ^ 1) := ⟨by norm_num⟩
   exact (by decide : ∀ w : ZMod (2 ^ 1), w ≠ 0 → w = 1) z hz.ne_zero
 

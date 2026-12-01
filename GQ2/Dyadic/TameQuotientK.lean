@@ -742,11 +742,11 @@ noncomputable def fermatBaseQ : FreeProfiniteGroup (Fin 2) ⟶ ProfiniteGrp.of (
   (FreeProfiniteGroup.homEquiv (Fin 2) (ProfiniteGrp.of (GFermatQ q k))).symm
     ![sFermatQ q k, tFermatQ q k]
 
-@[simp] private theorem fermatBaseQ_of_zero :
+@[simp] theorem fermatBaseQ_of_zero :
     (fermatBaseQ q k).hom.toMonoidHom (FreeProfiniteGroup.of 0) = sFermatQ q k :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private theorem fermatBaseQ_of_one :
+@[simp] theorem fermatBaseQ_of_one :
     (fermatBaseQ q k).hom.toMonoidHom (FreeProfiniteGroup.of 1) = tFermatQ q k :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
@@ -766,11 +766,11 @@ theorem fermatQ_kill : ∀ r ∈ ({tameWordQ q} : Set (FreeProfiniteGroup (Fin 2
 noncomputable def fermatHomQ : ContinuousMonoidHom (Tq q) (GFermatQ q k) :=
   presentationLift {tameWordQ q} (fermatBaseQ q k).hom (fermatQ_kill q k)
 
-@[simp] private theorem fermatHomQ_tqSigma : fermatHomQ q k (tqSigma q) = sFermatQ q k :=
+@[simp] theorem fermatHomQ_tqSigma : fermatHomQ q k (tqSigma q) = sFermatQ q k :=
   (presentationLift_mk {tameWordQ q} (fermatBaseQ q k).hom (fermatQ_kill q k)
     (FreeProfiniteGroup.of 0)).trans (fermatBaseQ_of_zero q k)
 
-@[simp] private theorem fermatHomQ_tqTau : fermatHomQ q k (tqTau q) = tFermatQ q k :=
+@[simp] theorem fermatHomQ_tqTau : fermatHomQ q k (tqTau q) = tFermatQ q k :=
   (presentationLift_mk {tameWordQ q} (fermatBaseQ q k).hom (fermatQ_kill q k)
     (FreeProfiniteGroup.of 1)).trans (fermatBaseQ_of_one q k)
 
@@ -842,11 +842,11 @@ noncomputable def fermatNuQ : ContinuousMonoidHom (Tq q) (Multiplicative (ZMod (
       Continuous.comp continuous_of_discreteTopology (fermatHomQ q k).continuous_toFun
     exact h⟩
 
-@[simp] private theorem fermatNuQ_tqTau : fermatNuQ q k (tqTau q) = 1 := by
+@[simp] theorem fermatNuQ_tqTau : fermatNuQ q k (tqTau q) = 1 := by
   show SemidirectProduct.rightHom (fermatHomQ q k (tqTau q)) = 1
   rw [fermatHomQ_tqTau, tFermatQ, SemidirectProduct.rightHom_inl]
 
-@[simp] private theorem fermatNuQ_tqSigma :
+@[simp] theorem fermatNuQ_tqSigma :
     fermatNuQ q k (tqSigma q) = Multiplicative.ofAdd 1 := by
   show SemidirectProduct.rightHom (fermatHomQ q k (tqSigma q)) = _
   rw [fermatHomQ_tqSigma, sFermatQ, SemidirectProduct.rightHom_inr]
@@ -906,7 +906,7 @@ theorem fermatNuQ_kills_inertia : inertiaPartQ q ≤ (fermatNuQ q k).toMonoidHom
 noncomputable def psiFermatQQ : ContinuousMonoidHom (QurQ q) (Multiplicative (ZMod (2 ^ k))) :=
   quotientLift (inertiaPartQ q) (fermatNuQ q k) (fermatNuQ_kills_inertia q k)
 
-@[simp] private theorem psiFermatQQ_qSigmaQ :
+@[simp] theorem psiFermatQQ_qSigmaQ :
     psiFermatQQ q k (qSigmaQ q) = Multiplicative.ofAdd 1 := by
   rw [show psiFermatQQ q k (qSigmaQ q) = fermatNuQ q k (tqSigma q) from
     quotientLift_quotientMk _ _ _ _]

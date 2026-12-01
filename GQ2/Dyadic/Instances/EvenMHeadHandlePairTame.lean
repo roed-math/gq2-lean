@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameInertiaProcyclic
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalize
-import GQ2.Dyadic.Instances.RamifiedCertificateQurZhatFrobeniusComparison
-import GQ2.TameSimple
+module
+
+public import GQ2.Dyadic.Instances.TameInertiaProcyclic
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalize
+public import GQ2.Dyadic.Instances.RamifiedCertificateQurZhatFrobeniusComparison
+public import GQ2.TameSimple
+
+@[expose] public section
 
 /-!
 # Tame correction for the uniformly normalized even-M source

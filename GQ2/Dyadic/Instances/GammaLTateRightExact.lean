@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLTateProviderCore
-import GQ2.Dyadic.Instances.GammaLActionImageDevissage
-import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
-import GQ2.Dyadic.Instances.LH2ComparisonDevissage
-import GQ2.Dyadic.Instances.GammaLH2RightExact
+module
+
+public import GQ2.Dyadic.Instances.GammaLTateProviderCore
+public import GQ2.Dyadic.Instances.GammaLActionImageDevissage
+public import GQ2.Dyadic.Instances.GammaLSimpleDirectSurjectivity
+public import GQ2.Dyadic.Instances.LH2ComparisonDevissage
+public import GQ2.Dyadic.Instances.GammaLH2RightExact
+
+@[expose] public section
 
 /-!
 # Tate duality from the `GammaL` degree-two right-exactness supply

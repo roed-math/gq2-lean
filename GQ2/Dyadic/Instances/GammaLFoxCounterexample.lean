@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.HTwoFoxCounterexample
-import GQ2.Dyadic.Instances.GammaLRelationBasis
-import GQ2.Dyadic.Instances.GammaLStronglyFree
+module
+
+public import GQ2.Dyadic.Count.HTwoFoxCounterexample
+public import GQ2.Dyadic.Instances.GammaLRelationBasis
+public import GQ2.Dyadic.Instances.GammaLStronglyFree
+
+@[expose] public section
 
 /-!
 # Exact uniform relation-coordinate supplies for the improved L presentation are empty

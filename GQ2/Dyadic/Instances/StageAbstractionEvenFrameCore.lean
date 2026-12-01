@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenModel
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
-import GQ2.Dyadic.MarkedCore.Variance
-import GQ2.Dyadic.FieldDataEven
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenModel
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteFrattiniFrame
+public import GQ2.Dyadic.MarkedCore.Variance
+public import GQ2.Dyadic.FieldDataEven
+
+@[expose] public section
 
 /-!
 # W51-EV3C1, part 1: the core-agnostic even Frattini-frame scaffolding

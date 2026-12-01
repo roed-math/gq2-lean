@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralConnecting
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralConnecting
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeF2
+
+@[expose] public section
 
 /-!
 # Dual test for the class-seven neutral connecting target
@@ -37,9 +41,9 @@ open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
 private abbrev H := DM 2 1
-private abbrev NeutralSource := Additive OneHandleCompactConnectingKernel
-private abbrev NeutralTarget := Additive OneHandleC7StandardNeutralityCokernel
-private abbrev NeutralDual := NeutralSource →+ ZMod 2
+abbrev NeutralSource := Additive OneHandleCompactConnectingKernel
+abbrev NeutralTarget := Additive OneHandleC7StandardNeutralityCokernel
+abbrev NeutralDual := NeutralSource →+ ZMod 2
 
 theorem oneHandleC7StandardNeutralityCokernel_sq
     (x : OneHandleC7StandardNeutralityCokernel) : x ^ 2 = 1 := by
@@ -57,7 +61,7 @@ theorem oneHandleC7StandardNeutralityCokernel_add_self
   apply Additive.toMul.injective
   simpa [pow_two] using oneHandleC7StandardNeutralityCokernel_sq x.toMul
 
-private def oneHandleCompactNeutralConnectingAdd :
+def oneHandleCompactNeutralConnectingAdd :
     NeutralSource →+ NeutralTarget :=
   oneHandleCompactNeutralConnectingHom.toAdditive
 
@@ -205,11 +209,11 @@ private theorem zmodTwo_add_self (x : ZMod 2) : x + x = 0 := by
   rw [← two_smul (R := ZMod 2), show (2 : ZMod 2) = 0 by decide,
     zero_smul]
 
-private theorem neutralDual_add_self (v : NeutralDual) : v + v = 0 := by
+theorem neutralDual_add_self (v : NeutralDual) : v + v = 0 := by
   ext K
   exact zmodTwo_add_self _
 
-private theorem neutralAugmentedTarget_add_self
+theorem neutralAugmentedTarget_add_self
     (v : NeutralDual × ZMod 2) : v + v = 0 := by
   apply Prod.ext
   · exact neutralDual_add_self v.1

@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8, Fable-5, and OpenAI Codex
 -/
-import GQ2.GammaA
-import GQ2.SectionTenSourcesWithInputs
-import GQ2.Prop23
-import GQ2.FinitelyGenerated
-import Mathlib.FieldTheory.Galois.Profinite
+module
+
+public import GQ2.GammaA
+public import GQ2.SectionTenSourcesWithInputs
+public import GQ2.Prop23
+public import GQ2.FinitelyGenerated
+public import Mathlib.FieldTheory.Galois.Profinite
+
+@[expose] public section
 
 /-!
 # Theorem 1.2 from explicit literature inputs

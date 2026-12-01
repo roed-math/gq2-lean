@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Word.GeneralTemplateSplice
+module
+
+public import GQ2.Dyadic.Word.GeneralTemplateSplice
+
+@[expose] public section
 
 /-!
 # STAGED one-tree JSON exporter
@@ -21,7 +25,7 @@ def stagedSchema : String := "gq2.w361.general-template.v1.staged"
 
 def hashDomain : String := "GQ2-W361-GENERAL-TEMPLATE\x00"
 
-private def payload {n : ℕ} (family binding bridge structural : String)
+def payload {n : ℕ} (family binding bridge structural : String)
     (w : Tree (Generator n)) : String :=
   "{\"alphabet_degree\":" ++ natToString n ++
   ",\"binding\":" ++ jsonString binding ++
@@ -53,7 +57,7 @@ def envelope (canonicalPayload : String) : String :=
   "{\"payload\":" ++ canonicalPayload ++ ",\"status\":\"STAGED\",\"template_hash\":" ++
     jsonString (payloadHash canonicalPayload) ++ "}"
 
-private def parseNat (name value : String) : IO Nat :=
+def parseNat (name value : String) : IO Nat :=
   match value.toNat? with
   | some n => pure n
   | none => throw (IO.userError (name ++ " must be a natural number"))

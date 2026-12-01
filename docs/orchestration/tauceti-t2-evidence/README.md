@@ -27,7 +27,7 @@ lake env lean docs/orchestration/tauceti-t2-evidence/recip/draft_b5_b10.lean
 | `galois/a1_b11a_prototype.lean` | A1: `kEmb`, `range_extend_kEmb`, `galEquivFixing`, `fixingEquivTC`, `rho`, compactness of `↥k.fixingSubgroup`; B11a: Tau Ceti half `cup_gq2KummerChar_eq_zero_iff` |
 | `cohom/evidence/a2_dict_propositional.lean` | A2: H¹/H² dictionary by the propositional route, restriction naturality |
 | `cohom/evidence/a2_cup.lean` | A2: `trivialCupPairing` ↔ `(trivialF2TopPairing G).cup 1 1`, `cup11` compatibility |
-| `cohom/evidence/a2_importall.lean`, `a2_nonmodule.lean` | A2: the `rfl` routes (`import all`, non-module), not recommended |
+| `cohom/evidence/a2_importall.lean`, `a2_nonmodule.lean.txt` | A2: the `rfl` routes (`import all`, non-module), not recommended |
 | `cohom/evidence/b7_proof.lean`, `b7_finrank_workaround.lean` | B7: the field, modulo A2's H¹/H² equivalences; the `finrank_self` instance workaround |
 | `cohom/sigs.txt` | verbatim signatures of the A2/B7 declarations |
 | `prop/proto_p1.lean` | P1: `proPKernel`, `maxProPEquiv`, `Delta ≃ₜ* freeProP 2 (Fin 2)`, `zpowZtwo = padicPow`, pro-p presentation equivalence, `GQ2.D0 ≃ₜ* demushkinD0` |

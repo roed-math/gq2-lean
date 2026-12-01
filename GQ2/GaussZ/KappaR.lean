@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.GaussZ.FinalGammaA
-import GQ2.Roe.DualityAssembly
-import GQ2.WordCoh2R
+module
+
+public import GQ2.GaussZ.FinalGammaA
+public import GQ2.Roe.DualityAssembly
+public import GQ2.WordCoh2R
+
+@[expose] public section
 
 /-!
 # The κ⁰ ledger for the `Γ_R` Gauss residue

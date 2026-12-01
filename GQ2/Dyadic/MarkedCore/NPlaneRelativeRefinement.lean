@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NPlaneRowRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneRowRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
+
+@[expose] public section
 
 /-!
 # Relative refinement of an existing arbitrary-rank N correction

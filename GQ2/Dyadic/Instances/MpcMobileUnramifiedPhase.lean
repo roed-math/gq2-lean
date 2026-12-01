@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
-import GQ2.Dyadic.Instances.MpcUnramifiedHandleHessian
-import GQ2.Dyadic.Instances.MpcMobileSpliceSupply
-import GQ2.Dyadic.Instances.GammaRUniformWordPhaseSeam
-import GQ2.Dyadic.TameHessianNormalization
+module
+
+public import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
+public import GQ2.Dyadic.Instances.MpcUnramifiedHandleHessian
+public import GQ2.Dyadic.Instances.MpcMobileSpliceSupply
+public import GQ2.Dyadic.Instances.GammaRUniformWordPhaseSeam
+public import GQ2.Dyadic.TameHessianNormalization
+
+@[expose] public section
 
 /-!
 # The arbitrary-unit unramified mobile-Mpc quadratic phase

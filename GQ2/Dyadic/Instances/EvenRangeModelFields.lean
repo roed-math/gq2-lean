@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenParityModel
-import GQ2.Dyadic.CyclotomicKummerBridgeModEight
+module
+
+public import GQ2.Dyadic.Instances.EvenParityModel
+public import GQ2.Dyadic.CyclotomicKummerBridgeModEight
+
+@[expose] public section
 
 /-!
 # W67-HRANGE: the per-field range identity at the model fields

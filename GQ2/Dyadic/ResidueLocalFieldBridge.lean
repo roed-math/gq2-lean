@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import Mathlib.NumberTheory.LocalField.Basic
-import GQ2.Dyadic.ResidueNormBridge
+module
+
+public import Mathlib.NumberTheory.LocalField.Basic
+public import GQ2.Dyadic.ResidueNormBridge
+
+@[expose] public section
 
 /-!
 # The spectral residue field as a Mathlib local-field residue field

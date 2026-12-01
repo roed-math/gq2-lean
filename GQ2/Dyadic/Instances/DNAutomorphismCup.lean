@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.EvenModelCupForm
-import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
-import GQ2.Dyadic.MarkedCore.N
+module
+
+public import GQ2.Dyadic.Instances.EvenModelCupForm
+public import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
+public import GQ2.Dyadic.MarkedCore.N
+
+@[expose] public section
 
 /-! Transporting the actual DN presentation proves invariance of its mod-two cup form.
 No orientation or coordinate-preservation premise is imposed on the automorphism. -/

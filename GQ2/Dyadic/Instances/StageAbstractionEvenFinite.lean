@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenModel
-import GQ2.Dyadic.Instances.EvenForwardRouteSkeleton
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenModel
+public import GQ2.Dyadic.Instances.EvenForwardRouteSkeleton
+
+@[expose] public section
 
 /-!
 # W51-EV3G: even finite-level compactness and the forward supply
@@ -81,20 +85,20 @@ local notation "ℚ̄₂" => AlgebraicClosure ℚ_[2]
 `GammaLSylowPreimageFieldLabuteFinite.lean` keeps these five facts `private`, so they are not
 importable.  Each is restated below with the committed statement and the committed proof. -/
 
-@[simp] private theorem projMap_quotientMk
+@[simp] theorem projMap_quotientMk
     {G : Type} [Group G] [TopologicalSpace G]
     {U U' : Subgroup G} [U.Normal] [U'.Normal]
     [DiscreteTopology (G ⧸ U)] (hle : U ≤ U') (x : G) :
     projMap hle (QuotientGroup.mk x) = QuotientGroup.mk x :=
   rfl
 
-@[simp] private theorem projMap_self
+@[simp] theorem projMap_self
     {G : Type} [Group G] [TopologicalSpace G]
     {U : Subgroup G} [U.Normal] [DiscreteTopology (G ⧸ U)] (hle : U ≤ U) :
     projMap hle = ContinuousMonoidHom.id (G ⧸ U) := by
   exact ContinuousMonoidHom.ext fun y ↦ QuotientGroup.induction_on y fun _ ↦ rfl
 
-@[simp] private theorem projMap_comp_apply
+@[simp] theorem projMap_comp_apply
     {G : Type} [Group G] [TopologicalSpace G]
     {U U' U'' : Subgroup G} [U.Normal] [U'.Normal] [U''.Normal]
     [DiscreteTopology (G ⧸ U)] [DiscreteTopology (G ⧸ U')]

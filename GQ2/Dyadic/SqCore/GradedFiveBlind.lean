@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedFive
-import GQ2.Dyadic.SqCore.GradedSigmaFive
+module
+
+public import GQ2.Dyadic.SqCore.GradedFive
+public import GQ2.Dyadic.SqCore.GradedSigmaFive
+
+@[expose] public section
 
 /-!
 # W59-BLIND5: class-five handle blindness is arithmetic, and it is sigma-slot local

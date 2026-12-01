@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeEquation
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeEquation
+
+@[expose] public section
 
 /-!
 # Independence of the class-seven target from relative lift choices
@@ -43,21 +47,21 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRankJump
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeEquation
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
-private theorem factorRatio_depth (E F : OneHandleC7RelativeLift)
+theorem factorRatio_depth (E F : OneHandleC7RelativeLift)
     (i : Fin (coreRank 1)) :
     (E.factors i)⁻¹ * F.factors i ∈ twoCentralSeries H 5 :=
   Subgroup.mul_mem _ (Subgroup.inv_mem _ (E.depth i)) (F.depth i)
 
-private theorem factorRatio_forget (E F : OneHandleC7RelativeLift)
+theorem factorRatio_forget (E F : OneHandleC7RelativeLift)
     (hcompact : E.compactFactors = F.compactFactors)
     (i : Fin (coreRank 1)) :
     dmForgetHandles 2 1 ((E.factors i)⁻¹ * F.factors i) = 1 := by
   rw [map_mul, map_inv, E.forget, F.forget, congrFun hcompact i,
     inv_mul_cancel]
 
-private theorem factorRatio_row (E F : OneHandleC7RelativeLift)
+theorem factorRatio_row (E F : OneHandleC7RelativeLift)
     (f : ContinuousMonoidHom H (Multiplicative ℤ_[2])) :
     toAdd (f ((E.factors 2)⁻¹ * F.factors 2)) = 0 := by
   rw [map_mul, map_inv, toAdd_mul, toAdd_inv, E.row, F.row]

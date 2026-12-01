@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
-import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWordFinal
-import GQ2.Dyadic.Instances.FieldFamilySpliceOriginalMarked
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
+public import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWordFinal
+public import GQ2.Dyadic.Instances.FieldFamilySpliceOriginalMarked
+
+@[expose] public section
 
 /-!
 # General marked presentations of ramified-i dyadic fields

@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.MpcBalancedRowLift
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedRowLift
+
+@[expose] public section
 
 /-!
 # The base stage of the balanced one-handle construction

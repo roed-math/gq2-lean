@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+module
+
+public import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+
+@[expose] public section
 
 /-!
 # STAGED rank-uniform export of the unchanged legacy L/N word factories
@@ -20,7 +24,7 @@ open GQ2 GQ2.Dyadic Words Export
 def stagedSchema : String := "gq2.w361.ln-word.v1.staged"
 def hashDomain : String := "GQ2-W361-LN-WORD\x00"
 
-private def payload (degree : ℕ) (family factory binding bridge target unitBridge structural : String)
+def payload (degree : ℕ) (family factory binding bridge target unitBridge structural : String)
     (w : RawWord) : String :=
   "{\"alphabet_degree\":" ++ natToString degree ++
     ",\"ast_schema_version\":1,\"binding\":" ++ jsonString binding ++
@@ -57,12 +61,12 @@ def envelope (canonicalPayload : String) : String :=
   "{\"payload\":" ++ canonicalPayload ++ ",\"status\":\"STAGED\",\"template_hash\":" ++
     jsonString (payloadHash canonicalPayload) ++ "}"
 
-private def parseNat (name value : String) : IO ℕ :=
+def parseNat (name value : String) : IO ℕ :=
   match value.toNat? with
   | some n => pure n
   | none => throw (IO.userError (name ++ " must be a natural number"))
 
-private def parseOdd (name value : String) : IO ℤ := do
+def parseOdd (name value : String) : IO ℤ := do
   match value.toInt? with
   | some n =>
       if n % 2 != 0 then pure n

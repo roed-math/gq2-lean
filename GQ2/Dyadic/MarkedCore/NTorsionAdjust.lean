@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NFrameExists
-import GQ2.Dyadic.MarkedCore.N
+module
+
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+public import GQ2.Dyadic.MarkedCore.N
+
+@[expose] public section
 
 namespace GQ2.Dyadic.MarkedCore
 noncomputable section

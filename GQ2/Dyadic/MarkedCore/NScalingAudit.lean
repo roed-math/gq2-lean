@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.N
+module
+
+public import GQ2.Dyadic.MarkedCore.N
+
+@[expose] public section
 
 /-!
 # Weak N scaling and the obstruction to a naive handle-scaling realization

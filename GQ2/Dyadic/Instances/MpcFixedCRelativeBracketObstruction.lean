@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
-import GQ2.Dyadic.Instances.EvenStratumShift
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
+public import GQ2.Dyadic.Instances.EvenStratumShift
+
+@[expose] public section
 
 /-!
 # The square obstruction to fixed-C relative bracket surjectivity
@@ -87,7 +91,7 @@ def oneHandleUMod (k : ℕ) :
     (toAdd (oneHandleUChar (dmGen 2 1 (handleIdxU (0 : Fin 1)))))) = _
   rw [oneHandleUChar_handleU, toAdd_ofAdd, map_one]
 
-private theorem oneHandleUMod_pow_exp (k : ℕ)
+theorem oneHandleUMod_pow_exp (k : ℕ)
     (x : Multiplicative (ZMod (2 ^ k))) : x ^ 2 ^ k = 1 := by
   obtain ⟨a, rfl⟩ : ∃ a : ZMod (2 ^ k), ofAdd a = x := ⟨toAdd x, rfl⟩
   rw [← ofAdd_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, ofAdd_zero]

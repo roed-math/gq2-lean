@@ -247,15 +247,15 @@ noncomputable def tHomR : ContinuousMonoidHom (topAbelianization (DR : Type)) (M
     ![ofAdd (0 : ZMod 2), ofAdd (0 : ZMod 2), ofAdd (1 : ZMod 2)] (by
       rw [drWord_comm]; decide))
 
-@[simp] private lemma sHomR_S : sHomR (abMk drS) = ofAdd (1 : ℤ_[2]) := by simp [sHomR]
-@[simp] private lemma sHomR_X : sHomR (abMk drX) = ofAdd (0 : ℤ_[2]) := by simp [sHomR]
-@[simp] private lemma sHomR_Y : sHomR (abMk drY) = ofAdd (0 : ℤ_[2]) := by simp [sHomR]
-@[simp] private lemma xHomR_S : xHomR (abMk drS) = ofAdd (0 : ℤ_[2]) := by simp [xHomR]
-@[simp] private lemma xHomR_X : xHomR (abMk drX) = ofAdd (1 : ℤ_[2]) := by simp [xHomR]
-@[simp] private lemma xHomR_Y : xHomR (abMk drY) = ofAdd (2 : ℤ_[2]) := by simp [xHomR]
-@[simp] private lemma tHomR_S : tHomR (abMk drS) = ofAdd (0 : ZMod 2) := by simp [tHomR]
-@[simp] private lemma tHomR_X : tHomR (abMk drX) = ofAdd (0 : ZMod 2) := by simp [tHomR]
-@[simp] private lemma tHomR_Y : tHomR (abMk drY) = ofAdd (1 : ZMod 2) := by simp [tHomR]
+@[simp] lemma sHomR_S : sHomR (abMk drS) = ofAdd (1 : ℤ_[2]) := by simp [sHomR]
+@[simp] lemma sHomR_X : sHomR (abMk drX) = ofAdd (0 : ℤ_[2]) := by simp [sHomR]
+@[simp] lemma sHomR_Y : sHomR (abMk drY) = ofAdd (0 : ℤ_[2]) := by simp [sHomR]
+@[simp] lemma xHomR_S : xHomR (abMk drS) = ofAdd (0 : ℤ_[2]) := by simp [xHomR]
+@[simp] lemma xHomR_X : xHomR (abMk drX) = ofAdd (1 : ℤ_[2]) := by simp [xHomR]
+@[simp] lemma xHomR_Y : xHomR (abMk drY) = ofAdd (2 : ℤ_[2]) := by simp [xHomR]
+@[simp] lemma tHomR_S : tHomR (abMk drS) = ofAdd (0 : ZMod 2) := by simp [tHomR]
+@[simp] lemma tHomR_X : tHomR (abMk drX) = ofAdd (0 : ZMod 2) := by simp [tHomR]
+@[simp] lemma tHomR_Y : tHomR (abMk drY) = ofAdd (1 : ZMod 2) := by simp [tHomR]
 
 /-! ## The combined coordinate hom `φ_R = (t, s̄, x̄)` -/
 
@@ -276,15 +276,15 @@ lemma continuous_phiHomR : Continuous phiHomR := by
       ((continuous_toAdd.comp sHomR.continuous_toFun).prodMk
         (continuous_toAdd.comp xHomR.continuous_toFun)))
 
-@[simp] private lemma phiHomR_S :
+@[simp] lemma phiHomR_S :
     phiHomR (abMk drS) = ofAdd ((0 : ZMod 2), (1 : ℤ_[2]), (0 : ℤ_[2])) := by
   simp only [phiHomR, MonoidHom.coe_mk, OneHom.coe_mk, sHomR_S, tHomR_S, xHomR_S, toAdd_ofAdd]
 
-@[simp] private lemma phiHomR_X :
+@[simp] lemma phiHomR_X :
     phiHomR (abMk drX) = ofAdd ((0 : ZMod 2), (0 : ℤ_[2]), (1 : ℤ_[2])) := by
   simp only [phiHomR, MonoidHom.coe_mk, OneHom.coe_mk, sHomR_X, tHomR_X, xHomR_X, toAdd_ofAdd]
 
-@[simp] private lemma phiHomR_Y :
+@[simp] lemma phiHomR_Y :
     phiHomR (abMk drY) = ofAdd ((1 : ZMod 2), (0 : ℤ_[2]), (2 : ℤ_[2])) := by
   simp only [phiHomR, MonoidHom.coe_mk, OneHom.coe_mk, sHomR_Y, tHomR_Y, xHomR_Y, toAdd_ofAdd]
 
@@ -406,7 +406,7 @@ noncomputable def phiEquivR :
   continuousMulEquivOfBijective ⟨phiHomR, continuous_phiHomR⟩
     ⟨phiHomR_injective, phiHomR_surjective⟩
 
-@[simp] private lemma phiEquivR_apply (z : topAbelianization (DR : Type)) : phiEquivR z = phiHomR z :=
+@[simp] lemma phiEquivR_apply (z : topAbelianization (DR : Type)) : phiEquivR z = phiHomR z :=
   rfl
 
 /-! ## The bundled decomposition ⟦eq:BR⟧/⟦eq:tR⟧/⟦eq:BRsplit⟧ -/

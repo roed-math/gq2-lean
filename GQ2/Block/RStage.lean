@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Block.FrameImpl
-import GQ2.RStage.ObstructionBuild
+module
+
+public import GQ2.Block.FrameImpl
+public import GQ2.RStage.ObstructionBuild
+
+@[expose] public section
 
 /-!
 # The concrete R-stage obstruction datum + (136) for `blockFrame`
@@ -108,12 +112,12 @@ def RCharKer (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) : Subg
   (RCharKerSub Blk χ).map Blk.frattiniK.subtype
 
 omit [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y] in
-private theorem RCharKer_le (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) :
+theorem RCharKer_le (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) :
     RCharKer Blk χ ≤ Blk.frattiniK :=
   Subgroup.map_subtype_le _
 
 omit [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y] in
-private theorem RCharKer_normal (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) :
+theorem RCharKer_normal (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) :
     (RCharKer Blk χ).Normal := by
   constructor
   intro n hn g
@@ -125,7 +129,7 @@ private theorem RCharKer_normal (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RC
   rwa [χ.2 g r]
 
 omit [TopologicalSpace Y] [DiscreteTopology Y] [Finite Y] in
-private theorem RCharKer_relIndex_le (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) :
+theorem RCharKer_relIndex_le (Blk : SectionSeven.MinimalBlock L) (χ : ↥(RCharSub Blk)) :
     (RCharKer Blk χ).relIndex Blk.frattiniK ≤ 2 := by
   have h1 : (RCharKer Blk χ).relIndex Blk.frattiniK = (RCharKerSub Blk χ).index := by
     rw [Subgroup.relIndex, RCharKer, ← Subgroup.comap_subtype,
@@ -244,7 +248,7 @@ noncomputable def blockToDR (T : MarkedTarget H E Y) (Blk : SectionSeven.Minimal
 
 omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [TopologicalSpace E] [DiscreteTopology E]
   [Finite E] [TopologicalSpace Y] [DiscreteTopology Y] in
-@[simp] private theorem blockToDR_coe (T : MarkedTarget H E Y) (Blk : SectionSeven.MinimalBlock T.LY)
+@[simp] theorem blockToDR_coe (T : MarkedTarget H E Y) (Blk : SectionSeven.MinimalBlock T.LY)
     (hE2 : ∀ e : E, e ^ 2 = 1) (χ : ↥(RCharSub Blk)) :
     (blockToDR T Blk hE2 χ).1 = RCharKer Blk χ := rfl
 

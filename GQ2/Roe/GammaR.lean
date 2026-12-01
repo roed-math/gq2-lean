@@ -97,18 +97,18 @@ variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- Local copy of `GQ2.Marking.map_sigma2Hat` (private there): through a finite quotient,
 `σ₂ = powOmega2 σ` of the pushed marking is the image of the profinite `σ₂ = σ^{ω₂}`. -/
-@[simp] private lemma map_sigma2Hat' : (t.map f.toMonoidHom).sigma2 = f.toMonoidHom t.sigma2Hat := by
+@[simp] lemma map_sigma2Hat' : (t.map f.toMonoidHom).sigma2 = f.toMonoidHom t.sigma2Hat := by
   simp only [sigma2, map_σ, sigma2Hat]
   exact (map_zpowHat_omega2 f t.σ).symm
 
-@[simp] private lemma map_aRHat : (t.map f.toMonoidHom).aR = f.toMonoidHom t.aRHat := by
+@[simp] lemma map_aRHat : (t.map f.toMonoidHom).aR = f.toMonoidHom t.aRHat := by
   simp only [aR, map_x₀, map_τ, ← map_pow, ← map_inv, ← map_mul, aRHat]
   exact (map_zpowHat_omega2 f _).symm
 
-@[simp] private lemma map_y1RHat : (t.map f.toMonoidHom).y1R = f.toMonoidHom t.y1RHat := by
+@[simp] lemma map_y1RHat : (t.map f.toMonoidHom).y1R = f.toMonoidHom t.y1RHat := by
   simp only [y1R, map_x₁, map_sigma2Hat', y1RHat, map_conjP]
 
-@[simp] private lemma map_cRHat : (t.map f.toMonoidHom).cR = f.toMonoidHom t.cRHat := by
+@[simp] lemma map_cRHat : (t.map f.toMonoidHom).cR = f.toMonoidHom t.cRHat := by
   simp only [cR, map_x₁, map_y1RHat, cRHat, map_commP]
 
 /-- **Word-for-word fidelity**: the profinite Roe wild relator evaluates, through any finite

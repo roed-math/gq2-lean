@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcOneHandleClassSevenPivotLift
 
@@ -22,7 +26,7 @@ open GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
 open GQ2.Roe.Labute
 open scoped GQ2.SectionThree.TopAbInstances
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 private abbrev U : H := dmGen 2 1 (handleIdxU (0 : Fin 1))
 private abbrev V : H := dmGen 2 1 (handleIdxV (0 : Fin 1))
 

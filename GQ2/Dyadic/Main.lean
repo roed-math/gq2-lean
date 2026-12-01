@@ -3,16 +3,20 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Branches
-import GQ2.Dyadic.Instances.SqrtNeg2
-import GQ2.Dyadic.Instances.Sqrt2
-import GQ2.Dyadic.Instances.Sqrt5
-import GQ2.Dyadic.Instances.Sqrt10
-import GQ2.Dyadic.Instances.SqrtNeg10
-import GQ2.Dyadic.Instances.QTwo
-import GQ2.Dyadic.SelectedWords
-import GQ2.Dyadic.SemanticSelected
-import GQ2.Dyadic.SourceTransport
+module
+
+public import GQ2.Dyadic.Branches
+public import GQ2.Dyadic.Instances.SqrtNeg2
+public import GQ2.Dyadic.Instances.Sqrt2
+public import GQ2.Dyadic.Instances.Sqrt5
+public import GQ2.Dyadic.Instances.Sqrt10
+public import GQ2.Dyadic.Instances.SqrtNeg10
+public import GQ2.Dyadic.Instances.QTwo
+public import GQ2.Dyadic.SelectedWords
+public import GQ2.Dyadic.SemanticSelected
+public import GQ2.Dyadic.SourceTransport
+
+@[expose] public section
 
 /-!
 # The final ramified-`i` theorem  (dyadic campaign, ticket AS5)

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedStageNecessity
-import GQ2.Dyadic.SqCore.GradedStageFrame
+module
+
+public import GQ2.Dyadic.SqCore.GradedStageNecessity
+public import GQ2.Dyadic.SqCore.GradedStageFrame
+
+@[expose] public section
 
 /-!
 # W62-MIGRATE4: the committed STAGE-FOUR catalogue, moved onto the CENTRALITY line

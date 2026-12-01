@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.AffineTLift
+module
+
+public import GQ2.AffineTLift
+
+@[expose] public section
 
 /-!
 # The crossed `V`-cocycle layer
@@ -135,7 +139,7 @@ noncomputable def vCob (DD : DescData D) (ρ : ContinuousMonoidHom Γ (Bg ⧸ D.
       = (rho0 DD ρ γ • v - v) + rho0 DD ρ γ • (rho0 DD ρ δ • v - v)
     rw [map_mul, mul_smul, smul_sub]; abel
 
-@[simp] private theorem vCob_c (DD : DescData D) (ρ : ContinuousMonoidHom Γ (Bg ⧸ D.M)) (v : DD.Vmod) :
+@[simp] theorem vCob_c (DD : DescData D) (ρ : ContinuousMonoidHom Γ (Bg ⧸ D.M)) (v : DD.Vmod) :
     (vCob DD ρ v).c = fun γ => rho0 DD ρ γ • v - v := rfl
 
 /-- `vCob` is additive: `δ(v + w) = δv + δw`. -/
@@ -145,7 +149,7 @@ theorem vCob_add (v w : DD.Vmod) : vCob DD ρ (v + w) = vCob DD ρ v + vCob DD �
     = (rho0 DD ρ γ • v - v) + (rho0 DD ρ γ • w - w)
   rw [smul_add]; abel
 
-@[simp] private theorem vCob_zero : vCob DD ρ (0 : DD.Vmod) = 0 := by
+@[simp] theorem vCob_zero : vCob DD ρ (0 : DD.Vmod) = 0 := by
   ext γ; show rho0 DD ρ γ • (0 : DD.Vmod) - 0 = 0; rw [smul_zero, sub_zero]
 
 /-- **Freeness criterion** (`V^C = 0` clause of Bug 1): the coboundary `vCob v` is the trivial
@@ -247,7 +251,7 @@ def mConj (m : Bg) (hm : m ∈ D.M) (f : MLifts D ρ) : MLifts D ρ :=
      rw [QuotientGroup.mk_mul, QuotientGroup.mk_mul, QuotientGroup.mk_inv, hm1, one_mul, inv_one,
        mul_one, f.2 γ]⟩
 
-@[simp] private theorem mConj_apply (m : Bg) (hm : m ∈ D.M) (f : MLifts D ρ) (γ : Γ) :
+@[simp] theorem mConj_apply (m : Bg) (hm : m ∈ D.M) (f : MLifts D ρ) (γ : Γ) :
     (mConj m hm f).1 γ = m * f.1 γ * m⁻¹ := rfl
 
 /-- Conjugation by `m ∈ M` preserves the central relation. -/

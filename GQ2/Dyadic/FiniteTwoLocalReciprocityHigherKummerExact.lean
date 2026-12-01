@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherMuNDual
+module
+
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherMuNDual
+
+@[expose] public section
 
 /-!
 # The explicit higher Kummer boundary

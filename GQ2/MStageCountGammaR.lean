@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.MStageCountGammaA
-import GQ2.Roe.CorrectionR
-import GQ2.Roe.DualityAssembly
-import GQ2.Roe.Prop23
-import GQ2.SourceData
+module
+
+public import GQ2.MStageCountGammaA
+public import GQ2.Roe.CorrectionR
+public import GQ2.Roe.DualityAssembly
+public import GQ2.Roe.Prop23
+public import GQ2.SourceData
+
+@[expose] public section
 
 /-!
 # The `Γ_R`-side `M`-stage multiplicity count (obligation ii.3)

@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.GaussZ.CoordGammaA
-import GQ2.GaussZ.RelatorGammaA
-import GQ2.GaussZ.Final
-import GQ2.RamifiedPack
+module
+
+public import GQ2.GaussZ.CoordGammaA
+public import GQ2.GaussZ.RelatorGammaA
+public import GQ2.GaussZ.Final
+public import GQ2.RamifiedPack
+
+@[expose] public section
 
 /-!
 # The κ⁰ ledger for the `Γ_A` Gauss residue
@@ -193,7 +197,7 @@ noncomputable def sdSec : C →* CentExt (kappa0Cocycle dat hdat) where
       decide
 
 
-@[simp] private theorem sdSec_fib (cc : C) : (sdSec dat hdat cc).fib = 0 := rfl
+@[simp] theorem sdSec_fib (cc : C) : (sdSec dat hdat cc).fib = 0 := rfl
 
 /-- **The tame κ⁰-value is base-slice**: at any lifted marking whose `σ`/`τ`-slots have
 zero `V`-part, the tame relator value is the `sdSec`-image of the `C`-level tame value —

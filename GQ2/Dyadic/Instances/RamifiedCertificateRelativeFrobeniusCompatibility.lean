@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueZhat
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueZhat
+
+@[expose] public section
 
 /-!
 # The relative Frobenius comparison boundary
@@ -127,7 +131,7 @@ section FiniteK
 
 variable [FiniteDimensional ℚ_[2] K]
 
-private noncomputable instance galK_compactSpace : CompactSpace (GalK K) :=
+noncomputable instance galK_compactSpace : CompactSpace (GalK K) :=
   isCompact_iff_compactSpace.mp
     (Subgroup.isClosed_of_isOpen _ (isOpen_fixingSubgroup K)).isCompact
 

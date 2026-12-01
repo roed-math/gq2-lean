@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3SqTateDualityCapstone
-import GQ2.Dyadic.Instances.GammaLSylowPreimageBurnside
-import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
+module
+
+public import GQ2.Dyadic.Count.H3SqTateDualityCapstone
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageBurnside
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
+
+@[expose] public section
 
 /-!
 # Finite arithmetic form of the two residual GammaL inputs

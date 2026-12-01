@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameShadowRamified
-import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
-import GQ2.Dyadic.Instances.EvenMRamifiedPairing
-import GQ2.Dyadic.Instances.StokesEndpointSubstitution
+module
+
+public import GQ2.Dyadic.Instances.TameShadowRamified
+public import GQ2.Dyadic.Instances.OmegaPinnedLevelResolver
+public import GQ2.Dyadic.Instances.EvenMRamifiedPairing
+public import GQ2.Dyadic.Instances.StokesEndpointSubstitution
+
+@[expose] public section
 
 /-!
 # Uniform ramified supply for tame splicing

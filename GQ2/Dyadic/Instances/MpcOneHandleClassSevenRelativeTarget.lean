@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenPivotLift
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenPivotLift
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
 
@@ -27,7 +31,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactSupply
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenPivotLift
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 /-- A direct one-handle factor packet whose compact image is a genuine class-seven
 successor. -/

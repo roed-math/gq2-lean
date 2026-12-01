@@ -3,16 +3,20 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.GeneralAssembly
-import GQ2.Dyadic.SqCore.GradedOddClose
-import GQ2.Dyadic.Instances.GammaLOddDegreeRealization
-import GQ2.Dyadic.Instances.GammaLOddDegreeSingleResidual
-import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
-import GQ2.Dyadic.DemushkinQRamifiedI
-import GQ2.Dyadic.OddDegreeRamifiedI
-import GQ2.Dyadic.LocalGauss.Q0
-import GQ2.Dyadic.MarkedCore.NFrameAlphaOne
-import GQ2.PropOneOneAssembly
+module
+
+public import GQ2.Dyadic.GeneralAssembly
+public import GQ2.Dyadic.SqCore.GradedOddClose
+public import GQ2.Dyadic.Instances.GammaLOddDegreeRealization
+public import GQ2.Dyadic.Instances.GammaLOddDegreeSingleResidual
+public import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
+public import GQ2.Dyadic.DemushkinQRamifiedI
+public import GQ2.Dyadic.OddDegreeRamifiedI
+public import GQ2.Dyadic.LocalGauss.Q0
+public import GQ2.Dyadic.MarkedCore.NFrameAlphaOne
+public import GQ2.PropOneOneAssembly
+
+@[expose] public section
 
 /-!
 # The oriented identification at the odd slot  (dyadic campaign, lane W81-ODDID)

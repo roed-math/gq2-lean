@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenBracketSpan
-import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionals
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenBracketSpan
+public import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageFunctionals
+
+@[expose] public section
 
 /-!
 # W51-EV3F2 §D: the even kernel-adapted supply

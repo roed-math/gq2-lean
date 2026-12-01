@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.WordCohBridge
+module
+
+public import GQ2.WordCohBridge
+
+@[expose] public section
 
 /-!
 # The Γ_A degree-2 presentation comparison — foundation
@@ -110,8 +114,8 @@ instance : Group (CentExt c) where
 
 @[simp] theorem mul_base (p q : CentExt c) : (p * q).base = p.base * q.base := rfl
 @[simp] theorem mul_fib (p q : CentExt c) : (p * q).fib = p.fib + q.fib + c.κ p.base q.base := rfl
-@[simp] private theorem one_base : (1 : CentExt c).base = 1 := rfl
-@[simp] private theorem one_fib : (1 : CentExt c).fib = 0 := rfl
+@[simp] theorem one_base : (1 : CentExt c).base = 1 := rfl
+@[simp] theorem one_fib : (1 : CentExt c).fib = 0 := rfl
 
 /-- The base projection `L ×_κ ZMod 2 →* L`, a group homomorphism. -/
 def proj (c : TwoCocycle L) : CentExt c →* L where
@@ -123,8 +127,8 @@ def proj (c : TwoCocycle L) : CentExt c →* L where
 /-- The central inclusion `ZMod 2 → L ×_κ ZMod 2`, `z ↦ (1, z)`. -/
 def incl (c : TwoCocycle L) : ZMod 2 → CentExt c := fun z => (1, z)
 
-@[simp] private theorem incl_base (z : ZMod 2) : (incl c z).base = 1 := rfl
-@[simp] private theorem incl_fib (z : ZMod 2) : (incl c z).fib = z := rfl
+@[simp] theorem incl_base (z : ZMod 2) : (incl c z).base = 1 := rfl
+@[simp] theorem incl_fib (z : ZMod 2) : (incl c z).fib = z := rfl
 
 /-- An element of the extension lies over the base identity iff it is in the central `ZMod 2`. -/
 theorem base_eq_one_iff (p : CentExt c) : p.base = 1 ↔ p = incl c p.fib :=
@@ -200,7 +204,7 @@ an extension of the base wild core by the central `𝔽₂`. -/
 def shiftLiftMark (t : Marking L) (a : Fin 4 → ZMod 2) (c : TwoCocycle L) : Marking (CentExt c) :=
   ⟨(t.σ, a 0), (t.τ, a 1), (t.x₀, a 2), (t.x₁, a 3)⟩
 
-@[simp] private theorem shiftLiftMark_map_proj (t : Marking L) (a : Fin 4 → ZMod 2) (c : TwoCocycle L) :
+@[simp] theorem shiftLiftMark_map_proj (t : Marking L) (a : Fin 4 → ZMod 2) (c : TwoCocycle L) :
     (shiftLiftMark t a c).map (CentExt.proj c) = t := rfl
 
 /-- The base projection's kernel `{(1, z)} ≅ 𝔽₂` is elementary-2. -/
@@ -461,7 +465,7 @@ def shiftCompare : WordLift (ZMod 2) (CentExt c) →* CentExt c where
         show ∀ (g : CentExt c) (z : ZMod 2), g • z = z from fun _ _ => rfl]
       abel
 
-@[simp] private theorem shiftCompare_apply (p : WordLift (ZMod 2) (CentExt c)) :
+@[simp] theorem shiftCompare_apply (p : WordLift (ZMod 2) (CentExt c)) :
     shiftCompare p = CentExt.incl c p.u * p.g := rfl
 
 private theorem shiftCompare_fib (p : WordLift (ZMod 2) (CentExt c)) :
@@ -574,7 +578,7 @@ def projExt (c : TwoCocycle L) (φ : L' →* L) : CentExt (c.comap φ) →* Cent
   map_one' := CentExt.ext (map_one φ) rfl
   map_mul' p q := CentExt.ext (map_mul φ p.base q.base) rfl
 
-@[simp] private theorem projExt_fib (c : TwoCocycle L) (φ : L' →* L) (p : CentExt (c.comap φ)) :
+@[simp] theorem projExt_fib (c : TwoCocycle L) (φ : L' →* L) (p : CentExt (c.comap φ)) :
     (projExt c φ p).fib = p.fib := rfl
 
 /-- `liftMark t' (c.comap φ)` maps to `liftMark (t'.map φ) c` under `projExt`. -/
@@ -618,7 +622,7 @@ instance : Add (TwoCocycle L) where
       cocyc := fun a b d => by
         have h1 := c₁.cocyc a b d; have h2 := c₂.cocyc a b d; linear_combination h1 + h2 }
 
-@[simp] private theorem TwoCocycle.add_κ (c₁ c₂ : TwoCocycle L) (a b : L) :
+@[simp] theorem TwoCocycle.add_κ (c₁ c₂ : TwoCocycle L) (a b : L) :
     (c₁ + c₂).κ a b = c₁.κ a b + c₂.κ a b := rfl
 
 /-- The fiber product `CentExt c₁ ×_L CentExt c₂`: a central extension of `L` by `𝔽₂ × 𝔽₂`. -/
@@ -635,7 +639,7 @@ def fibA (p : FiberProd c₁ c₂) : ZMod 2 := p.2.1
 /-- Second fibre coordinate. -/
 def fibB (p : FiberProd c₁ c₂) : ZMod 2 := p.2.2
 
-@[ext] private theorem ext {p q : FiberProd c₁ c₂} (h1 : p.base = q.base) (h2 : p.fibA = q.fibA)
+@[ext] theorem ext {p q : FiberProd c₁ c₂} (h1 : p.base = q.base) (h2 : p.fibA = q.fibA)
     (h3 : p.fibB = q.fibB) : p = q :=
   Prod.ext h1 (Prod.ext h2 h3)
 
@@ -672,7 +676,7 @@ instance : Group (FiberProd c₁ c₂) where
       rw [c₂.κ_inv]
       exact (by decide : ∀ x y : ZMod 2, x + y + x + y = 0) _ _
 
-@[simp] private theorem mul_base (p q : FiberProd c₁ c₂) : (p * q).base = p.base * q.base := rfl
+@[simp] theorem mul_base (p q : FiberProd c₁ c₂) : (p * q).base = p.base * q.base := rfl
 
 /-- Projection to the first central extension. -/
 def pr1 : FiberProd c₁ c₂ →* CentExt c₁ where
@@ -696,9 +700,9 @@ def prSum : FiberProd c₁ c₂ →* CentExt (c₁ + c₂) where
         = (p.fibA + p.fibB) + (q.fibA + q.fibB) + (c₁.κ p.base q.base + c₂.κ p.base q.base)
     ring
 
-@[simp] private theorem pr1_fib (p : FiberProd c₁ c₂) : (pr1 p).fib = p.fibA := rfl
-@[simp] private theorem pr2_fib (p : FiberProd c₁ c₂) : (pr2 p).fib = p.fibB := rfl
-@[simp] private theorem prSum_fib (p : FiberProd c₁ c₂) : (prSum p).fib = p.fibA + p.fibB := rfl
+@[simp] theorem pr1_fib (p : FiberProd c₁ c₂) : (pr1 p).fib = p.fibA := rfl
+@[simp] theorem pr2_fib (p : FiberProd c₁ c₂) : (pr2 p).fib = p.fibB := rfl
+@[simp] theorem prSum_fib (p : FiberProd c₁ c₂) : (prSum p).fib = p.fibA + p.fibB := rfl
 
 instance [Finite L] : Finite (FiberProd c₁ c₂) := inferInstanceAs (Finite (L × ZMod 2 × ZMod 2))
 
@@ -708,13 +712,13 @@ end FiberProd
 def liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) : Marking (FiberProd c₁ c₂) :=
   ⟨(t.σ, 0, 0), (t.τ, 0, 0), (t.x₀, 0, 0), (t.x₁, 0, 0)⟩
 
-@[simp] private theorem map_pr1_liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) :
+@[simp] theorem map_pr1_liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) :
     (liftMarkFP t c₁ c₂).map FiberProd.pr1 = liftMark t c₁ := rfl
 
-@[simp] private theorem map_pr2_liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) :
+@[simp] theorem map_pr2_liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) :
     (liftMarkFP t c₁ c₂).map FiberProd.pr2 = liftMark t c₂ := rfl
 
-@[simp] private theorem map_prSum_liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) :
+@[simp] theorem map_prSum_liftMarkFP (t : Marking L) (c₁ c₂ : TwoCocycle L) :
     (liftMarkFP t c₁ c₂).map FiberProd.prSum = liftMark t (c₁ + c₂) := by
   simp only [liftMarkFP, Marking.map, liftMark]
   congr 1
@@ -828,7 +832,7 @@ def Psi (lam : L → ZMod 2) (hlam1 : lam 1 = 0) :
       abel_nf
       simp [CharTwo.two_eq_zero]
 
-@[simp] private theorem Psi_fib (lam : L → ZMod 2) (hlam1 : lam 1 = 0)
+@[simp] theorem Psi_fib (lam : L → ZMod 2) (hlam1 : lam 1 = 0)
     (p : CentExt (coboundaryCocycle lam hlam1)) : (Psi lam hlam1 p).fib = p.fib + lam p.base := rfl
 
 /-- `Ψ_λ` carries the lifted marking of the coboundary extension onto the `λ`-shifted split

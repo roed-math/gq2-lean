@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Demushkin
-import GQ2.Dyadic.Count.H2SylowPreimageDevissage
+module
+
+public import GQ2.Demushkin
+public import GQ2.Dyadic.Count.H2SylowPreimageDevissage
+
+@[expose] public section
 
 /-!
 # Scalar Demushkin data does not imply coefficient CD-2
@@ -27,13 +31,13 @@ namespace GQ2.ContCoh
 
 noncomputable section
 
-private abbrev CTwo := DihedralGroup 1
-private structure CTwoRegular where
+abbrev CTwo := DihedralGroup 1
+structure CTwoRegular where
   left : ZMod 2
   right : ZMod 2
 deriving DecidableEq, Fintype
 
-@[reducible] private def cTwoRegularEquiv : CTwoRegular ≃ ZMod 2 × ZMod 2 where
+@[reducible] def cTwoRegularEquiv : CTwoRegular ≃ ZMod 2 × ZMod 2 where
   toFun v := (v.left, v.right)
   invFun v := ⟨v.1, v.2⟩
   left_inv _ := rfl
@@ -48,11 +52,11 @@ local instance : AddCommGroup CTwoRegular :=
   Equiv.addCommGroup cTwoRegularEquiv
 local instance : Finite CTwoRegular := by infer_instance
 
-@[simp] private theorem cTwoRegular_zero_left : (0 : CTwoRegular).left = 0 := rfl
-@[simp] private theorem cTwoRegular_zero_right : (0 : CTwoRegular).right = 0 := rfl
-@[simp] private theorem cTwoRegular_add_left (v w : CTwoRegular) :
+@[simp] theorem cTwoRegular_zero_left : (0 : CTwoRegular).left = 0 := rfl
+@[simp] theorem cTwoRegular_zero_right : (0 : CTwoRegular).right = 0 := rfl
+@[simp] theorem cTwoRegular_add_left (v w : CTwoRegular) :
     (v + w).left = v.left + w.left := rfl
-@[simp] private theorem cTwoRegular_add_right (v w : CTwoRegular) :
+@[simp] theorem cTwoRegular_add_right (v w : CTwoRegular) :
     (v + w).right = v.right + w.right := rfl
 
 local instance : TopologicalSpace CTwoRegular := ⊥
@@ -60,7 +64,7 @@ local instance : DiscreteTopology CTwoRegular := ⟨rfl⟩
 local instance : IsTopologicalAddGroup CTwoRegular := by infer_instance
 
 /-- The regular two-dimensional mod-two representation of `C₂`. -/
-@[reducible] private def cTwoRegularSmul : SMul CTwo CTwoRegular :=
+@[reducible] def cTwoRegularSmul : SMul CTwo CTwoRegular :=
   ⟨fun g v ↦ if g = 1 then v else ⟨v.right, v.left⟩⟩
 
 local instance instCTwoRegularAction : DistribMulAction CTwo CTwoRegular where

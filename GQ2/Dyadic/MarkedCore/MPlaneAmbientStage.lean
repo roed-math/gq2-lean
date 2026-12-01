@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.MBasisRowRefinement
-import GQ2.Dyadic.MarkedCore.MFullFrameStages
-import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
+module
+
+public import GQ2.Dyadic.MarkedCore.MBasisRowRefinement
+public import GQ2.Dyadic.MarkedCore.MFullFrameStages
+public import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
+
+@[expose] public section
 
 /-!
 # Unrestricted actual free-M stages in arbitrary rank

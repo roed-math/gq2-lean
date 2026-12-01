@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandleMixedPairing
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandleMixedPairing
+
+@[expose] public section
 
 namespace GQ2.Dyadic
 
@@ -126,10 +130,10 @@ theorem headHandleHyperbolicNielsen_backward_of_ne (j : Fin h)
 def pairUSlot (j : Fin h) (v : A) : Fin h × Fin 2 → A :=
   Function.update 0 (j, 0) v
 
-@[simp] private theorem pairUSlot_self (j : Fin h) (v : A) :
+@[simp] theorem pairUSlot_self (j : Fin h) (v : A) :
     pairUSlot j v (j, 0) = v := by simp [pairUSlot]
 
-@[simp] private theorem pairUSlot_one (j k : Fin h) (v : A) :
+@[simp] theorem pairUSlot_one (j k : Fin h) (v : A) :
     pairUSlot j v (k, 1) = 0 := by simp [pairUSlot]
 
 def hyperXU (t : Marking (2 + 2 * h) C) (j : Fin h) (v : A) :=

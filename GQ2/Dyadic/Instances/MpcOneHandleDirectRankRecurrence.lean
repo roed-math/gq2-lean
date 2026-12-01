@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectSelectable
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectSelectable
+
+@[expose] public section
 
 /-!
 # The exact direct one-handle rank recurrence
@@ -36,7 +40,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectRowCoefficients
 open GQ2.Dyadic.Instances.MpcOneHandleDirectSelectable
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 theorem nonempty_directCorrection_of_mem_succ
     {m : Fin (coreRank 1) → H} {k : ℕ}

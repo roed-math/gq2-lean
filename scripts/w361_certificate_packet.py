@@ -219,7 +219,7 @@ def proof_probe(family):
     refs = references(family)
     if not all(re.fullmatch(r"GQ2(?:\.[A-Za-z0-9_]+)+", ref) for ref in refs):
         raise word.TemplateError("unsafe or malformed declaration name")
-    lines = ["import " + module for module in IMPORTS]
+    lines = ["module", ""] + ["public import " + module for module in IMPORTS] + ["public import Lean"]
     lines += ["", "open Lean", "", "private def packetPins : List Name := ["]
     lines += [("  " if i == 0 else "  , ") + "``" + ref for i, ref in enumerate(refs)]
     lines += ["  ]", "", "run_cmd do", "  let env ← getEnv",

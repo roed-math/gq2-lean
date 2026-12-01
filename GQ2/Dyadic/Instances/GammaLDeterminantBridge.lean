@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLAnalyticLeaves
-import GQ2.Dyadic.Instances.LRamifiedHessian
-import GQ2.Dyadic.GaussZ.FinalDK
+module
+
+public import GQ2.Dyadic.Instances.GammaLAnalyticLeaves
+public import GQ2.Dyadic.Instances.LRamifiedHessian
+public import GQ2.Dyadic.GaussZ.FinalDK
+
+@[expose] public section
 
 /-!
 # The exact word-phase seam for the L determinant residue

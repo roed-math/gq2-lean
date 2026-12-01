@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageRealizationBypass
-import GQ2.Dyadic.Instances.KExactLiftingGalK
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageRealizationBypass
+public import GQ2.Dyadic.Instances.KExactLiftingGalK
+
+@[expose] public section
 
 /-!
 # P5 — the marking audit: exactly which handle rows the L-row pro-2 block consumes

@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectImageRank
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectImageRank
+
+@[expose] public section
 
 /-!
 # Finrank of the direct one-handle transpose
@@ -34,15 +38,15 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectImageRank
 open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
-private abbrev DirectSource (k : ℕ) :=
+abbrev DirectSource (k : ℕ) :=
   Additive (oneHandleDirectLambdaImage (k - 1) (k + 1))
 
-private abbrev DirectNeutralSource (k : ℕ) :=
+abbrev DirectNeutralSource (k : ℕ) :=
   Additive (oneHandleDirectNeutralLambdaImage (k - 1) (k + 1))
 
-private abbrev DirectTransposeTarget (k : ℕ) :=
+abbrev DirectTransposeTarget (k : ℕ) :=
   (DirectSource k →+ ZMod 2) ×
     (DirectSource k →+ ZMod 2) ×
       (DirectNeutralSource k →+ ZMod 2) × (DirectSource k →+ ZMod 2)
@@ -50,7 +54,7 @@ private abbrev DirectTransposeTarget (k : ℕ) :=
 private theorem zmodTwo_add_self (x : ZMod 2) : x + x = 0 := by
   rw [← two_smul (R := ZMod 2), show (2 : ZMod 2) = 0 by decide, zero_smul]
 
-private theorem directTransposeTarget_add_self {k : ℕ}
+theorem directTransposeTarget_add_self {k : ℕ}
     (v : DirectTransposeTarget k) : v + v = 0 := by
   apply Prod.ext
   · ext x
@@ -64,7 +68,7 @@ private theorem directTransposeTarget_add_self {k : ℕ}
       · ext x
         exact zmodTwo_add_self _
 
-private theorem augmentedTransposeTarget_add_self {k : ℕ}
+theorem augmentedTransposeTarget_add_self {k : ℕ}
     (v : DirectTransposeTarget k × ZMod 2) : v + v = 0 := by
   apply Prod.ext
   · exact directTransposeTarget_add_self v.1

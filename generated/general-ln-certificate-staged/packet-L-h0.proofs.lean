@@ -1,16 +1,19 @@
-import GQ2.Dyadic.Word.GeneralTemplateLN
-import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
-import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
-import GQ2.Dyadic.Words.L
-import GQ2.Dyadic.Certificates.LFox
-import GQ2.Dyadic.Certificates.LJacobian
-import GQ2.Dyadic.Certificates.L
-import GQ2.Dyadic.Instances.GammaLReconstruction
-import GQ2.Dyadic.Instances.GammaLAnalyticLeaves
-import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
-import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
-import GQ2.Dyadic.Instances.LHessianCertificates
-import GQ2.Dyadic.Instances.LBoundaryHessianCertificates
+module
+
+public import GQ2.Dyadic.Word.GeneralTemplateLN
+public import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
+public import GQ2.Dyadic.Words.L
+public import GQ2.Dyadic.Certificates.LFox
+public import GQ2.Dyadic.Certificates.LJacobian
+public import GQ2.Dyadic.Certificates.L
+public import GQ2.Dyadic.Instances.GammaLReconstruction
+public import GQ2.Dyadic.Instances.GammaLAnalyticLeaves
+public import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
+public import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
+public import GQ2.Dyadic.Instances.LHessianCertificates
+public import GQ2.Dyadic.Instances.LBoundaryHessianCertificates
+public import Lean
 
 open Lean
 

@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.NpcPhaseAdditiveHead
-import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
-import GQ2.Dyadic.Instances.NpcUnramifiedDiagonal
+module
+
+public import GQ2.Dyadic.Instances.NpcPhaseAdditiveHead
+public import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
+public import GQ2.Dyadic.Instances.NpcUnramifiedDiagonal
+
+@[expose] public section
 
 /-!
 # Original Hessian records for the actual full-offset Npc source phase

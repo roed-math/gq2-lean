@@ -1,8 +1,12 @@
-import GQ2.Dyadic.MarkedCore.NPlaneFullRelativeRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
-import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
-import GQ2.Dyadic.MarkedCore.ClearWide
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneFullRelativeRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneAmbientStage
+public import GQ2.Dyadic.MarkedCore.FreeProTwoBasisCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+public import GQ2.Dyadic.MarkedCore.ClearWide
+
+@[expose] public section
 
 /-!
 # Strong N-plane scaling in arbitrary rank

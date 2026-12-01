@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLNuAdaptedFrame
-import GQ2.Dyadic.Instances.GammaLOddDegreeJointClearing
-import GQ2.Dyadic.SqCore.JointClearing
-import GQ2.Dyadic.SqCore.PivotClimb
+module
+
+public import GQ2.Dyadic.Instances.GammaLNuAdaptedFrame
+public import GQ2.Dyadic.Instances.GammaLOddDegreeJointClearing
+public import GQ2.Dyadic.SqCore.JointClearing
+public import GQ2.Dyadic.SqCore.PivotClimb
+
+@[expose] public section
 
 /-!
 # The odd-degree row over the **model-side oriented** clearing statement

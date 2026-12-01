@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivative
-import GQ2.Roe.Labute.StageLemma.CrossedDerivation
-import GQ2.Roe.Labute.GradedLie.SpanIdentities
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredDerivative
+public import GQ2.Roe.Labute.StageLemma.CrossedDerivation
+public import GQ2.Roe.Labute.GradedLie.SpanIdentities
+
+@[expose] public section
 
 /-!
 # Multiplicativity of the actual filtered N derivative

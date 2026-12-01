@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.KeystoneDelta.AtomCalculus
-import GQ2.KeystoneDelta.ThetaExtraction
-import GQ2.KeystoneDelta.AffineAssembly
-import GQ2.KeystoneDelta.Keystone
+module
+
+public import GQ2.KeystoneDelta.AtomCalculus
+public import GQ2.KeystoneDelta.ThetaExtraction
+public import GQ2.KeystoneDelta.AffineAssembly
+public import GQ2.KeystoneDelta.Keystone
+
+@[expose] public section
 
 /-!
 # The semidirect atom calculus and the `ω_χ`-decomposition

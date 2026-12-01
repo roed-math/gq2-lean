@@ -431,7 +431,7 @@ from it; `TotallyDisconnectedSpace` found. `[Invertible (2 : ↥k)]` and `[Inver
   `Cup.Product`) in a `module` file: Lake v4.35.0 has the cross-package `import all` check commented out
   (`~/.elan/toolchains/leanprover--lean4---v4.35.0/src/lean/lake/Lake/Build/Module.lean:431`; TauCeti sets no `allowImportAll`), and then `H1`, `H2`, `AddEquiv.refl`, `res1 = explicitRes1`,
   `res2 = explicitRes2`, `cup11 = explicitCup11` are `rfl` (`tauceti-t2-evidence/cohom/evidence/a2_importall.lean`) — fragile, depends on Tau Ceti internals;
-  (c) a non-`module` file: everything incl. instances is `rfl` (`tauceti-t2-evidence/cohom/evidence/a2_nonmodule.lean`), but violates the board's module rule.
+  (c) a non-`module` file: everything incl. instances is `rfl` (`tauceti-t2-evidence/cohom/evidence/a2_nonmodule.lean.txt`), but violates the board's module rule.
 - `explicitH{1,2}AddEquivContinuousCohomology` land in `continuousCohomology i (ofDiscreteModule ℤ G M)` (ℤ scalars), not in
   `continuousCohomology i A` for a `GalRep`; for `A : TopRep k G` use `TopRep.explicitH{1,2}AddEquivContinuousCohomologyOfDiscrete A`
   and in degree 0 `explicitH0IsoContinuousCohomology … ≪≫ ofDiscreteModuleRestrictScalarsIntEquiv A 0`. `G` and `M` must share a
@@ -473,7 +473,7 @@ elaborates with `lake env lean`, `#print axioms` = `propext, Classical.choice, Q
 `GQ2/TauCeti/Smoke.lean` (117 `#check`s, output in the `#check` output of `Smoke.lean`), `tauceti-t2-evidence/prop/proto_p1.lean` (kernel, `maxProPQuotient`, `Delta`,
 `zpowZtwo = padicPow`, generic pro-p presentation equivalence, `GQ2.D0 ≃ₜ* demushkinD0`),
 `tauceti-t2-evidence/prop/proto_zhat.lean` (`Zhat ≃ₜ* zHat.{0}`, `zhatProjTwo = component 2`), `tauceti-t2-evidence/prop/proto_absgal.lean`,
-`tauceti-t2-evidence/prop/defeq_nonmodule.lean`, `tauceti-t2-evidence/prop/defeq_importall.lean`, `tauceti-t2-evidence/prop/defeq_module_FAILS.lean` (the failing `rfl`s, kept on purpose).
+`tauceti-t2-evidence/prop/defeq_nonmodule.lean.txt`, `tauceti-t2-evidence/prop/defeq_importall.lean`, `tauceti-t2-evidence/prop/defeq_module_FAILS.lean` (the failing `rfl`s, kept on purpose).
 
 ### gq2 side
 No `LiteratureInputs` field; the dictionary objects (all `@[expose]`, all `module` files):
@@ -601,7 +601,7 @@ succeeds in a `module` file (in `GQ2/TauCeti/Smoke.lean`), because Tau Ceti's is
 The generators are **not** `rfl` from a `module` file:
 - `GQ2.FreeProfiniteGroup.of x = TauCeti.freeProfiniteGroup.of x := rfl` fails with "not unfolded … `TauCeti.freeProfiniteGroup.of` not exposed".
 - The propositional proof `rw [← TauCeti.freeProfiniteGroup.fromFreeGroup_of, TauCeti.freeProfiniteGroup.coe_fromFreeGroup]; rfl` succeeds.
-- In a non-`module` file (`tauceti-t2-evidence/prop/defeq_nonmodule.lean`) the `of` equation is `rfl`. So are `(GQ2.Delta : Type) = TauCeti.freeProP 2 (Fin 2)` and `GQ2.deltaP = TauCeti.freeProP.of 0`.
+- In a non-`module` file (`tauceti-t2-evidence/prop/defeq_nonmodule.lean.txt`) the `of` equation is `rfl`. So are `(GQ2.Delta : Type) = TauCeti.freeProP 2 (Fin 2)` and `GQ2.deltaP = TauCeti.freeProP.of 0`.
 
 **(2) Do the two `proPKernel`s agree?** The definitions are textually identical (`⨅ U : {U : OpenNormalSubgroup G // IsPGroup p (G ⧸ U.toSubgroup)}, U.1.toSubgroup`,
 `GQ2/MaxProP.lean:132` vs `Profinite/MaximalProP.lean:97`), so they are definitionally equal. But

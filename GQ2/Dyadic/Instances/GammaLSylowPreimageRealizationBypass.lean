@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkedFrame
-import GQ2.Dyadic.Instances.Cores
-import GQ2.Dyadic.SqCore.ChiFreeClearing
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkedFrame
+public import GQ2.Dyadic.Instances.Cores
+public import GQ2.Dyadic.SqCore.ChiFreeClearing
+
+@[expose] public section
 
 /-!
 # P4 — the realization bypass: the `L_sq` pro-2 block without the certificate

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrameDeep
-import GQ2.Dyadic.Instances.StageAbstractionEvenDigit
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrameDeep
+public import GQ2.Dyadic.Instances.StageAbstractionEvenDigit
+
+@[expose] public section
 
 /-!
 # W54-COMPOSE: the composed even endpoints, and the honest input list of the even route

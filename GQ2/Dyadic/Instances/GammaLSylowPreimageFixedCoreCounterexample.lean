@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageSchreier
-import GQ2.Dyadic.LocalGauss.Q0
-import GQ2.Dyadic.MaxProTwoCohomology
-import GQ2.Dyadic.SqCore.Rank3
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageSchreier
+public import GQ2.Dyadic.LocalGauss.Q0
+public import GQ2.Dyadic.MaxProTwoCohomology
+public import GQ2.Dyadic.SqCore.Rank3
+
+@[expose] public section
 
 /-!
 # The fixed-core obstruction at the Q2 row

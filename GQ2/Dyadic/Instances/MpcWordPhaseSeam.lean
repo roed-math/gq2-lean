@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.WordPhaseSeam
-import GQ2.Dyadic.Instances.MpcPairings
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseSeam
+public import GQ2.Dyadic.Instances.MpcPairings
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcWordPhaseSeam
 

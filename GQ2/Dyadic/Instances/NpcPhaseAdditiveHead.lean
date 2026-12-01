@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.NpcPhaseAdditiveNormal
+module
+
+public import GQ2.Dyadic.Instances.NpcPhaseAdditiveNormal
+
+@[expose] public section
 
 /-!
 # Additive coordinates at actual procyclic-N projected heads

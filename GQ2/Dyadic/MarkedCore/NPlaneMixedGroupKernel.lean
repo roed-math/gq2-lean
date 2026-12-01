@@ -1,5 +1,9 @@
-import GQ2.Roe.Labute.MixedPowerCongruence
-import GQ2.Dyadic.SqCore.GradedGammaThreeFour
+module
+
+public import GQ2.Roe.Labute.MixedPowerCongruence
+public import GQ2.Dyadic.SqCore.GradedGammaThreeFour
+
+@[expose] public section
 
 /-!
 # A relative mixed correction in actual two-central quotients

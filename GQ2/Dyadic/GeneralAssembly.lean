@@ -3,16 +3,20 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.Instances.EvenParityModel
-import GQ2.Dyadic.Instances.CandidateEquivGalKRN
-import GQ2.Dyadic.Instances.GammaLSylowPreimageRealizationBypass
-import GQ2.Dyadic.Instances.KExactLiftingGalK
-import GQ2.Dyadic.LabuteInterface
-import GQ2.Dyadic.Main
-import GQ2.Dyadic.OrientationCorrection
-import GQ2.Dyadic.SqCore.DsqDemushkin
-import GQ2.Dyadic.SqCore.PivotSeedD0
-import GQ2.DyadicNielsen
+module
+
+public import GQ2.Dyadic.Instances.EvenParityModel
+public import GQ2.Dyadic.Instances.CandidateEquivGalKRN
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageRealizationBypass
+public import GQ2.Dyadic.Instances.KExactLiftingGalK
+public import GQ2.Dyadic.LabuteInterface
+public import GQ2.Dyadic.Main
+public import GQ2.Dyadic.OrientationCorrection
+public import GQ2.Dyadic.SqCore.DsqDemushkin
+public import GQ2.Dyadic.SqCore.PivotSeedD0
+public import GQ2.DyadicNielsen
+
+@[expose] public section
 
 /-!
 # The general-degree assembly statement  (dyadic campaign, lane W75-STATE)

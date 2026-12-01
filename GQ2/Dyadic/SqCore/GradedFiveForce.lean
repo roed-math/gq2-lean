@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import Mathlib.GroupTheory.Commutator.Basic
-import GQ2.Dyadic.SqCore.GradedFive
-import GQ2.Dyadic.SqCore.GradedFiveDefect
-import GQ2.Dyadic.SqCore.GradedSigmaFive
+module
+
+public import Mathlib.GroupTheory.Commutator.Basic
+public import GQ2.Dyadic.SqCore.GradedFive
+public import GQ2.Dyadic.SqCore.GradedFiveDefect
+public import GQ2.Dyadic.SqCore.GradedSigmaFive
+
+@[expose] public section
 
 /-!
 # W59-FORCE5: the sigma dressing `a0 = a1` excluded at class five

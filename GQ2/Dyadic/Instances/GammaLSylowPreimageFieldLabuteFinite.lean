@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+
+@[expose] public section
 
 /-!
 # Finite-level assembly for the variable-rank square Labute presentation
@@ -30,20 +34,20 @@ local notation "ℚ̄₂" => AlgebraicClosure ℚ_[2]
 
 variable {h : ℕ}
 
-@[simp] private theorem projMap_quotientMk
+@[simp] theorem projMap_quotientMk
     {G : Type} [Group G] [TopologicalSpace G]
     {U U' : Subgroup G} [U.Normal] [U'.Normal]
     [DiscreteTopology (G ⧸ U)] (hle : U ≤ U') (x : G) :
     projMap hle (QuotientGroup.mk x) = QuotientGroup.mk x :=
   rfl
 
-@[simp] private theorem projMap_self
+@[simp] theorem projMap_self
     {G : Type} [Group G] [TopologicalSpace G]
     {U : Subgroup G} [U.Normal] [DiscreteTopology (G ⧸ U)] (hle : U ≤ U) :
     projMap hle = ContinuousMonoidHom.id (G ⧸ U) := by
   exact ContinuousMonoidHom.ext fun y ↦ QuotientGroup.induction_on y fun _ ↦ rfl
 
-@[simp] private theorem projMap_comp_apply
+@[simp] theorem projMap_comp_apply
     {G : Type} [Group G] [TopologicalSpace G]
     {U U' U'' : Subgroup G} [U.Normal] [U'.Normal] [U''.Normal]
     [DiscreteTopology (G ⧸ U)] [DiscreteTopology (G ⧸ U')]

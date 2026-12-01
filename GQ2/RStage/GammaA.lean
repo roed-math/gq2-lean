@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.RStage.Local
-import GQ2.WordCohBridge
-import GQ2.HalfTorsorGammaA
-import GQ2.FinitelyGenerated
-import GQ2.LocalLiftingDuality
+module
+
+public import GQ2.RStage.Local
+public import GQ2.WordCohBridge
+public import GQ2.HalfTorsorGammaA
+public import GQ2.FinitelyGenerated
+public import GQ2.LocalLiftingDuality
+
+@[expose] public section
 
 /-!
 # The (136) R-stage for `Γ = Γ_A`
@@ -281,7 +285,7 @@ noncomputable def wTrace (t : Marking C) (ht : t.TameRel) (hw : t.WildRel)
     rw [hlam, mixedB_zero_right] at h58
     exact h58.symm)
 
-@[simp] private theorem wTrace_mk (t : Marking C) (ht : t.TameRel) (hw : t.WildRel)
+@[simp] theorem wTrace_mk (t : Marking C) (ht : t.TameRel) (hw : t.WildRel)
     (lam : ElemDual A) (hlam : (d0 (A := ElemDual A) t) lam = 0) (v : A × A) :
     wTrace t ht hw lam hlam (QuotientAddGroup.mk v) = lam (v.1 + v.2) := rfl
 
@@ -448,10 +452,10 @@ variable {Y' : Type*} [Group Y'] {t : Marking Y'} {r0 r1 r2 r3 : Y'}
 def corrMark (t : Marking Y') (r0 r1 r2 r3 : Y') : Marking Y' :=
   ⟨r0 * t.σ, r1 * t.τ, r2 * t.x₀, r3 * t.x₁⟩
 
-@[simp] private lemma corrMark_σ : (corrMark t r0 r1 r2 r3).σ = r0 * t.σ := rfl
-@[simp] private lemma corrMark_τ : (corrMark t r0 r1 r2 r3).τ = r1 * t.τ := rfl
-@[simp] private lemma corrMark_x₀ : (corrMark t r0 r1 r2 r3).x₀ = r2 * t.x₀ := rfl
-@[simp] private lemma corrMark_x₁ : (corrMark t r0 r1 r2 r3).x₁ = r3 * t.x₁ := rfl
+@[simp] lemma corrMark_σ : (corrMark t r0 r1 r2 r3).σ = r0 * t.σ := rfl
+@[simp] lemma corrMark_τ : (corrMark t r0 r1 r2 r3).τ = r1 * t.τ := rfl
+@[simp] lemma corrMark_x₀ : (corrMark t r0 r1 r2 r3).x₀ = r2 * t.x₀ := rfl
+@[simp] lemma corrMark_x₁ : (corrMark t r0 r1 r2 r3).x₁ = r3 * t.x₁ := rfl
 
 /-- A product of central involutions is a central involution. -/
 private lemma central_mul_comm {a b : Y'} (ha : ∀ z : Y', Commute a z)

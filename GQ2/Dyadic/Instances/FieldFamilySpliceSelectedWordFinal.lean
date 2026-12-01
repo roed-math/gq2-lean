@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWord
-import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilySpliceSelectedWord
+public import GQ2.Dyadic.Instances.FieldFamilySpliceMarkedCanonical
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # Fully marked field equivalence with the exact selected source constructor
@@ -116,22 +120,22 @@ theorem nonempty_selectedWordMarkedFieldData_fieldSelectionFromRange
 end FieldInputs
 
 section Canonical
-private instance compact_abs : CompactSpace AbsGalQ2 := by
+instance compact_abs : CompactSpace AbsGalQ2 := by
   change CompactSpace (ℚ̄₂ ≃ₐ[ℚ_[2]] ℚ̄₂)
   infer_instance
-private instance td_abs : TotallyDisconnectedSpace AbsGalQ2 := by
+instance td_abs : TotallyDisconnectedSpace AbsGalQ2 := by
   change TotallyDisconnectedSpace (ℚ̄₂ ≃ₐ[ℚ_[2]] ℚ̄₂)
   infer_instance
-private instance t2_abs : T2Space AbsGalQ2 := by
+instance t2_abs : T2Space AbsGalQ2 := by
   change T2Space (ℚ̄₂ ≃ₐ[ℚ_[2]] ℚ̄₂)
   infer_instance
 
 variable {K : IntermediateField ℚ_[2] ℚ̄₂} [FiniteDimensional ℚ_[2] K]
-private instance compact_galK : CompactSpace (GalK K) :=
+instance compact_galK : CompactSpace (GalK K) :=
   isCompact_iff_compactSpace.mp
     (Subgroup.isClosed_of_isOpen _ (isOpen_fixingSubgroup K)).isCompact
-private instance t2_galK : T2Space (GalK K) := inferInstanceAs (T2Space ↥(K.fixingSubgroup))
-private instance td_galK : TotallyDisconnectedSpace (GalK K) :=
+instance t2_galK : T2Space (GalK K) := inferInstanceAs (T2Space ↥(K.fixingSubgroup))
+instance td_galK : TotallyDisconnectedSpace (GalK K) :=
   inferInstanceAs (TotallyDisconnectedSpace ↥(K.fixingSubgroup))
 
 /-- Bare finite-field endpoint retaining the exact selected word/core/marking profile,

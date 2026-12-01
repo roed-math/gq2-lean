@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.IotaGammaA
+module
+
+public import GQ2.IotaGammaA
+
+@[expose] public section
 
 /-!
 # `Q⁰` over `Γ_A` as a relator value in the `κ⁰`-extension
@@ -168,7 +172,7 @@ noncomputable def graphSdHom (c : VCocycle DD ρM) : Γ →* Sd DD.C0 DD.Vmod wh
   map_mul' γ δ := Prod.ext (c.crossed γ δ) (map_mul (rho0 DD ρM) γ δ)
 
 omit [DiscreteTopology Bg] in
-@[simp] private theorem graphSdHom_apply (c : VCocycle DD ρM) (γ : Γ) :
+@[simp] theorem graphSdHom_apply (c : VCocycle DD ρM) (γ : Γ) :
     graphSdHom c γ = (c.c γ, rho0 DD ρM γ) := rfl
 
 omit [DiscreteTopology Bg] in

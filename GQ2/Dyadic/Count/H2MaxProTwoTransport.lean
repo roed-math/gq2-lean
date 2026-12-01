@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H2SylowPreimageDevissage
-import GQ2.FrattiniCriterion
-import GQ2.MaxProPCohomology
+module
+
+public import GQ2.Dyadic.Count.H2SylowPreimageDevissage
+public import GQ2.FrattiniCriterion
+public import GQ2.MaxProPCohomology
+
+@[expose] public section
 
 /-!
 # The maximal pro-2 route for the Sylow-preimage H² tail

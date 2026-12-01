@@ -3,14 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Phase140.Assembly
-import GQ2.WordCohBridge
-import GQ2.DualityAssembly
-import GQ2.FinitelyGenerated
-import GQ2.HalfTorsorGammaA
-import GQ2.RStage.GammaA
-import GQ2.Half139Local
-import GQ2.CardH2GammaA
+module
+
+public import GQ2.Phase140.Assembly
+public import GQ2.WordCohBridge
+public import GQ2.DualityAssembly
+public import GQ2.FinitelyGenerated
+public import GQ2.HalfTorsorGammaA
+public import GQ2.RStage.GammaA
+public import GQ2.Half139Local
+public import GQ2.CardH2GammaA
+
+@[expose] public section
 
 /-!
 # Foundations for the `Γ_A` phase-140 residues
@@ -202,16 +206,16 @@ def charKerSub (χ : ↥(TCharC D)) : Subgroup ↥D.T where
 def charKer (χ : ↥(TCharC D)) : Subgroup Bg := (charKerSub χ).map D.T.subtype
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem charKer_le (χ : ↥(TCharC D)) : charKer χ ≤ D.T :=
+theorem charKer_le (χ : ↥(TCharC D)) : charKer χ ≤ D.T :=
   Subgroup.map_subtype_le _
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem mem_charKer_iff (χ : ↥(TCharC D)) (t : ↥D.T) :
+theorem mem_charKer_iff (χ : ↥(TCharC D)) (t : ↥D.T) :
     (t : Bg) ∈ charKer χ ↔ χ.1 t = 0 :=
   Subgroup.mem_map_iff_mem Subtype.coe_injective
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem charKer_normal (χ : ↥(TCharC D)) : (charKer χ).Normal := by
+theorem charKer_normal (χ : ↥(TCharC D)) : (charKer χ).Normal := by
   constructor
   intro n hn g
   obtain ⟨t, ht, rfl⟩ := Subgroup.mem_map.mp hn
@@ -221,7 +225,7 @@ private theorem charKer_normal (χ : ↥(TCharC D)) : (charKer χ).Normal := by
   rwa [TCharC.conj_invariant χ g t]
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem exists_val_one (χ : ↥(TCharC D)) (hχ : χ ≠ 0) : ∃ t : ↥D.T, χ.1 t = 1 := by
+theorem exists_val_one (χ : ↥(TCharC D)) (hχ : χ ≠ 0) : ∃ t : ↥D.T, χ.1 t = 1 := by
   by_contra! hall
   exact hχ (Subtype.ext (funext fun t => (ZMod.eq_zero_or_eq_one _).resolve_right (hall t)))
 
@@ -230,7 +234,7 @@ noncomputable def charWitness (χ : ↥(TCharC D)) (hχ : χ ≠ 0) : ↥D.T :=
   (exists_val_one χ hχ).choose
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem charWitness_spec (χ : ↥(TCharC D)) (hχ : χ ≠ 0) : χ.1 (charWitness χ hχ) = 1 :=
+theorem charWitness_spec (χ : ↥(TCharC D)) (hχ : χ ≠ 0) : χ.1 (charWitness χ hχ) = 1 :=
   (exists_val_one χ hχ).choose_spec
 
 /-- **The `χ`-cover** `B ⧸ ker χ ↠ B ⧸ T`: a central double cover with kernel

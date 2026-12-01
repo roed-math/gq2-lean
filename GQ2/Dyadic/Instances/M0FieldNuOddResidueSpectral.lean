@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
 
-import GQ2.Dyadic.Instances.M0FieldNuOddResidue
-import GQ2.Dyadic.RamificationInertiaBridge
+module
+
+public import GQ2.Dyadic.Instances.M0FieldNuOddResidue
+public import GQ2.Dyadic.RamificationInertiaBridge
+
+@[expose] public section
 
 /-!
 # The unramified square class in odd residue degree

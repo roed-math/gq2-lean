@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NFrameExists
-import GQ2.Dyadic.Instances.EvenModelDemushkin
-import GQ2.Dyadic.Instances.DNAutomorphismCup
+module
+
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+public import GQ2.Dyadic.Instances.EvenModelDemushkin
+public import GQ2.Dyadic.Instances.DNAutomorphismCup
+
+@[expose] public section
 
 /-!
 The actual N automorphism cup form recovers the torsion coordinates omitted by

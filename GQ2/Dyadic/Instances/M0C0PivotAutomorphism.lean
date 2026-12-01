@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.M0C0PivotAudit
-import GQ2.Dyadic.Instances.EvenModelCupForm
-import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
-import GQ2.Dyadic.MarkedCore.MFrameExists
-import GQ2.Dyadic.MarkedCore.MFrameApi
+module
+
+public import GQ2.Dyadic.Instances.M0C0PivotAudit
+public import GQ2.Dyadic.Instances.EvenModelCupForm
+public import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
+public import GQ2.Dyadic.MarkedCore.MFrameExists
+public import GQ2.Dyadic.MarkedCore.MFrameApi
+
+@[expose] public section
 
 /-!
 # The compact-M C0 pivot is invariant under oriented automorphisms

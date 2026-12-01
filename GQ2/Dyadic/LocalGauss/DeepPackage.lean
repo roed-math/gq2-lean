@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.LocalGauss.PairingK
-import GQ2.Dyadic.Projectivity
-import GQ2.Dyadic.TameQuotientK
-import GQ2.AdmissibleCount
-import GQ2.DeepDualityK
-import GQ2.Shapiro.Extend
+module
+
+public import GQ2.Dyadic.LocalGauss.PairingK
+public import GQ2.Dyadic.Projectivity
+public import GQ2.Dyadic.TameQuotientK
+public import GQ2.AdmissibleCount
+public import GQ2.DeepDualityK
+public import GQ2.Shapiro.Extend
+
+@[expose] public section
 
 /-!
 # The deep-unit package over a general local source — the vanishing lane (LG4a)

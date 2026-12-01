@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
-import GQ2.Dyadic.SqCore.PivotUnitizer
+module
+
+public import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
+public import GQ2.Dyadic.SqCore.PivotUnitizer
+
+@[expose] public section
 
 /-!
 # The odd-degree row over the two one-parameter pivot subgroups

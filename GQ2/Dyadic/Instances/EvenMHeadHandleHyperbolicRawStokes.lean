@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawPairing
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawDetection
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicGeneralFox
-import GQ2.Dyadic.Instances.EvenHyperbolicCompletion
-import GQ2.Dyadic.Instances.StokesTranspose
-import GQ2.Dyadic.Instances.EvenMRamifiedPairing
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawPairing
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawDetection
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicGeneralFox
+public import GQ2.Dyadic.Instances.EvenHyperbolicCompletion
+public import GQ2.Dyadic.Instances.StokesTranspose
+public import GQ2.Dyadic.Instances.EvenMRamifiedPairing
+
+@[expose] public section
 
 /-!
 # Ramified Stokes duality for the raw hyperbolic source

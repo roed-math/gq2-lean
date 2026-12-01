@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.OrbitData
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.LinearCombination
+module
+
+public import GQ2.OrbitData
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # The involution-orbit datum is an equivariant factor set  (Lemma 6.2)

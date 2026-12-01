@@ -1,4 +1,8 @@
-import GQ2.Dyadic.Instances.MpcFixedCNeutralBracketObstruction
+module
+
+public import GQ2.Dyadic.Instances.MpcFixedCNeutralBracketObstruction
+
+@[expose] public section
 
 /-!
 # Balanced one-handle row lifts

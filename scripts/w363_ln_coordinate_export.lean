@@ -3,11 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.GammaLGraphNormalForm
-import GQ2.Dyadic.Instances.WordPhaseModel
-import GQ2.Dyadic.Instances.NpcUnramifiedComparison
-import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Instances.GammaLGraphNormalForm
+meta import GQ2.Dyadic.Instances.GammaLGraphNormalForm
+public import GQ2.Dyadic.Instances.WordPhaseModel
+meta import GQ2.Dyadic.Instances.WordPhaseModel
+public import GQ2.Dyadic.Instances.NpcUnramifiedComparison
+meta import GQ2.Dyadic.Instances.NpcUnramifiedComparison
+public import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
+meta import GQ2.Dyadic.Instances.NpcRamifiedComparisonBase
+public import GQ2.Dyadic.Word.Export
+meta import GQ2.Dyadic.Word.Export
 
 /-!
 # STAGED serializer for the L/N0/Npc change of variables (ledger item 8)
@@ -206,4 +213,4 @@ def exportMain (args : List String) : IO Unit := do
 
 end GQ2.Dyadic.W363LNCoordinate
 
-def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNCoordinate.exportMain args
+public def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNCoordinate.exportMain args

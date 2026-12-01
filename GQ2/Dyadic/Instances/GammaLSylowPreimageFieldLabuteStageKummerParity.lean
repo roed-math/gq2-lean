@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSquareNeutral
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageKummerCocycle
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSquareNeutral
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageKummerCocycle
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+
+@[expose] public section
 
 /-!
 # The twisted-cocycle parity supply for odd-degree fields

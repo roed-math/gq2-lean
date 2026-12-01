@@ -1,4 +1,6 @@
-import Lean
+module
+
+public import Lean
 open Lean
 
 def kindOf : ConstantInfo → String
@@ -8,7 +10,7 @@ def kindOf : ConstantInfo → String
 /-- usage: declclosure <module> <projectPrefix> <target>...
 Prints one line per project constant reached from the targets' types, following types and values
 of project constants transitively. -/
-unsafe def main (args : List String) : IO UInt32 := do
+public unsafe def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let mod := args[0]!.toName

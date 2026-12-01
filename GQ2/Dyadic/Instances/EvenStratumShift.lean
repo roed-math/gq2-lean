@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenStratumFrame
+module
+
+public import GQ2.Dyadic.Instances.EvenStratumFrame
+
+@[expose] public section
 
 /-!
 # W73-STRATUM: the `α = 1` shift refuted, the `α = 1` Gram repaired, depth zero read
@@ -423,17 +427,17 @@ theorem evenStratumGramOne_modelCoord (h : ℕ) (z z' : evenFrameModel h) :
 
 private abbrev evenStratumPlane : ℕ → Type := fun _ ↦ ZMod 2 × ZMod 2
 
-private theorem evenStratumCons_zero {h : ℕ} (a : ZMod 2 × ZMod 2)
+theorem evenStratumCons_zero {h : ℕ} (a : ZMod 2 × ZMod 2)
     (p : Fin (h + 1) → ZMod 2 × ZMod 2) :
     Fin.cons (α := fun _ : Fin (h + 2) ↦ ZMod 2 × ZMod 2) a p 0 = a :=
   Fin.cons_zero _ _
 
-private theorem evenStratumCons_succ {h : ℕ} (a : ZMod 2 × ZMod 2)
+theorem evenStratumCons_succ {h : ℕ} (a : ZMod 2 × ZMod 2)
     (p : Fin (h + 1) → ZMod 2 × ZMod 2) (j : Fin (h + 1)) :
     Fin.cons (α := fun _ : Fin (h + 2) ↦ ZMod 2 × ZMod 2) a p j.succ = p j :=
   Fin.cons_succ _ _ _
 
-private theorem evenStratumCons_self {h : ℕ} (r : Fin (h + 2) → ZMod 2 × ZMod 2) :
+theorem evenStratumCons_self {h : ℕ} (r : Fin (h + 2) → ZMod 2 × ZMod 2) :
     Fin.cons (α := fun _ : Fin (h + 2) ↦ ZMod 2 × ZMod 2) (r 0) (fun j ↦ r j.succ) = r := by
   funext i
   refine Fin.cases ?_ (fun j ↦ ?_) i

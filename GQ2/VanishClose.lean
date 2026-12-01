@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Shapiro.Deepness
-import GQ2.RegularIsometry
-import GQ2.OrbitDecomp
-import GQ2.DimAssembly
-import GQ2.Shapiro.Read
-import GQ2.InvolutionSplice
-import GQ2.AdmissibleCount
+module
+
+public import GQ2.Shapiro.Deepness
+public import GQ2.RegularIsometry
+public import GQ2.OrbitDecomp
+public import GQ2.DimAssembly
+public import GQ2.Shapiro.Read
+public import GQ2.InvolutionSplice
+public import GQ2.AdmissibleCount
+
+@[expose] public section
 
 /-!
 # Final assembly of `lemma_6_17_vanish` — wiring bricks

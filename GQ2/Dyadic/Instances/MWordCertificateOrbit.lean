@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MFieldStrictHandleNormalForm
-import GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
+module
+
+public import GQ2.Dyadic.Instances.MFieldStrictHandleNormalForm
+public import GQ2.Dyadic.Instances.MFieldCanonicalOrientationBoundary
+
+@[expose] public section
 
 /-!
 # Word certificates determine a marking orbit

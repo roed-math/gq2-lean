@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLGraphHessian
-import GQ2.Dyadic.Instances.LHeisenbergResolver
-import GQ2.Dyadic.Instances.LRamifiedStokes
-import GQ2.Dyadic.Instances.LEvenQStokes
+module
+
+public import GQ2.Dyadic.Instances.GammaLGraphHessian
+public import GQ2.Dyadic.Instances.LHeisenbergResolver
+public import GQ2.Dyadic.Instances.LRamifiedStokes
+public import GQ2.Dyadic.Instances.LEvenQStokes
+
+@[expose] public section
 
 /-!
 # Quotient normal coordinates for the improved L presentation

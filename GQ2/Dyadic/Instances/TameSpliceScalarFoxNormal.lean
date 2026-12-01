@@ -2,8 +2,12 @@
 Copyright (c) 2026. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceSupply
-import GQ2.Dyadic.Instances.MpcMobileSpliceSupply
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceSupply
+public import GQ2.Dyadic.Instances.MpcMobileSpliceSupply
+
+@[expose] public section
 
 /-!
 # Scalar Fox normal form for the actual tame-splice sources

@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.SqCore.UVFrames
+module
+
+public import GQ2.Dyadic.SqCore.UVFrames
+
+@[expose] public section
 
 /-!
 # W44 — ⚠ all three Eichler ansätze are **refuted**
@@ -152,19 +156,19 @@ must stay `≠ 1`, neither can happen at row `0`; both happen at row `1`, with `
 to `sr 0`. -/
 
 /-- `σ`'s value, and the pivot's: a reflection. -/
-private abbrev refS : DihedralGroup 4 := DihedralGroup.sr 0
+abbrev refS : DihedralGroup 4 := DihedralGroup.sr 0
 
 /-- The other reflection.  `[refQ, refS] = [refS, refQ] = r 2 ≠ 1`. -/
-private abbrev refQ : DihedralGroup 4 := DihedralGroup.sr 1
+abbrev refQ : DihedralGroup 4 := DihedralGroup.sr 1
 
 /-- `x₁`'s value: a rotation of order four, so `refY ^ 2 = r 2` is the same central element. -/
-private abbrev refY : DihedralGroup 4 := DihedralGroup.r 1
+abbrev refY : DihedralGroup 4 := DihedralGroup.r 1
 
 variable {h : ℕ} {j : Fin h} {a b : DihedralGroup 4}
 
 /-- **The refuting marking**: `σ ↦ refS`, `x₀ ↦ 1`, `x₁ ↦ refY`, `u_j ↦ a`, `v_j ↦ b`, and `1` on
 every other letter. -/
-private def refMark (h : ℕ) (j : Fin h) (a b : DihedralGroup 4) :
+def refMark (h : ℕ) (j : Fin h) (a b : DihedralGroup 4) :
     Fin (sqRank h) → DihedralGroup 4 :=
   fun i =>
     if (i : ℕ) = 0 then refS else
@@ -172,25 +176,25 @@ private def refMark (h : ℕ) (j : Fin h) (a b : DihedralGroup 4) :
     if (i : ℕ) = (sqHandleIdxU j : ℕ) then a else
     if (i : ℕ) = (sqHandleIdxV j : ℕ) then b else 1
 
-@[simp] private theorem refMark_zero : refMark h j a b 0 = refS := by
+@[simp] theorem refMark_zero : refMark h j a b 0 = refS := by
   simp only [refMark, sqVal_zero]
   norm_num
 
-@[simp] private theorem refMark_one : refMark h j a b 1 = 1 := by
+@[simp] theorem refMark_one : refMark h j a b 1 = 1 := by
   simp only [refMark, sqVal_one, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
 
-@[simp] private theorem refMark_two : refMark h j a b 2 = refY := by
+@[simp] theorem refMark_two : refMark h j a b 2 = refY := by
   simp only [refMark, sqVal_two]
   rw [if_neg (by omega)]
   norm_num
 
-@[simp] private theorem refMark_handleU : refMark h j a b (sqHandleIdxU j) = a := by
+@[simp] theorem refMark_handleU : refMark h j a b (sqHandleIdxU j) = a := by
   simp only [refMark, sqHandleIdxU_val]
   rw [if_neg (by omega), if_neg (by omega)]
   simp
 
-@[simp] private theorem refMark_handleV : refMark h j a b (sqHandleIdxV j) = b := by
+@[simp] theorem refMark_handleV : refMark h j a b (sqHandleIdxV j) = b := by
   simp only [refMark, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
   simp
@@ -219,16 +223,16 @@ private theorem commP_refMark_ne {j' : Fin h} (hne : j' ≠ j) :
   rw [refMark_handleU_ne hne, refMark_handleV_ne hne, commP_one_right]
 
 /-- **The refuting marking kills the relator**: `C ↦ r 2` and `[a, b] = r 2` cancel. -/
-private theorem sqRelWord_refMark (h : ℕ) (j : Fin h)
+theorem sqRelWord_refMark (h : ℕ) (j : Fin h)
     (hab : commP a b = DihedralGroup.r 2) : sqRelWord (refMark h j a b) = 1 := by
   rw [sqRelWord, handleWord_eq_single _ _ j fun i hi => commP_refMark_ne hi, refMark_zero,
     refMark_one, refMark_two, refMark_handleU, refMark_handleV, hab]
   decide
 
 /-- The two commutator facts the family is built on. -/
-private theorem commP_refQ_refS : commP refQ refS = DihedralGroup.r 2 := by decide
+theorem commP_refQ_refS : commP refQ refS = DihedralGroup.r 2 := by decide
 
-private theorem commP_refS_refQ : commP refS refQ = DihedralGroup.r 2 := by decide
+theorem commP_refS_refQ : commP refS refQ = DihedralGroup.r 2 := by decide
 
 /-- The refuting hom `D_sq h → D₄`. -/
 private noncomputable def refHom (h : ℕ) (j : Fin h) (a b : DihedralGroup 4)
@@ -719,51 +723,51 @@ theorem isProP_two_dihedral8 : IsProP 2 (DihedralGroup 8) :=
   isProP_of_isPGroup fun g => ⟨3, by revert g; decide⟩
 
 /-- `σ`'s value, and the pivot's: the rotation of order eight. -/
-private abbrev uvS : DihedralGroup 8 := DihedralGroup.r 1
+abbrev uvS : DihedralGroup 8 := DihedralGroup.r 1
 
 /-- `x₁`'s value. -/
-private abbrev uvY : DihedralGroup 8 := DihedralGroup.r 2
+abbrev uvY : DihedralGroup 8 := DihedralGroup.r 2
 
 /-- `u_j`'s value. -/
-private abbrev uvA : DihedralGroup 8 := DihedralGroup.sr 0
+abbrev uvA : DihedralGroup 8 := DihedralGroup.sr 0
 
 /-- `v_j`'s value.  `[uvA, uvB] = r 4 = sqWord uvS 1 uvY`, so the relator holds. -/
-private abbrev uvB : DihedralGroup 8 := DihedralGroup.sr 2
+abbrev uvB : DihedralGroup 8 := DihedralGroup.sr 2
 
 /-- ⭐ **The common image of the two cleared letters** at `nuSel h j 1 1` — an involution, and
 *not* the identity.  That is the whole difference from §3. -/
-private abbrev uvZ : DihedralGroup 8 := DihedralGroup.sr 1
+abbrev uvZ : DihedralGroup 8 := DihedralGroup.sr 1
 
 variable {h : ℕ} {j : Fin h}
 
 /-- **The `D₈` marking**: `σ ↦ uvS`, `x₀ ↦ 1`, `x₁ ↦ uvY`, `u_j ↦ uvA`, `v_j ↦ uvB`, and `1` on
 every other letter. -/
-private def uvMark (h : ℕ) (j : Fin h) : Fin (sqRank h) → DihedralGroup 8 :=
+def uvMark (h : ℕ) (j : Fin h) : Fin (sqRank h) → DihedralGroup 8 :=
   fun i =>
     if (i : ℕ) = 0 then uvS else
     if (i : ℕ) = 2 then uvY else
     if (i : ℕ) = (sqHandleIdxU j : ℕ) then uvA else
     if (i : ℕ) = (sqHandleIdxV j : ℕ) then uvB else 1
 
-@[simp] private theorem uvMark_zero : uvMark h j 0 = uvS := by
+@[simp] theorem uvMark_zero : uvMark h j 0 = uvS := by
   simp only [uvMark, sqVal_zero]
   norm_num
 
-@[simp] private theorem uvMark_one : uvMark h j 1 = 1 := by
+@[simp] theorem uvMark_one : uvMark h j 1 = 1 := by
   simp only [uvMark, sqVal_one, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
 
-@[simp] private theorem uvMark_two : uvMark h j 2 = uvY := by
+@[simp] theorem uvMark_two : uvMark h j 2 = uvY := by
   simp only [uvMark, sqVal_two]
   rw [if_neg (by omega)]
   norm_num
 
-@[simp] private theorem uvMark_handleU : uvMark h j (sqHandleIdxU j) = uvA := by
+@[simp] theorem uvMark_handleU : uvMark h j (sqHandleIdxU j) = uvA := by
   simp only [uvMark, sqHandleIdxU_val]
   rw [if_neg (by omega), if_neg (by omega)]
   simp
 
-@[simp] private theorem uvMark_handleV : uvMark h j (sqHandleIdxV j) = uvB := by
+@[simp] theorem uvMark_handleV : uvMark h j (sqHandleIdxV j) = uvB := by
   simp only [uvMark, sqHandleIdxU_val, sqHandleIdxV_val]
   rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
   simp
@@ -788,7 +792,7 @@ private theorem uvMark_handleV_ne {j' : Fin h} (hne : j' ≠ j) :
 
 /-- **The `D₈` marking kills the relator**: `sqWord (r 1) 1 (r 2) = r 4` and `[sr 0, sr 2] = r 4`
 cancel. -/
-private theorem sqRelWord_uvMark (h : ℕ) (j : Fin h) : sqRelWord (uvMark h j) = 1 := by
+theorem sqRelWord_uvMark (h : ℕ) (j : Fin h) : sqRelWord (uvMark h j) = 1 := by
   have hne : ∀ i : Fin h, i ≠ j →
       commP (uvMark h j (sqHandleIdxU i)) (uvMark h j (sqHandleIdxV i)) = 1 := by
     intro i hi
@@ -822,7 +826,7 @@ private theorem uvHom_sqEichV : uvHom h j (sqEichV h (nuSel h j 1 1) j) = uvZ :=
     uvHom_sqPivot, nuSel_handleV, toAdd_ofAdd, zpowZtwo_one_exp, uvHom_gen, uvMark_handleV]
   decide
 
-private theorem uvZ_sq : uvZ * uvZ = 1 := by decide
+theorem uvZ_sq : uvZ * uvZ = 1 := by decide
 
 private theorem uvHom_others : ∀ j' : Fin h, j' ≠ j →
     commP (uvHom h j (sqGen h (sqHandleIdxU j'))) (uvHom h j (sqGen h (sqHandleIdxV j'))) = 1 := by

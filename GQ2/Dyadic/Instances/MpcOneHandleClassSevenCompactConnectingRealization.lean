@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactObstructionCoset
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactObstructionCoset
+
+@[expose] public section
 
 /-!
 # Realizing every compact connecting value
@@ -43,7 +47,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingCriterion
 open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactObstructionCoset
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 structure OneHandleDirectLevelRepresentatives
     (T : OneHandleDirectLevelCorrection 6) where
@@ -130,7 +134,7 @@ theorem oneHandleCompactCostHom_apply
     oneHandleDirectLevelShift oneHandleW6Mark D
   exact oneHandleDirectLevelShiftHom_apply oneHandleW6Mark 6 (by omega) D
 
-private theorem compactRelator_mem_of_kernel
+theorem compactRelator_mem_of_kernel
     (E : OneHandleC7RelativeLift) (D : OneHandleCompactKernelCorrection)
     (R : OneHandleDirectLevelRepresentatives (relativeLiftToDirect E * D.1)) :
     mRelWord 2 (fun i ↦ compactC6Mark i *

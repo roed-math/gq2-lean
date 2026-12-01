@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.MpcGeneralDerivationBridge
-import GQ2.Dyadic.Instances.StageAbstractionDeepCorrections
-import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralDerivationBridge
+public import GQ2.Dyadic.Instances.StageAbstractionDeepCorrections
+public import GQ2.Dyadic.Instances.StageAbstractionEvenStageClimb
+
+@[expose] public section
 
 /-!
 # Finite shadows of the general Mpc correction constraints

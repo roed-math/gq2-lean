@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.FreeNOrientation
-import GQ2.Dyadic.MarkedCore.Certificate
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeNOrientation
+public import GQ2.Dyadic.MarkedCore.Certificate
+
+@[expose] public section
 
 /-!
 # Crossed-derivation annihilation of the actual N-word defect

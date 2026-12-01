@@ -3,16 +3,20 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.MarkedCore.Cores
-import GQ2.Dyadic.MarkedCore.HandleMix
-import GQ2.BoundaryFrame
-import GQ2.Dyadic.Instances.KSupply
-import GQ2.Dyadic.Count.ProTwo
-import GQ2.Dyadic.Count.Routine
-import GQ2.Dyadic.Count.WildDischarge
-import GQ2.Dyadic.Count.Marking
-import GQ2.Dyadic.Certificates.MpcStokes
-import GQ2.Dyadic.Words.L
+module
+
+public import GQ2.Dyadic.MarkedCore.Cores
+public import GQ2.Dyadic.MarkedCore.HandleMix
+public import GQ2.BoundaryFrame
+public import GQ2.Dyadic.Instances.KSupply
+public import GQ2.Dyadic.Count.ProTwo
+public import GQ2.Dyadic.Count.Routine
+public import GQ2.Dyadic.Count.WildDischarge
+public import GQ2.Dyadic.Count.Marking
+public import GQ2.Dyadic.Certificates.MpcStokes
+public import GQ2.Dyadic.Words.L
+
+@[expose] public section
 
 /-!
 # The branch-core layer  (dyadic campaign, ticket AS3-b)

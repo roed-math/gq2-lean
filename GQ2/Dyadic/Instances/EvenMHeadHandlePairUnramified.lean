@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawCore
-import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawHelpers
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
-import GQ2.Dyadic.Instances.N0M0ScalarStokes
-import GQ2.Dyadic.Instances.TameCorrectionStokes
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawCore
+public import GQ2.Dyadic.Instances.EvenMHeadHandleHyperbolicRawHelpers
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNielsenStokes
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairFox
+public import GQ2.Dyadic.Instances.N0M0ScalarStokes
+public import GQ2.Dyadic.Instances.TameCorrectionStokes
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramified
 

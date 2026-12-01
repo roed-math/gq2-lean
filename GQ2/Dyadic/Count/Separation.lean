@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Count.HTwo
-import GQ2.Dyadic.Recursion.Phase140Assembly
-import GQ2.Dyadic.LiftingDualityG
-import GQ2.Half139Local
+module
+
+public import GQ2.Dyadic.Count.HTwo
+public import GQ2.Dyadic.Recursion.Phase140Assembly
+public import GQ2.Dyadic.LiftingDualityG
+public import GQ2.Half139Local
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket CB-4: the separation clauses

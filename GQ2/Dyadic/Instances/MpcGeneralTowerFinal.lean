@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.MpcGeneralTowerBase
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralTowerBase
+
+@[expose] public section
 
 /-!
 # The general Mpc tower and selected epsilon-true family

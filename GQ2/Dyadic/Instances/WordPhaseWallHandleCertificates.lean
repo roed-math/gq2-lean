@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseCompactCertificates
+
+@[expose] public section
 
 /-!
 # Phase-cover and Hessian records with an arbitrary quadratic head diagonal

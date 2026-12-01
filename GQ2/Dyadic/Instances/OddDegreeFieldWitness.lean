@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.OddDegreeRamifiedI
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+module
+
+public import GQ2.Dyadic.OddDegreeRamifiedI
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+
+@[expose] public section
 
 /-!
 # The odd-degree field-to-witness producer

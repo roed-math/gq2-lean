@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageInflationCriterion
-import GQ2.SectionSix
-import GQ2.Prop32
-import Mathlib.Data.Set.UnionLift
-import Mathlib.Topology.Separation.Profinite
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageInflationCriterion
+public import GQ2.SectionSix
+public import GQ2.Prop32
+public import Mathlib.Data.Set.UnionLift
+public import Mathlib.Topology.Separation.Profinite
+
+@[expose] public section
 
 /-!
 # The maximal-pro-2 kernel boundary for GammaL inflation

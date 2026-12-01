@@ -3,7 +3,10 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2
+module
+
+public import GQ2
+public import Lean
 
 /-!
 # Repo-wide axiom ledger
@@ -66,11 +69,17 @@ def stdAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 /-- A theorem or definition whose user-facing name lies under `GQ2` (skips auto-generated
 `_proof`/`match`/`eq` internals and the axioms themselves).  Lean stores a private declaration under
 an internal `_private.<module>.0...` name, so normalize it before applying the namespace and
-generated-name filters. -/
-def isTracked (bnames : List Name) (n : Name) (info : ConstantInfo) : Bool :=
+generated-name filters.  Since the port to the module system, private declarations of imported
+modules are not loaded here; the axiom sets Lean records for the public declarations include what
+those depend on. -/
+def isTracked (env : Environment) (bnames : List Name) (n : Name) (info : ConstantInfo) : Bool :=
   let userName := privateToUserName n
   (`GQ2).isPrefixOf userName && !userName.isInternalDetail && !(bnames.contains n) &&
-    (match info with | .thmInfo _ | .defnInfo _ => true | _ => false)
+    -- A module sees an imported theorem as an axiom constant; `wasOriginallyTheorem` recovers it.
+    (match info with
+      | .thmInfo _ | .defnInfo _ => true
+      | .axiomInfo _ => wasOriginallyTheorem env n
+      | _ => false)
 
 def moduleOf (env : Environment) (n : Name) : Name :=
   match env.getModuleIdxFor? n with
@@ -86,7 +95,7 @@ run_cmd do
   let known := `sorryAx :: bnames
   -- collect (decl, its non-standard axioms) for every tracked declaration
   let cands : Array Name := env.constants.fold (init := #[]) fun acc n info =>
-    if isTracked bnames n info then acc.push n else acc
+    if isTracked env bnames n info then acc.push n else acc
   unless cands.contains ``privateTrackingRegression do
     throwError "axiom ledger regression: private declarations are not being tracked"
   let mut results : Array (Name × Array Name) := #[]
@@ -119,7 +128,7 @@ run_cmd do
   let env ← getEnv
   let bnames := bAxioms.map (·.1)
   let cands : Array (Name × Name) := env.constants.fold (init := #[]) fun acc n info =>
-    if isTracked bnames n info && info.type.getUsedConstants.contains ``GQ2.LiteratureInputs then
+    if isTracked env bnames n info && info.type.getUsedConstants.contains ``GQ2.LiteratureInputs then
       acc.push (moduleOf env n, privateToUserName n)
     else
       acc

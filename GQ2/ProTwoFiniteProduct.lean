@@ -1,4 +1,8 @@
-import GQ2.MaxProP
+module
+
+public import GQ2.MaxProP
+
+@[expose] public section
 
 /-!
 # Products of profinite pro-p groups

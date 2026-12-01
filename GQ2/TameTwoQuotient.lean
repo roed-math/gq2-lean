@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.TameQuotient
-import GQ2.Tame
-import GQ2.Prop32
+module
+
+public import GQ2.TameQuotient
+public import GQ2.Tame
+public import GQ2.Prop32
+
+@[expose] public section
 
 /-!
 # The tame 2-quotient factoring + the B10′ orientation package

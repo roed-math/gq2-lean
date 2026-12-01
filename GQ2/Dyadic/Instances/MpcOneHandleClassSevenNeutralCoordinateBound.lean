@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralTargetRank
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityParity
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactNeutralTargetRank
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityParity
+
+@[expose] public section
 
 /-!
 # Coordinate bound for the class-seven neutral target
@@ -63,13 +67,13 @@ theorem natCard_oneHandleC7StandardNeutralityCokernel_dvd_sixteen :
   exact natCard_oneHandleBalancedCoreNeutralityCokernel_dvd_sixteen
     oneHandleStandardBalancedPoint 6 (by omega)
 
-private abbrev CoordinatePlane :=
+abbrev CoordinatePlane :=
   Multiplicative (ZMod 4) × Multiplicative (ZMod 4)
 
-private abbrev ParityPlane :=
+abbrev ParityPlane :=
   Multiplicative (ZMod 2) × Multiplicative (ZMod 2)
 
-private abbrev StandardInteractionRange : Subgroup CoordinatePlane :=
+abbrev StandardInteractionRange : Subgroup CoordinatePlane :=
   (oneHandleBalancedCoreNeutralityCoordinateRow
     oneHandleStandardBalancedPoint 6 (by omega)).range
 
@@ -134,7 +138,7 @@ theorem natCard_oneHandleC7StandardNeutralityCokernel_le_four :
     oneHandleC7StandardNeutralityParityFactor_surjective
   simpa [ParityPlane, Nat.card_prod, Nat.card_zmod] using hcard
 
-private abbrev NeutralTarget := Additive OneHandleC7StandardNeutralityCokernel
+abbrev NeutralTarget := Additive OneHandleC7StandardNeutralityCokernel
 
 noncomputable def oneHandleC7StandardNeutralityFinrank : ℕ := by
   letI : Module (ZMod 2) NeutralTarget :=

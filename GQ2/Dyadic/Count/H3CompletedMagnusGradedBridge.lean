@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3FoxMagnusJet
-import GQ2.Dyadic.Count.H3SqQuadraticDiamond
-import GQ2.Dyadic.Count.H3AugmentationSeparation
+module
+
+public import GQ2.Dyadic.Count.H3FoxMagnusJet
+public import GQ2.Dyadic.Count.H3SqQuadraticDiamond
+public import GQ2.Dyadic.Count.H3AugmentationSeparation
+
+@[expose] public section
 
 /-!
 # From finite Fox moments to completed associated-graded regularity
@@ -593,7 +597,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {J : Type}
 variable (A : Type uA) [Ring A] [Algebra (ZMod 2) A]
 
-private abbrev completedAugmentationPower (n : ℕ) :=
+abbrev completedAugmentationPower (n : ℕ) :=
   modTwoCompletedAugmentationIdeal G ^ n
 
 /-- Algebraic associated-graded comparison for a completed row.

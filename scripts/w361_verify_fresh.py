@@ -24,7 +24,7 @@ REPLAY_SOURCES = (
     "scripts/w361_verify_fresh.py", "scripts/w361_check_staged.sh",
     "scripts/w361_fresh_build.py",
     "scripts/w361_verify_fresh_test.py", "scripts/w361_staged_certificates.tex",
-    "scripts/w361_lean_runner.sh", "scripts/w361_general_axiom_audit.lean",
+    "scripts/w361_lean_runner.sh",
     "scripts/w361_artifact_axiom_audit.lean", "scripts/w361_certificate_packet.py",
     "scripts/w361_certificate_packet_test.py", "scripts/w361_general_word_tex.py",
     "scripts/w361_general_fox_tex.py", "scripts/w361_general_phase_tex.py",

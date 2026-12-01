@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Reciprocity
-import GQ2.BoundaryFrame
-import GQ2.BoundaryConstruction
-import GQ2.LocalMarked
-import GQ2.BoundaryMapsWitness
+module
+
+public import GQ2.Reciprocity
+public import GQ2.BoundaryFrame
+public import GQ2.BoundaryConstruction
+public import GQ2.LocalMarked
+public import GQ2.BoundaryMapsWitness
+
+@[expose] public section
 
 /-!
 # §3 statements, marked-quotient half: Prop. 3.10 and Prop. 3.14

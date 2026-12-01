@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
-import GQ2.Roe.Labute.TwoCentralTower
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
+public import GQ2.Roe.Labute.TwoCentralTower
+
+@[expose] public section
 
 /-!
 # Exact removal of divisible ordinary-character rows

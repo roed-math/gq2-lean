@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedUniformTower
-import GQ2.Dyadic.SqCore.GradedDeltaFunctionals
+module
+
+public import GQ2.Dyadic.SqCore.GradedUniformTower
+public import GQ2.Dyadic.SqCore.GradedDeltaFunctionals
+
+@[expose] public section
 
 /-!
 # W75-JOIN: joining the uniform tower to the delta functionals

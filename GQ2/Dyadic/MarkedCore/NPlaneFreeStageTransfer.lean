@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NPlaneCompactness
-import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
+module
+
+public import GQ2.Dyadic.MarkedCore.NPlaneCompactness
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
+
+@[expose] public section
 
 /-!
 # Transfer of supplied exact-row free stages to the N quotient

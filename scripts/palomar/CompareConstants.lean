@@ -1,4 +1,6 @@
-import Lean
+module
+
+public import Lean
 open Lean
 
 /-!
@@ -25,7 +27,7 @@ def sameConst (a b : ConstantInfo) : Bool :=
    | .ctorInfo x, .ctorInfo y => x.induct == y.induct && x.numFields == y.numFields
    | _, _ => false)
 
-def main (args : List String) : IO UInt32 := do
+public def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   let chalMod := args[0]!.toName
   let solMod := args[1]!.toName

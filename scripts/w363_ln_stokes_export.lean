@@ -3,10 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.GammaLReconstruction
-import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
-import GQ2.Dyadic.Instances.NpcCandidateRN
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Instances.GammaLReconstruction
+meta import GQ2.Dyadic.Instances.GammaLReconstruction
+public import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
+meta import GQ2.Dyadic.Instances.WordPhaseCompactNFinal
+public import GQ2.Dyadic.Instances.NpcCandidateRN
+meta import GQ2.Dyadic.Instances.NpcCandidateRN
+public import GQ2.Dyadic.Word.Export
+meta import GQ2.Dyadic.Word.Export
 
 /-!
 # STAGED serializer for the L/N0/Npc Stokes chain (ledger item 6)
@@ -227,4 +233,4 @@ def exportMain (args : List String) : IO Unit := do
 
 end GQ2.Dyadic.W363LNStokes
 
-def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNStokes.exportMain args
+public def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNStokes.exportMain args

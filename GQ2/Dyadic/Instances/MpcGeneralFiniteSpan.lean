@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.MpcGeneralFiniteStages
-import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
-import GQ2.Dyadic.SqCore.GradedLimit
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralFiniteStages
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
+public import GQ2.Dyadic.SqCore.GradedLimit
+
+@[expose] public section
 
 /-!
 # The general Mpc successor as one finite graded range problem

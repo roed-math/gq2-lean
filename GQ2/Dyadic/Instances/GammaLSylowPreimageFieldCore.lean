@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageVariableCore
-import GQ2.Dyadic.MaxProTwoCohomology
-import GQ2.Dyadic.OrientationCorrection
-import GQ2.Reconstruction
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageVariableCore
+public import GQ2.Dyadic.MaxProTwoCohomology
+public import GQ2.Dyadic.OrientationCorrection
+public import GQ2.Reconstruction
+
+@[expose] public section
 
 /-!
 # A field-model route to variable GammaL Sylow cores

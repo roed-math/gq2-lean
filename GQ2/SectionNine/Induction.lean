@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionNine.Terminal
+module
+
+public import GQ2.SectionNine.Terminal
+
+@[expose] public section
 
 /-!
 # The terminal and recursive regimes of the Section 9 induction

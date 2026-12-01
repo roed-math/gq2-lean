@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5.5
 -/
-import GQ2.TauCeti.Instance
-import GQ2.PresentationLiteralWithInputs
-import GQ2.SectionTenSourcesWithInputs
-import GQ2.Roe.MainWithInputs
+module
+
+public import GQ2.TauCeti.Instance
+public import GQ2.PresentationLiteralWithInputs
+public import GQ2.SectionTenSourcesWithInputs
+public import GQ2.Roe.MainWithInputs
+
+@[expose] public section
 
 /-!
 # The presentation theorems, unconditionally, via Tau Ceti

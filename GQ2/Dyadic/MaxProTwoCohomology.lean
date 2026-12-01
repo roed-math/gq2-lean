@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex GPT-5
 -/
-import GQ2.Dyadic.Instances.KSupply
-import GQ2.MaxProPCohomology
+module
+
+public import GQ2.Dyadic.Instances.KSupply
+public import GQ2.MaxProPCohomology
+
+@[expose] public section
 
 /-!
 # Mod-2 cohomology on `G_K(2)`

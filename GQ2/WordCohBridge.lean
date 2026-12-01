@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.FoxHeisenberg
-import GQ2.Prop23
-import GQ2.AdmissibleLimit
+module
+
+public import GQ2.FoxHeisenberg
+public import GQ2.Prop23
+public import GQ2.AdmissibleLimit
+
+@[expose] public section
 
 /-!
 # The Γ_A degree-≤1 presentation comparison

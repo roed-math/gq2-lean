@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.RStage.Obstruction
-import GQ2.CentralObstruction
+module
+
+public import GQ2.RStage.Obstruction
+public import GQ2.CentralObstruction
+
+@[expose] public section
 
 /-!
 # §8 R-stage obstruction module — Option-A construction
@@ -564,7 +568,7 @@ def twistHom (c : RCocycle RF f₀) : ContinuousMonoidHom Γ Y :=
 
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] [TotallyDisconnectedSpace Γ] [TopologicalSpace H]
   [DiscreteTopology H] [Finite H] [TopologicalSpace E] [DiscreteTopology E] [Finite E] in
-@[simp] private theorem twistHom_apply (c : RCocycle RF f₀) (γ : Γ) : c.twistHom γ = c.u γ * f₀ γ := rfl
+@[simp] theorem twistHom_apply (c : RCocycle RF f₀) (γ : Γ) : c.twistHom γ = c.u γ * f₀ γ := rfl
 
 end RCocycle
 

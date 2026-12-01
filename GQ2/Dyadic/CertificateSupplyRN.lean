@@ -3,14 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.LExact
-import GQ2.Dyadic.Instances.N0Exact
-import GQ2.Dyadic.Instances.NpcExact
-import GQ2.Dyadic.Instances.M0Exact
-import GQ2.Dyadic.Instances.MpcExact
-import GQ2.Dyadic.Instances.NpcCore
-import GQ2.Dyadic.Instances.MpcCoreUnit
-import GQ2.Dyadic.ThmFourTwoRN
+module
+
+public import GQ2.Dyadic.Instances.LExact
+public import GQ2.Dyadic.Instances.N0Exact
+public import GQ2.Dyadic.Instances.NpcExact
+public import GQ2.Dyadic.Instances.M0Exact
+public import GQ2.Dyadic.Instances.MpcExact
+public import GQ2.Dyadic.Instances.NpcCore
+public import GQ2.Dyadic.Instances.MpcCoreUnit
+public import GQ2.Dyadic.ThmFourTwoRN
+
+@[expose] public section
 
 /-!
 # Unified corrected certificate supply for the improved five-row table

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.HTwoRelationModuleGlobal
-import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
-import GQ2.Dyadic.Instances.GammaLRelationModuleResolver
+module
+
+public import GQ2.Dyadic.Count.HTwoRelationModuleGlobal
+public import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
+public import GQ2.Dyadic.Instances.GammaLRelationModuleResolver
+
+@[expose] public section
 
 /-!
 # The relation-module route to H² right exactness and Tate duality for L

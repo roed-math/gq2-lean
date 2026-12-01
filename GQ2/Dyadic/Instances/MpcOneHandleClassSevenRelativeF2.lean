@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutrality
-import GQ2.Devissage.ElemDualPack
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutrality
+public import GQ2.Devissage.ElemDualPack
+
+@[expose] public section
 
 /-!
 # Elementary-dual form of the ordinary class-seven relative obstruction
@@ -36,7 +40,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenNeutrality
 open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 theorem oneHandleC7StandardRelativeCokernel_sq
     (x : OneHandleC7StandardRelativeCokernel) : x ^ 2 = 1 := by
@@ -232,10 +236,10 @@ theorem standardRelativeCoordinateF2Vanishing_iff_target_mem_relaxed
   · exact H ell
       ((standardRelativeRowsAnnihilate_iff_spanAnnihilates ell).mp hell)
 
-private abbrev RelativeSource :=
+abbrev RelativeSource :=
   Additive (oneHandleRelativeLambdaImage 5 7)
 
-private abbrev StandardRelativeTransposeTarget :=
+abbrev StandardRelativeTransposeTarget :=
   (RelativeSource →+ ZMod 2) ×
     (RelativeSource →+ ZMod 2) ×
       (RelativeSource →+ ZMod 2) × (RelativeSource →+ ZMod 2)

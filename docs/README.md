@@ -122,14 +122,16 @@ Several important review artifacts live at repository root because external tool
 there:
 
 - [`../formalization.yaml`](../formalization.yaml) — structured provenance, fidelity, automation,
-  alignment, and review metadata;
-- [`../comparator-config.json`](../comparator-config.json) with [`../Challenge.lean`](../Challenge.lean)
-  and [`../Solution.lean`](../Solution.lean) — the Comparator validation pair;
+  alignment, and review metadata for the $\mathbb{Q}_2$ Palomar entry; the dyadic entry's is
+  [`dyadic/formalization.yaml`](dyadic/formalization.yaml);
+- [`../comparator-qtwo.json`](../comparator-qtwo.json) and
+  [`../comparator-dyadic.json`](../comparator-dyadic.json) with the `Challenge*`/`Solution*` files
+  they name — the Comparator pairs submitted to Palomar;
 - [`../atlas-audit.md`](../atlas-audit.md) — committed, regenerated Lean Compass and kernel-axiom
   report;
 - [`../scripts/check_axioms.sh`](../scripts/check_axioms.sh) — the primary gate: axiom census
   (now 0), `sorry`/`native_decide` hygiene, the per-capstone expected-axiom audit (every capstone at
-  exactly the standard three), and the Palomar and Tau Ceti import-closure audits
+  exactly the standard three), and the Palomar solution and Tau Ceti import-closure audits
   ([`../GQ2/PalomarAxiomAudit.lean`](../GQ2/PalomarAxiomAudit.lean),
   [`../GQ2/TauCetiAxiomAudit.lean`](../GQ2/TauCetiAxiomAudit.lean)); on the `dyadic` branch also
   check 5b (the dyadic capstones, B5-K, B10-K and the W361 endpoint at exactly the standard three)

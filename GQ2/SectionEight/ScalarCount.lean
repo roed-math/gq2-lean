@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionEight.Covers
+module
+
+public import GQ2.SectionEight.Covers
+
+@[expose] public section
 
 /-!
 # §8: Lemma 8.2 — the common scalar character group
@@ -92,7 +96,7 @@ end ExpTwoLedger
 
 section CharGammaA
 
-private lemma comp_quotientMk_ker {G : Type} [Group G] [TopologicalSpace G]
+lemma comp_quotientMk_ker {G : Type} [Group G] [TopologicalSpace G]
     (N : Subgroup G) [N.Normal]
     (φ : ContinuousMonoidHom (G ⧸ N) (Multiplicative (ZMod 2))) :
     N ≤ ((φ.comp (quotientMk N)).toMonoidHom).ker := fun x hx => by
@@ -100,7 +104,7 @@ private lemma comp_quotientMk_ker {G : Type} [Group G] [TopologicalSpace G]
   show φ (quotientMk N x) = 1
   rw [(quotientMk_eq_one_iff N).mpr hx, map_one]
 
-private lemma quotientLift_comp_eq {G : Type} [Group G] [TopologicalSpace G]
+lemma quotientLift_comp_eq {G : Type} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (φ : ContinuousMonoidHom (G ⧸ N) (Multiplicative (ZMod 2))) :
     quotientLift N (φ.comp (quotientMk N)) (comp_quotientMk_ker N φ) = φ := by
@@ -108,7 +112,7 @@ private lemma quotientLift_comp_eq {G : Type} [Group G] [TopologicalSpace G]
   obtain ⟨x, rfl⟩ := quotientMk_surjective N y
   rfl
 
-private lemma comp_quotientLift_eq {G : Type} [Group G] [TopologicalSpace G]
+lemma comp_quotientLift_eq {G : Type} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
     (c : {c : ContinuousMonoidHom G (Multiplicative (ZMod 2)) //
       N ≤ c.toMonoidHom.ker}) :
@@ -129,7 +133,7 @@ noncomputable def charEquiv {G : Type} [Group G] [TopologicalSpace G]
   left_inv φ := quotientLift_comp_eq N φ
   right_inv c := Subtype.ext (comp_quotientLift_eq N c)
 
-private lemma homEquiv_symm_hom_of_values {X : Type}
+lemma homEquiv_symm_hom_of_values {X : Type}
     (c : ContinuousMonoidHom (FreeProfiniteGroup X) (Multiplicative (ZMod 2))) :
     ((FreeProfiniteGroup.homEquiv X
       (ProfiniteGrp.of (Multiplicative (ZMod 2)))).symm

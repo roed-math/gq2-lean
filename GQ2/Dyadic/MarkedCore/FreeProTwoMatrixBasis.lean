@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
-import GQ2.Dyadic.MarkedCore.FreeNOrientation
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+public import GQ2.Dyadic.MarkedCore.FreeNOrientation
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 /-!
 # Integral matrices realized by actual free pro-two bases
@@ -113,7 +117,7 @@ theorem freeTwoMatrixHom_surjective_of_rightInverse (n : ℕ)
   refine ⟨freeTwoMatrixHom n B x, ?_⟩
   exact congrArg (fun f : ContinuousMonoidHom _ _ => f x) he
 
-private theorem matrixBasis_topGen (n : ℕ) :
+theorem matrixBasis_topGen (n : ℕ) :
     ∃ s : Finset (FreeTwoRank n : Type),
       (Subgroup.closure (s : Set (FreeTwoRank n : Type))).topologicalClosure = ⊤ := by
   classical

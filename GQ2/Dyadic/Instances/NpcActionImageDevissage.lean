@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaRActionImage
-import GQ2.Dyadic.Instances.GammaLActionImageDevissage
-import GQ2.Dyadic.Instances.NpcExact
+module
+
+public import GQ2.Dyadic.Instances.GammaRActionImage
+public import GQ2.Dyadic.Instances.GammaLActionImageDevissage
+public import GQ2.Dyadic.Instances.NpcExact
+
+@[expose] public section
 
 /-!
 # Fixed-word action-image devissage, and the procyclic-`N` instance

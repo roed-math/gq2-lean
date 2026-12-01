@@ -1,8 +1,12 @@
-import GQ2.Dyadic.MarkedCore.MFrameExists
-import GQ2.Dyadic.MarkedCore.HandleMixInst
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
-import GQ2.FrattiniCriterion
-import GQ2.Roe.Labute.TwoCentralTower
+module
+
+public import GQ2.Dyadic.MarkedCore.MFrameExists
+public import GQ2.Dyadic.MarkedCore.HandleMixInst
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+public import GQ2.FrattiniCriterion
+public import GQ2.Roe.Labute.TwoCentralTower
+
+@[expose] public section
 
 /-!
 # Exact full-abelianization compactness and stage transfer for M

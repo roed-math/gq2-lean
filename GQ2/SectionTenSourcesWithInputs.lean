@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionTen
-import GQ2.ThmFourTwo
-import GQ2.BoundaryMapsWitness
-import GQ2.TameOrientationWitness
+module
+
+public import GQ2.SectionTen
+public import GQ2.ThmFourTwo
+public import GQ2.BoundaryMapsWitness
+public import GQ2.TameOrientationWitness
+
+@[expose] public section
 
 /-!
 # §10 — the per-source discharge of Lemma 10.1's hypotheses

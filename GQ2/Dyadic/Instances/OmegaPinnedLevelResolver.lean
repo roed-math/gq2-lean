@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.FiniteLevelProfiniteResolver
-import GQ2.Dyadic.Instances.N0M0UniformHeisenbergResolver
-import GQ2.Dyadic.Instances.NpcUnramifiedScalar
-import GQ2.Dyadic.SelectedEta
+module
+
+public import GQ2.Dyadic.Instances.FiniteLevelProfiniteResolver
+public import GQ2.Dyadic.Instances.N0M0UniformHeisenbergResolver
+public import GQ2.Dyadic.Instances.NpcUnramifiedScalar
+public import GQ2.Dyadic.SelectedEta
+
+@[expose] public section
 
 /-!
 # A level resolver with the positive omega representative pinned

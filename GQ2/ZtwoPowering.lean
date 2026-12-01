@@ -205,7 +205,7 @@ lemma Zhat.ofInt_one_zpow (n : ℤ) : (Zhat.ofInt 1) ^ n = Zhat.ofInt n := by
 noncomputable def zhatProjTwo : ContinuousMonoidHom Zhat (Multiplicative ℤ_[2]) :=
   (zpowHatHom (G := Multiplicative ℤ_[2]) (ofAdd (1 : ℤ_[2]))).hom
 
-@[simp] private lemma zhatProjTwo_ofInt (n : ℤ) :
+@[simp] lemma zhatProjTwo_ofInt (n : ℤ) :
     zhatProjTwo (Zhat.ofInt n) = ofAdd ((n : ℤ_[2])) := by
   have h : zhatProjTwo (Zhat.ofInt n) = (ofAdd (1 : ℤ_[2])) ^ᶻ (Zhat.ofInt n) := rfl
   rw [h, zpowHat_ofInt, ← ofAdd_zsmul, zsmul_eq_mul, mul_one]
@@ -283,7 +283,7 @@ noncomputable def ztwoDescend :
     ContinuousMonoidHom (maxProPQuotient 2 Zhat) (Multiplicative ℤ_[2]) :=
   quotientLift (proPKernel 2 Zhat) zhatProjTwo (le_of_eq ker_zhatProjTwo.symm)
 
-@[simp] private lemma ztwoDescend_maxProPMk (γ : Zhat) :
+@[simp] lemma ztwoDescend_maxProPMk (γ : Zhat) :
     ztwoDescend (maxProPMk 2 Zhat γ) = zhatProjTwo γ := rfl
 
 private lemma ztwoDescend_bijective : Function.Bijective ztwoDescend := by
@@ -304,7 +304,7 @@ noncomputable def ztwoEquivPadic :
     ContinuousMulEquiv (maxProPQuotient 2 Zhat) (Multiplicative ℤ_[2]) :=
   continuousMulEquivOfBijective ztwoDescend ztwoDescend_bijective
 
-@[simp] private lemma ztwoEquivPadic_apply (x : maxProPQuotient 2 Zhat) :
+@[simp] lemma ztwoEquivPadic_apply (x : maxProPQuotient 2 Zhat) :
     ztwoEquivPadic x = ztwoDescend x := rfl
 
 /-- The generator pin: `ztwoOne = maxProPMk (ofInt 1) ↦ ofAdd 1` (the normalization

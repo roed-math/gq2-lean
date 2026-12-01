@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpanStep
-import GQ2.Roe.Labute.StageLemma.StageOne
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteRawSpanStep
+public import GQ2.Roe.Labute.StageLemma.StageOne
+
+@[expose] public section
 
 /-!
 # The residual tail obstruction for the literal square relator
@@ -43,14 +47,14 @@ private theorem isPGroup_WL_four : IsPGroup 2 (WL 4) := by
     rw [h1, h2, h3, ← pow_add]
   exact IsPGroup.of_card hcard
 
-private theorem isProP_WL_four : IsProP 2 (WL 4) :=
+theorem isProP_WL_four : IsProP 2 (WL 4) :=
   isProP_of_isPGroup isPGroup_WL_four
 
 /-! ## Coordinate derivations of the improved presentation -/
 
 /-- The full `ℤ₂` WordLift marking with arbitrary offset coordinates and the
 presentation's canonical orientation as base component. -/
-private def sqDerivMark (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2])
+def sqDerivMark (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2])
     (i : Fin (SqCore.sqRank h)) : WordLift ℤ_[2] ℤ_[2]ˣ :=
   ⟨v i, SqCore.chiSq h (SqCore.sqGen h i)⟩
 
@@ -84,7 +88,7 @@ private theorem commP_sqDerivMark_handle_eq_one
   · simp only [sqDerivMark, WordLift.mul_g, SqCore.chiSq_handleU,
       SqCore.chiSq_handleV, mul_one]
 
-private theorem sqRelWord_sqDerivMark
+theorem sqRelWord_sqDerivMark
     (h : ℕ) (v : Fin (SqCore.sqRank h) → ℤ_[2]) :
     SqCore.sqRelWord (sqDerivMark h v) = 1 := by
   have hcore :

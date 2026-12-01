@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable-5
 -/
-import GQ2.Dyadic.ThmFourTwoRN
-import GQ2.Dyadic.Instances.GammaLReconstruction
+module
+
+public import GQ2.Dyadic.ThmFourTwoRN
+public import GQ2.Dyadic.Instances.GammaLReconstruction
+
+@[expose] public section
 
 /-!
 # The general-word reconstruction wrapper against `G_K`

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Words.M0
-import GQ2.Dyadic.Certificates.N0Fox
+module
+
+public import GQ2.Dyadic.Words.M0
+public import GQ2.Dyadic.Certificates.N0Fox
+
+@[expose] public section
 
 /-!
 # Dyadic campaign, ticket WM0-b: the Fox certificate of the compact `M_α` branch word

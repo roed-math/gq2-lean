@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.HTwoRelationModule
-import GQ2.Dyadic.Count.HTwoModuleFlexible
+module
+
+public import GQ2.Dyadic.Count.HTwoRelationModule
+public import GQ2.Dyadic.Count.HTwoModuleFlexible
+
+@[expose] public section
 
 /-!
 # Relation-module transgression after a finite refinement

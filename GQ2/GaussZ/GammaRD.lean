@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.GaussZ.GammaAD
-import GQ2.GaussZ.KappaR
-import GQ2.GaussZ.RelatorGammaR
-import GQ2.GaussZ.CoordGammaR
-import GQ2.Roe.Gauss
-import GQ2.SourceData
+module
+
+public import GQ2.GaussZ.GammaAD
+public import GQ2.GaussZ.KappaR
+public import GQ2.GaussZ.RelatorGammaR
+public import GQ2.GaussZ.CoordGammaR
+public import GQ2.Roe.Gauss
+public import GQ2.SourceData
+
+@[expose] public section
 
 /-!
 # The `Γ_R` `GaussZResidue` twins at the head-inflated enrichment

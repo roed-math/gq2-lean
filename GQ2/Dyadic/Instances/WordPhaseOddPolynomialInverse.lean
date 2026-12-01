@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.WordPhaseOddCertificates
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import GQ2.Dyadic.Instances.WordPhaseOddCertificates
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Ring.GeomSum
+
+@[expose] public section
 
 /-!
 # Finite polynomial inverse of the actual odd-head polar operator
@@ -27,7 +31,7 @@ variable {V : Type} [AddCommGroup V]
 /-- The literal Wall map viewed in the composition ring of additive endomorphisms. -/
 abbrev wallEnd (U : V ≃+ V) : AddMonoid.End V := wallPolarHom U
 
-private abbrev actionEnd (U : V ≃+ V) : AddMonoid.End V := U.toAddMonoidHom
+abbrev actionEnd (U : V ≃+ V) : AddMonoid.End V := U.toAddMonoidHom
 
 private theorem end_add_self (h2 : ∀ v : V, v+v=0) (f : AddMonoid.End V) : f+f=0 :=
   AddMonoidHom.ext fun v => h2 (f v)

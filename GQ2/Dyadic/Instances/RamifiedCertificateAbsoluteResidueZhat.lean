@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateOddRootLocalConjugacy
-import GQ2.Dyadic.Instances.RamifiedCertificateQurZhatFrobeniusComparison
-import Mathlib.FieldTheory.Galois.Profinite
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateOddRootLocalConjugacy
+public import GQ2.Dyadic.Instances.RamifiedCertificateQurZhatFrobeniusComparison
+public import Mathlib.FieldTheory.Galois.Profinite
+
+@[expose] public section
 
 /-!
 # The absolute residue Galois group is procyclic
@@ -45,7 +49,7 @@ local instance : CharP k₀ 2 :=
 local instance : Algebra.IsSeparable k₀ k̄₂ := inferInstance
 local instance : IsGalois k₀ k̄₂ where
 
-private instance finiteIndexNormal_index_neZero
+instance finiteIndexNormal_index_neZero
     (H : FiniteIndexNormalSubgroup (GrpCat.of (Multiplicative ℤ))) :
     NeZero H.index := ⟨Subgroup.FiniteIndex.index_ne_zero⟩
 
@@ -120,7 +124,7 @@ theorem zhatToAbsoluteResidueGal_surjective :
   rw [hclosed.closure_eq] at hsigma
   exact hsigma
 
-private noncomputable def finiteResidueLevel (n : ℕ) [NeZero n] :
+noncomputable def finiteResidueLevel (n : ℕ) [NeZero n] :
     IntermediateField k₀ k̄₂ :=
   (IsAlgClosed.lift : FiniteField.Extension k₀ 2 n →ₐ[k₀] k̄₂).fieldRange
 
@@ -132,17 +136,17 @@ private theorem finiteResidueLevel_finrank (n : ℕ) [NeZero n] :
   rw [← e.toLinearEquiv.finrank_eq]
   exact FiniteField.finrank_extension k₀ 2 n
 
-private noncomputable instance finiteResidueLevel_finiteDimensional
+noncomputable instance finiteResidueLevel_finiteDimensional
     (n : ℕ) [NeZero n] : FiniteDimensional k₀ (finiteResidueLevel n) :=
   Module.finite_of_finrank_pos (by
     rw [finiteResidueLevel_finrank]
     exact NeZero.pos n)
 
-private noncomputable instance finiteResidueLevel_finite
+noncomputable instance finiteResidueLevel_finite
     (n : ℕ) [NeZero n] : Finite (finiteResidueLevel n) :=
   Module.finite_of_finite k₀
 
-private noncomputable instance finiteResidueLevel_normal
+noncomputable instance finiteResidueLevel_normal
     (n : ℕ) [NeZero n] : Normal k₀ (finiteResidueLevel n) := inferInstance
 
 private theorem finiteResidueLevel_frobenius_restrict (n : ℕ) [NeZero n] :

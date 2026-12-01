@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.MarkedCore.N
-import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
-import GQ2.Roe.Labute.AdditiveCharacters
+module
+
+public import GQ2.Dyadic.MarkedCore.N
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+public import GQ2.Roe.Labute.AdditiveCharacters
+
+@[expose] public section
 
 /-!
 # The ordinary head row of an actual N-relator correction

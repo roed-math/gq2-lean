@@ -3,11 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Certificates.L
-import GQ2.Dyadic.Certificates.N0
-import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
-import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Certificates.L
+meta import GQ2.Dyadic.Certificates.L
+public import GQ2.Dyadic.Certificates.N0
+meta import GQ2.Dyadic.Certificates.N0
+public import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
+meta import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
+public import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
+meta import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
+public import GQ2.Dyadic.Word.Export
+meta import GQ2.Dyadic.Word.Export
 
 /-!
 # STAGED serializer for the L/N0/Npc extraspecial Hessian (ledger item 7)
@@ -282,4 +289,4 @@ def exportMain (args : List String) : IO Unit := do
 
 end GQ2.Dyadic.W363LNHessian
 
-def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNHessian.exportMain args
+public def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNHessian.exportMain args

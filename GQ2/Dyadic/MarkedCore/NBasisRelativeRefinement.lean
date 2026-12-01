@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
-import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
-import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
+module
+
+public import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
+public import GQ2.Dyadic.MarkedCore.NPlaneOrdinaryHead
+public import GQ2.Dyadic.MarkedCore.NPlaneFilteredSlack
+
+@[expose] public section
 
 /-!
 # Relative N correction at any current free basis

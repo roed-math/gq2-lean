@@ -136,7 +136,7 @@ def baseEmbed : C →* WordLift A C where
   map_one' := rfl
   map_mul' g h := by ext <;> simp
 
-@[simp] private theorem baseEmbed_apply (g : C) : (baseEmbed (A := A) g) = ⟨0, g⟩ := rfl
+@[simp] theorem baseEmbed_apply (g : C) : (baseEmbed (A := A) g) = ⟨0, g⟩ := rfl
 
 /-- Conjugating a base generator `(0, g)` by `(v, 1)` produces the coboundary offset
 `(g • v − v, g)` — the shape of `d⁰`. -/

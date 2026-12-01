@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.FieldFamilySpliceTameFinal
-import GQ2.Dyadic.SourceBoundaryMarkingRN
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilySpliceTameFinal
+public import GQ2.Dyadic.SourceBoundaryMarkingRN
+
+@[expose] public section
 
 /-!
 # Existential alignment of the carried field realization
@@ -40,21 +44,21 @@ def alignedFieldPro2 : ContinuousMonoidHom (galKProfinite K) G.core :=
   W.pro2.comp ⟨e.symm.toMulEquiv.toMonoidHom, e.symm.continuous_toFun⟩
 
 omit [CompactSpace (GalK K)] [T2Space (GalK K)] [TotallyDisconnectedSpace (GalK K)] in
-private theorem alignedFieldPro2_surjective :
+theorem alignedFieldPro2_surjective :
     Function.Surjective (alignedFieldPro2 G W e) := W.hpro2.comp e.symm.surjective
 
 omit [CompactSpace (GalK K)] [T2Space (GalK K)] [TotallyDisconnectedSpace (GalK K)] in
-private theorem alignedFieldPro2_ker :
+theorem alignedFieldPro2_ker :
     (alignedFieldPro2 G W e).toMonoidHom.ker = proPKernel 2 (galKProfinite K) :=
   ker_comp_continuousMulEquiv e.symm W.pro2 W.ker_pro2
 
-private def alignedCoreIso : ContinuousMulEquiv
+def alignedCoreIso : ContinuousMulEquiv
     (maxProPQuotient 2 (GalK K)) G.core :=
   pro2IsoK G.coreIsProP (alignedFieldPro2 G W e)
     (alignedFieldPro2_surjective G W e) (alignedFieldPro2_ker G W e)
 
 omit [T2Space (GalK K)] in
-private theorem alignedCoreIso_mk (g : GalK K) :
+theorem alignedCoreIso_mk (g : GalK K) :
     alignedCoreIso G W e (maxProPMk 2 (GalK K) g) = alignedFieldPro2 G W e g :=
   DFunLike.congr_fun ((maxProPHomEquiv G.coreIsProP).apply_symm_apply
     (alignedFieldPro2 G W e)) g

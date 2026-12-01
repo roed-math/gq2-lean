@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.MpcGeneralMarkedSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralMarkedSpan
+
+@[expose] public section
 
 /-!
 # The uniform secondary obstruction
@@ -41,7 +45,7 @@ def mpcGeneralDeltaDMod (alpha h k : ℕ) :
       (hred.comp (continuous_toAdd.comp
         (mpcGeneralDeltaD alpha h).continuous_toFun))
 
-private theorem mpcGeneralDeltaDMod_pow (k : ℕ)
+theorem mpcGeneralDeltaDMod_pow (k : ℕ)
     (x : Multiplicative (ZMod (2 ^ k))) : x ^ 2 ^ k = 1 := by
   obtain ⟨a, rfl⟩ : ∃ a : ZMod (2 ^ k), Multiplicative.ofAdd a = x :=
     ⟨Multiplicative.toAdd x, rfl⟩

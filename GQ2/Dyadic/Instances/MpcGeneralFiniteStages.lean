@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.MpcGeneralHandleShiftRecipe
-import GQ2.Dyadic.Instances.StageAbstractionEvenTransgression
-import GQ2.Dyadic.SqCore.ArbFrames
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralHandleShiftRecipe
+public import GQ2.Dyadic.Instances.StageAbstractionEvenTransgression
+public import GQ2.Dyadic.SqCore.ArbFrames
+
+@[expose] public section
 
 /-!
 # Uniform finite-stage criterion for the general Mpc pivot shift

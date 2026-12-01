@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.RamifiedI
-import GQ2.Dyadic.ProTwoReciprocity
-import GQ2.Dyadic.DepthPower
-import GQ2.Dyadic.FieldBranchSelector
+module
+
+public import GQ2.Dyadic.RamifiedI
+public import GQ2.Dyadic.ProTwoReciprocity
+public import GQ2.Dyadic.DepthPower
+public import GQ2.Dyadic.FieldBranchSelector
+
+@[expose] public section
 
 /-!
 # The ramified-`i` reduction of the Demushkin `q`-invariant

@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import GQ2.Dyadic.FiniteTwoLocalReciprocity
-import GQ2.DeepCount.Filtration
-import GQ2.Foundations.Interfaces
+module
+
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import GQ2.Dyadic.FiniteTwoLocalReciprocity
+public import GQ2.DeepCount.Filtration
+public import GQ2.Foundations.Interfaces
+
+@[expose] public section
 
 /-!
 # The cyclic-character boundary for finite pro-2 reciprocity
@@ -71,7 +75,7 @@ def ofFiniteTwoLocalReciprocitySupply (S : FiniteTwoLocalReciprocitySupply B) :
 
 /-- Cyclic factorization assembles over a finite product, hence factors every map from `Kˣ`
 to a finite commutative `2`-group. -/
-private theorem factor_commutative (S : FiniteCyclicTwoReciprocitySupply B)
+theorem factor_commutative (S : FiniteCyclicTwoReciprocitySupply B)
     (C : Type) [CommGroup C] [TopologicalSpace C] [Finite C] [DiscreteTopology C]
     (hC : IsPGroup 2 C) (f : (↥K)ˣ →* C) :
     ∃ phi : ContinuousMonoidHom

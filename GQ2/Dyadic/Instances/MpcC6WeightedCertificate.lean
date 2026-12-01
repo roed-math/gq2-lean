@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcC6WeightedChecker
+module
+
+public import GQ2.Dyadic.Instances.MpcC6WeightedChecker
+
+@[expose] public section
 
 /-!
 The concrete reflection layer for the checked class-six collector.  This module only identifies
@@ -23,18 +27,18 @@ open GQ2.Roe.Labute GQ2.Dyadic.SqCore
 
 namespace Bridge
 
-private abbrev A : CWord := .gen .A
-private abbrev B : CWord := .gen .B
-private abbrev C : CWord := .gen .C
-private abbrev D : CWord := .gen .D
+abbrev A : CWord := .gen .A
+abbrev B : CWord := .gen .B
+abbrev C : CWord := .gen .C
+abbrev D : CWord := .gen .D
 
-private abbrev B2 : CWord := .sq B
-private abbrev B4 : CWord := .sq B2
-private abbrev B8 : CWord := .sq B4
-private abbrev W : CWord := .comm D B
-private abbrev Z : CWord := .inv B4
-private abbrev N : CWord := .mul B4 (.comm B2 D)
-private abbrev T : CWord := .mul W B4
+abbrev B2 : CWord := .sq B
+abbrev B4 : CWord := .sq B2
+abbrev B8 : CWord := .sq B4
+abbrev W : CWord := .comm D B
+abbrev Z : CWord := .inv B4
+abbrev N : CWord := .mul B4 (.comm B2 D)
+abbrev T : CWord := .mul W B4
 
 def sxE1 (p σ z : CWord) : CWord :=
   .mul (.mul (.mul (.sq σ) (.comm σ p)) (.mul (.sq z) (.comm z p)))

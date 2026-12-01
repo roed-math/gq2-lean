@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
+
+@[expose] public section
 
 /-!
 # The neutral relative quotient is `(ZMod 4)^2`
@@ -37,10 +41,10 @@ open GQ2.Dyadic.Instances.MpcBalancedNeutralitySourceQuotient
 open GQ2.Dyadic.Instances.MpcBalancedNeutralityHandleRange
 open GQ2.Roe.Labute
 
-private abbrev U : DM 2 1 := dmGen 2 1 (handleIdxU (0 : Fin 1))
-private abbrev V : DM 2 1 := dmGen 2 1 (handleIdxV (0 : Fin 1))
+abbrev U : DM 2 1 := dmGen 2 1 (handleIdxU (0 : Fin 1))
+abbrev V : DM 2 1 := dmGen 2 1 (handleIdxV (0 : Fin 1))
 
-private theorem four_mul_two_pow_sub_two (k : ℕ) (hk : 3 ≤ k) :
+theorem four_mul_two_pow_sub_two (k : ℕ) (hk : 3 ≤ k) :
     4 * 2 ^ (k - 2) = 2 ^ k := by
   conv_rhs => rw [show k = (k - 2) + 2 by omega]
   rw [pow_add]
@@ -140,26 +144,26 @@ theorem deepUVHom_injective (k : ℕ) (hk : 3 ≤ k) :
     apply deepDigitAddHom_injective k hk
     exact congrArg (fun p => toAdd p.2) h
 
-@[simp] private theorem oneHandleUMod_handleV (k : ℕ) :
+@[simp] theorem oneHandleUMod_handleV (k : ℕ) :
     oneHandleUMod k V = 1 := by
   change ofAdd (PadicInt.toZModPow k
     (toAdd (oneHandleHandleUHom V))) = 1
   rw [oneHandleHandleUHom_V, map_zero]
   rfl
 
-@[simp] private theorem oneHandleVMod_handleU (k : ℕ) :
+@[simp] theorem oneHandleVMod_handleU (k : ℕ) :
     oneHandleVMod k U = 1 := by
   change ofAdd (PadicInt.toZModPow k
     (toAdd (oneHandleHandleVHom U))) = 1
   rw [oneHandleHandleVHom_U, map_zero]
   rfl
 
-private def deepHandleWord (k : ℕ)
+def deepHandleWord (k : ℕ)
     (z : Multiplicative (ZMod 4) × Multiplicative (ZMod 4)) : DM 2 1 :=
   U ^ (2 ^ (k - 2) * (toAdd z.1).val) *
     V ^ (2 ^ (k - 2) * (toAdd z.2).val)
 
-private theorem deepHandleWord_mem (k : ℕ) (hk : 3 ≤ k)
+theorem deepHandleWord_mem (k : ℕ) (hk : 3 ≤ k)
     (z : Multiplicative (ZMod 4) × Multiplicative (ZMod 4)) :
     deepHandleWord k z ∈ twoCentralSeries (DM 2 1) (k - 1) := by
   apply Subgroup.mul_mem
@@ -174,13 +178,13 @@ private theorem deepHandleWord_mem (k : ℕ) (hk : 3 ≤ k)
       (toAdd z.2).val
     simpa [show k - 2 + 1 = k - 1 by omega] using h
 
-private theorem dmForgetHandles_deepHandleWord (k : ℕ)
+theorem dmForgetHandles_deepHandleWord (k : ℕ)
     (z : Multiplicative (ZMod 4) × Multiplicative (ZMod 4)) :
     dmForgetHandles 2 1 (deepHandleWord k z) = 1 := by
   rw [deepHandleWord, map_mul, map_pow, map_pow,
     dmForgetHandles_handleU, dmForgetHandles_handleV, one_pow, one_pow, mul_one]
 
-private def deepHandleRelative (k : ℕ) (hk : 3 ≤ k)
+def deepHandleRelative (k : ℕ) (hk : 3 ≤ k)
     (z : Multiplicative (ZMod 4) × Multiplicative (ZMod 4)) :
     oneHandleRelativeLambdaImage (k - 1) (k + 1) :=
   ⟨levelMk (DM 2 1) (k + 1) (deepHandleWord k z),

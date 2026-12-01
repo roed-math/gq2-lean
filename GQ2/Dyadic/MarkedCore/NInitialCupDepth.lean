@@ -1,7 +1,11 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoModTwoCharacters
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
-import GQ2.Dyadic.Instances.DNAutomorphismCup
-import GQ2.Roe.Labute.SpanFoundation
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoModTwoCharacters
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+public import GQ2.Dyadic.Instances.DNAutomorphismCup
+public import GQ2.Roe.Labute.SpanFoundation
+
+@[expose] public section
 
 /-!
 # Exact degree-two coordinates and the initial N-relator error

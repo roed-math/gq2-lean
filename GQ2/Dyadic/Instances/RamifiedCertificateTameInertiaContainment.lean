@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueProTwoKernel
-import GQ2.ZhatTorsion
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueProTwoKernel
+public import GQ2.ZhatTorsion
+
+@[expose] public section
 
 /-!
 # Actual tame inertia acts trivially on the canonical residue field

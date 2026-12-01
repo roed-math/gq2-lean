@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLRelationCharacterTrivialAction
-import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
-import GQ2.Dyadic.Count.H2SylowPreimageDevissage
+module
+
+public import GQ2.Dyadic.Instances.GammaLRelationCharacterTrivialAction
+public import GQ2.Dyadic.Instances.GammaLAsphericityRightExact
+public import GQ2.Dyadic.Count.H2SylowPreimageDevissage
+
+@[expose] public section
 
 /-!
 # The scalar-kernel relation-character step for the improved L presentation
@@ -37,7 +41,7 @@ open ContCoh
 open GQ2.Dyadic GQ2.Dyadic.Count
 open GQ2.Dyadic.Certificates.LSqStokes
 
-private theorem continuousSMul_comp_scalarKernel
+theorem continuousSMul_comp_scalarKernel
     {G C M : Type} [Monoid G] [TopologicalSpace G]
     [Monoid C] [TopologicalSpace C] [DiscreteTopology C]
     [TopologicalSpace M] [DiscreteTopology M] [SMul C M]

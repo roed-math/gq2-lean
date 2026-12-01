@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedFiveDefect
-import GQ2.Dyadic.SqCore.GradedFiveBlind
-import GQ2.Dyadic.SqCore.GradedBlockSecond
-import GQ2.Dyadic.SqCore.GradedFiveLive
+module
+
+public import GQ2.Dyadic.SqCore.GradedFiveDefect
+public import GQ2.Dyadic.SqCore.GradedFiveBlind
+public import GQ2.Dyadic.SqCore.GradedBlockSecond
+public import GQ2.Dyadic.SqCore.GradedFiveLive
+
+@[expose] public section
 
 /-!
 # W64-SEP0H: the class-five sigma separation forces a handle, unconditionally

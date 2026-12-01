@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleDirectAmbientF2
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleDirectAmbientF2
+
+@[expose] public section
 
 /-!
 # The four elementary-dual coordinate equations
@@ -31,7 +35,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleDirectAmbientF2
 open GQ2.FoxH GQ2.Roe.Labute
 open scoped IsMulCommutative
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 private def oneHandleDirectF2Kernel {k : ℕ}
     (ell : ElemDual (Additive (zLayer H k))) : Subgroup (zLayer H k) :=

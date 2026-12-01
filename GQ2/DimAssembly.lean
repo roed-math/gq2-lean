@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.AdmissibleCount
-import GQ2.DeepDuality
-import GQ2.RegularSummand
-import GQ2.Prop32
-import GQ2.Shapiro.Extend
+module
+
+public import GQ2.AdmissibleCount
+public import GQ2.DeepDuality
+public import GQ2.RegularSummand
+public import GQ2.Prop32
+public import GQ2.Shapiro.Extend
+
+@[expose] public section
 
 /-!
 # The parametric `lemma_6_17_dim` assembly

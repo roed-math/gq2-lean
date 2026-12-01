@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.CompletedModTwoFoxBoundary
-import GQ2.Dyadic.Count.ContinuousCochainFiniteLevel
+module
+
+public import GQ2.Dyadic.Count.CompletedModTwoFoxBoundary
+public import GQ2.Dyadic.Count.ContinuousCochainFiniteLevel
+
+@[expose] public section
 
 /-!
 # Finite-refinement assembly for the improved square presentation
@@ -178,10 +182,10 @@ theorem finiteModTwoBarDThree_refine
   ext c p
   exact congrFun (dThree_modTwoRefineThree hWV c) p
 
-private abbrev SqCompletedRelationModule (h : ℕ) :=
+abbrev SqCompletedRelationModule (h : ℕ) :=
   ModTwoCompletedRegularModule (DSq h : Type) Unit
 
-private abbrev SqCompletedGeneratorModule (h : ℕ) :=
+abbrev SqCompletedGeneratorModule (h : ℕ) :=
   ModTwoCompletedRegularModule (DSq h : Type) (Fin (sqRank h))
 
 /-- A low-degree finite-to-completed bar--Fox homotopy at one open-normal quotient.

@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameM
-import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameN
-import GQ2.Dyadic.Instances.StageAbstractionEvenTransgression
-import GQ2.Dyadic.Instances.StageAbstractionEvenFinite
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameM
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFrattiniFrameN
+public import GQ2.Dyadic.Instances.StageAbstractionEvenTransgression
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFinite
+
+@[expose] public section
 
 /-!
 # W51-EV3C2E, part 2: the even level-three base

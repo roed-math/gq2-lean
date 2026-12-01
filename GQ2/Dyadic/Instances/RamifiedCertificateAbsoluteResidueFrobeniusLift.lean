@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueExactSequence
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueReciprocity
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateAbsoluteResidueExactSequence
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueReciprocity
+
+@[expose] public section
 
 /-!
 # The single Frobenius lift behind the absolute residue exact sequence

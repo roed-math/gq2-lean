@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassFourSeed
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassFourSeed
+
+@[expose] public section
 
 /-!
 # Direct finite stages for the one-handle Mpc shift
@@ -30,7 +34,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
 open GQ2.Dyadic.Instances.MpcOneHandleClassFourSeed
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 def oneHandleDirectSet (k : ℕ) : Set (Fin (coreRank 1) → H) :=
   {m | OneHandleModTwoIndep m ∧

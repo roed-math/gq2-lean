@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.CyclotomicKummerBridge
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHigherTransgression
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
+module
+
+public import GQ2.Dyadic.CyclotomicKummerBridge
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHigherTransgression
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
+
+@[expose] public section
 
 /-!
 # The cyclotomic Bockstein class in the higher inflation kernel

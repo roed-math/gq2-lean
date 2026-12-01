@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H2SylowTransfer
-import Mathlib.GroupTheory.PGroup
+module
+
+public import GQ2.Dyadic.Count.H2SylowTransfer
+public import Mathlib.GroupTheory.PGroup
+
+@[expose] public section
 
 /-!
 # Coefficient devissage over a Sylow-2 action image
@@ -308,7 +312,7 @@ theorem h2RightExactAt_of_scalarKernelFactorization
     (hD₂ : ∀ d : D, d + d = 0)
     (hfs : Function.Surjective f) (hgs : Function.Surjective g)
     (hfker : Nat.card ↑f.ker = 2) (hgker : Nat.card ↑g.ker = 2) :
-    H2RightExactAt (g.comp f) continuous_of_discreteTopology
+    H2RightExactAt (G := G) (g.comp f) continuous_of_discreteTopology
       (fun x a ↦ by simp only [AddMonoidHom.comp_apply]; rw [hfG, hgG]) := by
   exact h2RightExactAt_comp f continuous_of_discreteTopology hfG
     g continuous_of_discreteTopology hgG

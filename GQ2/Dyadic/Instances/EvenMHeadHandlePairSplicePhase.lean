@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairPhase
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceSupply
-import GQ2.Dyadic.TameHessianNormalization
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairPhase
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairSpliceSupply
+public import GQ2.Dyadic.TameHessianNormalization
+
+@[expose] public section
 
 /-!
 # The normalized, corrected pair-splice quadratic phase

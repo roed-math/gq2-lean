@@ -1,5 +1,9 @@
-import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
-import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
+module
+
+public import GQ2.Dyadic.MarkedCore.NBasisRowRefinement
+public import GQ2.Dyadic.Instances.StageAbstractionEvenRawSpan
+
+@[expose] public section
 
 /-!
 # The closed derivative-kernel interpolation at the actual M word

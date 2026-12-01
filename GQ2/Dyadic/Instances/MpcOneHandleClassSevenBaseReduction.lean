@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCorrection
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeCorrection
+
+@[expose] public section
 
 /-!
 # Base independence of the one-handle class-seven relative shift
@@ -41,7 +45,7 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeTarget
 open GQ2.Roe.Labute
 open scoped commutatorElement
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 private theorem commP_congr_base {v g g' : levelQuot H 7}
     (hv : v ∈ lambdaImage H 5 7) (hg : g⁻¹ * g' ∈ lambdaImage H 2 7) :

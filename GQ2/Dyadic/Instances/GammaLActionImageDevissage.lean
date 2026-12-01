@@ -1,10 +1,14 @@
 /-
-Copyright (c) 2026 Geoffrey Roe. All rights reserved.
+Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Geoffrey Roe
+Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.GammaLActionImage
-import GQ2.Dyadic.Instances.LExact
+module
+
+public import GQ2.Dyadic.Instances.GammaLActionImage
+public import GQ2.Dyadic.Instances.LExact
+
+@[expose] public section
 
 /-!
 # Action-image devissage for the improved L presentation
@@ -260,7 +264,7 @@ theorem finiteActionImage_stokesDuality_simple
   · exact finiteActionImage_stokesDuality_unramified_simple hM₂ hsimple hτ hq
   · exact finiteActionImage_stokesDuality_ramified_simple hM₂ hsimple hτfpf hq
 
-private theorem continuousSMul_comp_finite
+private theorem continuousSMul_comp_finite_local
     {G C A : Type} [Monoid G] [TopologicalSpace G]
     [Monoid C] [TopologicalSpace C] [DiscreteTopology C]
     [TopologicalSpace A] [DiscreteTopology A] [SMul C A]
@@ -308,7 +312,7 @@ theorem finiteActionImage_stokesDuality
     letI : DistribMulAction ((gamma h q : Type)) V :=
       DistribMulAction.compHom V (finiteActionImageHom h q M).toMonoidHom
     letI : ContinuousSMul ((gamma h q : Type)) V :=
-      continuousSMul_comp_finite (finiteActionImageHom h q M) (fun _ _ ↦ rfl)
+      continuousSMul_comp_finite_local (finiteActionImageHom h q M) (fun _ _ ↦ rfl)
     have hsimpleGamma : IsSimpleModTwo (gamma h q : Type) V := by
       refine ⟨hsimple.1, fun W hW ↦ hsimple.2 W ?_⟩
       intro c v hv
@@ -348,7 +352,7 @@ theorem uniformPushedHsimp_of_actionImage {h q : ℕ} (hq : Even q) :
   letI : DistribMulAction ((gamma h q : Type)) A :=
     DistribMulAction.compHom A rho.toMonoidHom
   letI : ContinuousSMul ((gamma h q : Type)) A :=
-    continuousSMul_comp_finite rho (fun _ _ ↦ rfl)
+    continuousSMul_comp_finite_local rho (fun _ _ ↦ rfl)
   have hdA := finiteActionImage_stokesDuality (h := h) (q := q) (M := A) hA₂ hq
   letI : ContinuousSMul C A := ⟨continuous_of_discreteTopology⟩
   let D := Multiplicative (AddAut A)

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcWordPhaseData
-import GQ2.Dyadic.Instances.WordPhaseCompactMUnramifiedBoundary
-import GQ2.Dyadic.Instances.MpcCandidateFinal
+module
+
+public import GQ2.Dyadic.Instances.MpcWordPhaseData
+public import GQ2.Dyadic.Instances.WordPhaseCompactMUnramifiedBoundary
+public import GQ2.Dyadic.Instances.MpcCandidateFinal
+
+@[expose] public section
 
 /-!
 # The branch-free procyclic-M determinant for sqrt(10)

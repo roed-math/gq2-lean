@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
-import GQ2.Dyadic.SqCore.GradedTwo
+module
+
+public import GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
+public import GQ2.Dyadic.SqCore.GradedTwo
+
+@[expose] public section
 
 /-!
 # The fixed-C neutral-bracket obstruction
@@ -40,14 +44,14 @@ open GQ2.Dyadic.Instances.MpcFixedCRelativeBracketObstruction
 open GQ2.Roe.Labute
 open scoped commutatorElement
 
-private abbrev TestHeis := SqHeis (ZMod 2)
+abbrev TestHeis := SqHeis (ZMod 2)
 
 private def dot6 (v w : Fin (coreRank 1) → ZMod 2) : ZMod 2 :=
   ∑ i, v i * w i
 
-private def orthFirst (_x y : ZMod 2) : ZMod 2 := y
+def orthFirst (_x y : ZMod 2) : ZMod 2 := y
 
-private def orthSecond (x y : ZMod 2) : ZMod 2 :=
+def orthSecond (x y : ZMod 2) : ZMod 2 :=
   if x = 0 ∧ y = 0 then 1 else x
 
 private theorem orthPair_dot (x y : ZMod 2) :
@@ -75,14 +79,14 @@ private def relativePairDetected (l m : Fin (coreRank 1) → ZMod 2) : Prop :=
   ∃ i j : Fin (coreRank 1),
     (4 ≤ (i : ℕ) ∨ 4 ≤ (j : ℕ)) ∧ l i * m j - m i * l j = 1
 
-private def detectorL (c : Fin (coreRank 1) → ZMod 2) :
+def detectorL (c : Fin (coreRank 1) → ZMod 2) :
     Fin (coreRank 1) → ZMod 2 :=
   Pi.single (handleIdxU (0 : Fin 1))
       (orthFirst (c (handleIdxU (0 : Fin 1))) (c (handleIdxV (0 : Fin 1)))) +
     Pi.single (handleIdxV (0 : Fin 1))
       (orthSecond (c (handleIdxU (0 : Fin 1))) (c (handleIdxV (0 : Fin 1))))
 
-private def detectorM (c : Fin (coreRank 1) → ZMod 2) :
+def detectorM (c : Fin (coreRank 1) → ZMod 2) :
     Fin (coreRank 1) → ZMod 2 :=
   Pi.single (2 : Fin (coreRank 1))
       (orthFirst (c (2 : Fin (coreRank 1))) (c (3 : Fin (coreRank 1)))) +
@@ -187,11 +191,11 @@ private theorem exists_relative_pair_detector (c : Fin (coreRank 1) → ZMod 2) 
           omega
         simp [hV, hD]
 
-private def detectorMark (l m : Fin (coreRank 1) → ZMod 2) :
+def detectorMark (l m : Fin (coreRank 1) → ZMod 2) :
     Fin (coreRank 1) → TestHeis :=
   fun i => ⟨l i, m i, 0⟩
 
-private theorem detectorMark_rel (l m : Fin (coreRank 1) → ZMod 2)
+theorem detectorMark_rel (l m : Fin (coreRank 1) → ZMod 2)
     (hgram : evenCupForm l m = 0) : mRelWord 2 (detectorMark l m) = 1 := by
   rw [mRelWord, handleWord_one]
   apply SqHeis.ext
@@ -264,7 +268,7 @@ private theorem dmCoordinateCharacter_detectorM (c : DM 2 1) :
     dmCoordinateCharacter_single_eval]
   exact orthPair_dot _ _
 
-private noncomputable def detectorHom (l m : Fin (coreRank 1) → ZMod 2)
+noncomputable def detectorHom (l m : Fin (coreRank 1) → ZMod 2)
     (hgram : evenCupForm l m = 0) :
     ContinuousMonoidHom (DM 2 1) TestHeis :=
   mLiftHom 2 1 (SqHeis.isProP_two (m := 1) (by rw [Nat.card_zmod]; norm_num))
@@ -377,8 +381,8 @@ private theorem dmForgetHandles_gen_eq_one_of_four_le
   · exact dmForgetHandles_handleU 2 1 j
   · exact dmForgetHandles_handleV 2 1 j
 
-private def testX : TestHeis := ⟨1, 0, 0⟩
-private def testY : TestHeis := ⟨0, 1, 0⟩
+def testX : TestHeis := ⟨1, 0, 0⟩
+def testY : TestHeis := ⟨0, 1, 0⟩
 
 private theorem testHeis_mem_center_of_ab_zero {p : TestHeis}
     (ha : p.a = 0) (hb : p.b = 0) : p ∈ Subgroup.center TestHeis := by
@@ -441,7 +445,7 @@ private theorem testHeis_twoCentralSeries_three_eq_bot :
     (fun p hp => testHeis_center_sq_eq_one p
       (testHeis_twoCentralSeries_two_le_center hp))
 
-private def testMark : Fin (coreRank 1) → TestHeis :=
+def testMark : Fin (coreRank 1) → TestHeis :=
   fullMark testX testY 1 1 (fun _ => testX) (fun _ => testY)
 
 @[simp] theorem testMark_zero : testMark 0 = testX := by
@@ -464,12 +468,12 @@ private def testMark : Fin (coreRank 1) → TestHeis :=
     testMark (handleIdxV (0 : Fin 1)) = testY := by
   simp [testMark]
 
-private theorem testMark_rel : mRelWord 2 testMark = 1 := by
+theorem testMark_rel : mRelWord 2 testMark = 1 := by
   apply SqHeis.ext <;>
     simp [mRelWord, mWord, handleWord, testX, testY, testMark, commP,
       SqHeis.pow_c, CharTwo.two_eq_zero] <;> decide
 
-private noncomputable def testHom :
+noncomputable def testHom :
     ContinuousMonoidHom (DM 2 1) TestHeis :=
   mLiftHom 2 1 (SqHeis.isProP_two (m := 1) (by rw [Nat.card_zmod]; norm_num))
     testMark testMark_rel

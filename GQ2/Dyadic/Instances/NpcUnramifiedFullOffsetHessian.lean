@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.NpcWordPhaseSeam
-import GQ2.Dyadic.Instances.MpcUnramifiedHessian
-import GQ2.Dyadic.Instances.NpcJetGeneral
+module
+
+public import GQ2.Dyadic.Instances.NpcWordPhaseSeam
+public import GQ2.Dyadic.Instances.MpcUnramifiedHessian
+public import GQ2.Dyadic.Instances.NpcJetGeneral
+
+@[expose] public section
 
 /-!
 # The unramified Npc Hessian at full operator-twisted offsets
@@ -38,7 +42,7 @@ section Word
 variable {h : ℕ} (s : C) (vv : Fin (2 + 2 * h + 1) → V)
   (E : Zhat → ℤ) (E₂ : ℤ_[2] → ℤ)
 
-private noncomputable abbrev mu :=
+noncomputable abbrev mu :=
   WordCoh.lift (Certificates.hessMark s (1 : C) vv) (kappa0Cocycle dat hdat)
 
 theorem evalZ_deltaZeroW_one (hV2 : ∀ v : V, v + v = 0) {e : ℕ}

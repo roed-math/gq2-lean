@@ -1,8 +1,12 @@
-import GQ2.Dyadic.MarkedCore.ProTwoRowCorrection
-import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
-import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
-import GQ2.Dyadic.MarkedCore.FreeProTwoFiniteProduct
-import GQ2.Roe.Labute.AdditiveCharacters
+module
+
+public import GQ2.Dyadic.MarkedCore.ProTwoRowCorrection
+public import GQ2.Dyadic.MarkedCore.NPlaneCorrectionKernel
+public import GQ2.Dyadic.MarkedCore.NPlaneKernelDiagonal
+public import GQ2.Dyadic.MarkedCore.FreeProTwoFiniteProduct
+public import GQ2.Roe.Labute.AdditiveCharacters
+
+@[expose] public section
 
 /-!
 # Exact finite-row refinement inside the actual N derivative kernel

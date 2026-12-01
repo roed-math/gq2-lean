@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.Frame
-import GQ2.Dyadic.Projectivity
-import GQ2.SectionNine.Terminal
+module
+
+public import GQ2.Dyadic.Recursion.Frame
+public import GQ2.Dyadic.Projectivity
+public import GQ2.SectionNine.Terminal
+
+@[expose] public section
 
 /-!
 # §9 terminal-case infrastructure at the `K`-boundary (dyadic campaign, ticket SD-R2)
@@ -132,15 +136,15 @@ omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [CommGroup E] [Topolog
 variable {Y : Type} [Group Y] [Finite Y] (D : L92 H Y)
 
 /-- Copy of the `private` `L92.lamQ_mk` (`GQ2/SectionNine/Terminal.lean:433`). -/
-@[simp] private theorem lamQ_mkK (y : Y) :
+@[simp] theorem lamQ_mkK (y : Y) :
     D.lamQ (QuotientGroup.mk y) = QuotientGroup.mk' D.M (D.piY y) := rfl
 
 /-- Copy of the `private` `L92.fibreMulEquiv_apply` (`Terminal.lean:503`). -/
-@[simp] private theorem fibreMulEquiv_applyK (y : Y) :
+@[simp] theorem fibreMulEquiv_applyK (y : Y) :
     (D.fibreMulEquiv y : H × D.Q) = (D.piY y, QuotientGroup.mk y) := rfl
 
 /-- Copy of the `private` `L92.thetaBarQ_mk` (`Terminal.lean:511`). -/
-@[simp] private theorem thetaBarQ_mkK {E' : Type} [Group E'] (θ : Y →* E')
+@[simp] theorem thetaBarQ_mkK {E' : Type} [Group E'] (θ : Y →* E')
     (hE2 : ∀ e : E', e ^ 2 = 1) (y : Y) :
     D.thetaBarQ θ hE2 (QuotientGroup.mk y) = θ y := rfl
 
@@ -159,7 +163,7 @@ private theorem mk_symmK (z : D.fibreSub) :
   exact ((Prod.ext_iff.mp h).2).symm
 
 /-- Copy of the `private` `L92.mkCH_apply` (`Terminal.lean:558`). -/
-@[simp] private theorem mkCH_applyK [TopologicalSpace Y] (y : Y) :
+@[simp] theorem mkCH_applyK [TopologicalSpace Y] (y : Y) :
     D.mkCH y = (QuotientGroup.mk y : D.Q) := rfl
 
 /-- Copy of the `private` `L92.lamQ_surjective` (`Terminal.lean:464`). -/
@@ -207,14 +211,14 @@ noncomputable def qliftHomK (F : BoundaryFrameK q P H E) (D : L92 H Y)
         (continuous_subtype_val.comp b.continuous_toFun))).prodMk g.1.continuous_toFun) _
     exact (continuous_of_discreteTopology (f := D.fibreMulEquiv.symm)).comp hφ
 
-@[simp] private theorem qliftHomK_piY (F : BoundaryFrameK q P H E) (D : L92 H Y)
+@[simp] theorem qliftHomK_piY (F : BoundaryFrameK q P H E) (D : L92 H Y)
     (b : ContinuousMonoidHom Γ ↥(boundarySubgroupQ q nuP)) (g : ContSurj Γ D.Q)
     (h1 : ∀ γ, D.lamQ (g.1 γ) = QuotientGroup.mk' D.M (F.alpha (b γ).val.1)) (γ : Γ) :
     D.piY (qliftHomK F D b g h1 γ) = F.alpha (b γ).val.1 := by
   rw [qliftHomK]
   exact piY_symmK D _
 
-@[simp] private theorem qliftHomK_mk (F : BoundaryFrameK q P H E) (D : L92 H Y)
+@[simp] theorem qliftHomK_mk (F : BoundaryFrameK q P H E) (D : L92 H Y)
     (b : ContinuousMonoidHom Γ ↥(boundarySubgroupQ q nuP)) (g : ContSurj Γ D.Q)
     (h1 : ∀ γ, D.lamQ (g.1 γ) = QuotientGroup.mk' D.M (F.alpha (b γ).val.1)) (γ : Γ) :
     (QuotientGroup.mk (qliftHomK F D b g h1 γ) : D.Q) = g.1 γ := by
@@ -346,7 +350,7 @@ noncomputable def pro2FactorHomK (hP : IsProP 2 P) (pro2 : ContinuousMonoidHom �
   (maxProPHomEquiv hP).symm pro2
 
 omit [T2Space Γ] in
-private theorem pro2FactorHomK_maxProPMk (hP : IsProP 2 P) (pro2 : ContinuousMonoidHom Γ P)
+theorem pro2FactorHomK_maxProPMk (hP : IsProP 2 P) (pro2 : ContinuousMonoidHom Γ P)
     (γ : Γ) : pro2FactorHomK hP pro2 (maxProPMk 2 Γ γ) = pro2 γ :=
   DFunLike.congr_fun ((maxProPHomEquiv hP).apply_symm_apply pro2) γ
 

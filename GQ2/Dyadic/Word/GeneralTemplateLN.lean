@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Words.L
-import GQ2.Dyadic.Words.N0
-import GQ2.Dyadic.Words.Npc
-import GQ2.Dyadic.SelectedEta
+module
+
+public import GQ2.Dyadic.Words.L
+public import GQ2.Dyadic.Words.N0
+public import GQ2.Dyadic.Words.Npc
+public import GQ2.Dyadic.SelectedEta
+
+@[expose] public section
 
 /-!
 # Uniform denotation bridges for the existing L, N0 and displayed Npc factories

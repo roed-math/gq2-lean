@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
-import GQ2.Dyadic.Instances.MpcFieldPivotFiltered
-import GQ2.Dyadic.Instances.M0FamilyField
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
+public import GQ2.Dyadic.Instances.MpcFieldPivotFiltered
+public import GQ2.Dyadic.Instances.M0FamilyField
+
+@[expose] public section
 
 /-!
 # The coordinate-free M-family pivot boundary

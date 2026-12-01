@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.CertificateMain
-import GQ2.Dyadic.Count.Lifts
-import GQ2.Dyadic.Count.ProTwo
-import GQ2.Dyadic.Count.RStage
-import GQ2.Dyadic.Count.Variation
-import GQ2.Dyadic.FieldBranchSelector
+module
+
+public import GQ2.Dyadic.CertificateMain
+public import GQ2.Dyadic.Count.Lifts
+public import GQ2.Dyadic.Count.ProTwo
+public import GQ2.Dyadic.Count.RStage
+public import GQ2.Dyadic.Count.Variation
+public import GQ2.Dyadic.FieldBranchSelector
+
+@[expose] public section
 
 /-!
 # Exact lifting for the compact-N presentation

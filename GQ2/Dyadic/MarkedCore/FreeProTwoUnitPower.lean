@@ -1,4 +1,8 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCharacterCorrection
+
+@[expose] public section
 
 /-!
 # Initial unit-power substitutions in free pro-two groups

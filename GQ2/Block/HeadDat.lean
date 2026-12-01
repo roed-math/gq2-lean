@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Block.Enrichment
-import GQ2.Shapiro.Deepness
+module
+
+public import GQ2.Block.Enrichment
+public import GQ2.Shapiro.Deepness
+
+@[expose] public section
 
 /-!
 # The head-inflated block enrichment (`blockEnrichmentD`)
@@ -71,7 +75,7 @@ noncomputable def headEquiv : (Y ⧸ T.LY) ≃* H :=
 
 omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [TopologicalSpace E] [DiscreteTopology E]
   [Finite E] [TopologicalSpace Y] [DiscreteTopology Y] in
-@[simp] private theorem headEquiv_mk (y : Y) :
+@[simp] theorem headEquiv_mk (y : Y) :
     headEquiv T (QuotientGroup.mk' T.LY y) = T.piY y :=
   show QuotientGroup.lift T.LY T.piY (le_of_eq T.ker_piY.symm)
       (QuotientGroup.mk' T.LY y) = T.piY y from QuotientGroup.lift_mk' _ _ _
@@ -92,7 +96,7 @@ noncomputable def blockPiCH : (Y ⧸ Blk.K) →* H :=
 omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [TopologicalSpace E] [DiscreteTopology E]
   [Finite E] [TopologicalSpace Y] [DiscreteTopology Y] [Blk.frattiniK.Normal]
   [(Blk.S.subgroupOf Blk.P).Normal] in
-@[simp] private theorem blockPiCH_mk (y : Y) :
+@[simp] theorem blockPiCH_mk (y : Y) :
     blockPiCH T Blk (QuotientGroup.mk' Blk.K y) = T.piY y :=
   QuotientGroup.lift_mk' _ _ _
 

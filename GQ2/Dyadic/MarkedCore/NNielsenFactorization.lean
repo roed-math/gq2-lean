@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5.1
 -/
-import GQ2.Dyadic.MarkedCore.NNielsenGenerators
-import GQ2.Dyadic.MarkedCore.NStabilizerFullLift
+module
+
+public import GQ2.Dyadic.MarkedCore.NNielsenGenerators
+public import GQ2.Dyadic.MarkedCore.NStabilizerFullLift
+
+@[expose] public section
 
 /-!
 # The N frame-stabilizer factorization into the six Nielsen families
@@ -1032,7 +1036,7 @@ example (P : NStabParam) (hP : P.Admissible) :
 example : (nFamN5 1).act ((0 : ZMod 2), 0, 0, 1) = ((1 : ZMod 2), 0, 0, 1) := by
   rw [nFamN5_act]; simp
 
-private theorem nNielsenFac_nRed_two : nRed (2 : ℤ_[2]) = 0 := by
+theorem nNielsenFac_nRed_two : nRed (2 : ℤ_[2]) = 0 := by
   rw [show (2 : ℤ_[2]) = ((2 : ℕ) : ℤ_[2]) by norm_num, map_natCast]
   decide
 
@@ -1040,7 +1044,7 @@ private theorem nNielsenFac_nRed_two : nRed (2 : ℤ_[2]) = 0 := by
 example : (nFamN5 2).act ((0 : ZMod 2), 0, 0, 1) = ((0 : ZMod 2), 0, 0, 1) := by
   rw [nFamN5_act, nNielsenFac_nRed_two]; simp
 
-private theorem nNielsenFac_det_one : IsUnit (1 : Matrix (Fin 2) (Fin 2) ℤ_[2]).det := by
+theorem nNielsenFac_det_one : IsUnit (1 : Matrix (Fin 2) (Fin 2) ℤ_[2]).det := by
   rw [Matrix.det_one]; exact isUnit_one
 
 /-- The block factorization at the identity matrix, whose `(1,0)` entry is *not* a unit (the

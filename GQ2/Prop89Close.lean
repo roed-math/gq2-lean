@@ -3,19 +3,23 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.KeystoneDelta
-import GQ2.RStage.Local
-import GQ2.Half139Local
-import GQ2.HalfTorsorGammaA
-import GQ2.FinitelyGenerated
-import GQ2.Phase140.LIndep
-import GQ2.GaussZ.Reduction
-import GQ2.Phase140.Assembly
-import GQ2.RStage.GammaA
-import GQ2.Phase140.Local
-import GQ2.CardH2GammaA
-import GQ2.Phase140.GammaA
-import GQ2.MStageCountGammaA
+module
+
+public import GQ2.KeystoneDelta
+public import GQ2.RStage.Local
+public import GQ2.Half139Local
+public import GQ2.HalfTorsorGammaA
+public import GQ2.FinitelyGenerated
+public import GQ2.Phase140.LIndep
+public import GQ2.GaussZ.Reduction
+public import GQ2.Phase140.Assembly
+public import GQ2.RStage.GammaA
+public import GQ2.Phase140.Local
+public import GQ2.CardH2GammaA
+public import GQ2.Phase140.GammaA
+public import GQ2.MStageCountGammaA
+
+@[expose] public section
 
 /-!
 # Proposition 8.9 at the concrete block frame

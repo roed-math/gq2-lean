@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMChangedWordCertificate
-import GQ2.Dyadic.Instances.FieldFlexibleEvenMFinal
+module
+
+public import GQ2.Dyadic.Instances.EvenMChangedWordCertificate
+public import GQ2.Dyadic.Instances.FieldFlexibleEvenMFinal
+
+@[expose] public section
 
 /-!
 # Field assembly for changed even-M presentation words

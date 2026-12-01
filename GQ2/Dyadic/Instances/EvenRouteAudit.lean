@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenAlphaTwo
-import GQ2.Dyadic.Instances.EvenRouteCarried
-import GQ2.Dyadic.Instances.EvenSlotZero
-import GQ2.Dyadic.SqCore.GradedFourMirror
-import GQ2.Dyadic.SqCore.GradedLatticeWide
+module
+
+public import GQ2.Dyadic.Instances.EvenAlphaTwo
+public import GQ2.Dyadic.Instances.EvenRouteCarried
+public import GQ2.Dyadic.Instances.EvenSlotZero
+public import GQ2.Dyadic.SqCore.GradedFourMirror
+public import GQ2.Dyadic.SqCore.GradedLatticeWide
+
+@[expose] public section
 
 /-!
 # W57-REAUDIT: what the wave-56 lanes proved about each other, and did not compose

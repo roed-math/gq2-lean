@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.GaussZ.Reduction
-import GQ2.IotaBridge
-import GQ2.Shapiro.Ledger
-import GQ2.UnramifiedModel
-import GQ2.DetRamified
+module
+
+public import GQ2.GaussZ.Reduction
+public import GQ2.IotaBridge
+public import GQ2.Shapiro.Ledger
+public import GQ2.UnramifiedModel
+public import GQ2.DetRamified
+
+@[expose] public section
 
 /-!
 # The local (83)-evaluation — the `VCocycle ↔ H¹` transport and the pinned Gauss value
@@ -116,7 +120,7 @@ noncomputable def h1OfVQuot (hcomp : ∀ (γ : Γ) (v : DD.Vmod), γ • v = rho
     rw [hbγ γ, hcomp γ w]
     abel
 
-@[simp] private theorem h1OfVQuot_mk (hcomp : ∀ (γ : Γ) (v : DD.Vmod), γ • v = rho0 DD ρ γ • v)
+@[simp] theorem h1OfVQuot_mk (hcomp : ∀ (γ : Γ) (v : DD.Vmod), γ • v = rho0 DD ρ γ • v)
     (c : VCocycle DD ρ) :
     h1OfVQuot hcomp (QuotientAddGroup.mk c) = H1mk Γ DD.Vmod (toZ1 hcomp c) := rfl
 

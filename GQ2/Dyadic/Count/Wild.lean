@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.CertificateMain
-import GQ2.Dyadic.Count.Routine
-import GQ2.Dyadic.Words.N0
-import GQ2.Dyadic.Words.L
-import GQ2.Dyadic.Words.Npc
-import GQ2.Dyadic.Words.M0
-import GQ2.Dyadic.Words.Mpc
+module
+
+public import GQ2.Dyadic.CertificateMain
+public import GQ2.Dyadic.Count.Routine
+public import GQ2.Dyadic.Words.N0
+public import GQ2.Dyadic.Words.L
+public import GQ2.Dyadic.Words.Npc
+public import GQ2.Dyadic.Words.M0
+public import GQ2.Dyadic.Words.Mpc
+
+@[expose] public section
 
 /-!
 # `WordCertificate.hwild` (dyadic campaign, ticket CB-W)

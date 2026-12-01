@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3FiniteBarFoxChainHomotopy
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.CategoryTheory.CofilteredSystem
-import Mathlib.Data.Finsupp.Fintype
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import GQ2.Dyadic.Count.H3FiniteBarFoxChainHomotopy
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.CategoryTheory.CofilteredSystem
+public import Mathlib.Data.Finsupp.Fintype
+public import Mathlib.LinearAlgebra.StdBasis
+
+@[expose] public section
 
 /-!
 # Lifting the universal relation-kernel comparison to the completed one-relator module
@@ -38,11 +42,11 @@ open GQ2.ContCoh GQ2.FoxH
 open GQ2.Dyadic.SqCore
 open CategoryTheory
 
-private abbrev SqInputThree (h : ℕ)
+abbrev SqInputThree (h : ℕ)
     (V : OpenNormalSubgroup (DSq h : Type)) :=
   FiniteModTwoBarCochainThree ((DSq h : Type) ⧸ V.toSubgroup)
 
-private abbrev SqInputThreeBasisIndex (h : ℕ)
+abbrev SqInputThreeBasisIndex (h : ℕ)
     (V : OpenNormalSubgroup (DSq h : Type)) :=
   ((DSq h : Type) ⧸ V.toSubgroup) ×
     ((DSq h : Type) ⧸ V.toSubgroup) ×

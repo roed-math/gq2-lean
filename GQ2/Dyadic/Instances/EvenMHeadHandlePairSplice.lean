@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalizedUnramified
-import GQ2.Dyadic.Instances.TameSpliceActionImage
-import GQ2.Dyadic.TameSpliceUnramifiedStokes
-import GQ2.Dyadic.Instances.N0M0CompactBranches
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairScalar
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormalizedUnramified
+public import GQ2.Dyadic.Instances.TameSpliceActionImage
+public import GQ2.Dyadic.TameSpliceUnramifiedStokes
+public import GQ2.Dyadic.Instances.N0M0CompactBranches
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairScalar
+
+@[expose] public section
 
 /-!
 # Complete finite-coefficient Stokes supply for the normalized M0 splice

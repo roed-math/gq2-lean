@@ -410,7 +410,8 @@ def proof_probe(family):
     refs, standing = references(family), standing_references(family)
     if not all(re.fullmatch(r"GQ2(?:\.[A-Za-z0-9_]+)+", ref) for ref in refs + standing):
         raise TemplateError("unsafe or malformed declaration name")
-    lines = ["import " + module for module in IMPORTS[family]]
+    lines = (["module", ""] + ["public import " + module for module in IMPORTS[family]]
+             + ["public import Lean"])
     lines += ["", "open Lean", "", "private def packetPins : List Name := ["]
     lines += [("  " if i == 0 else "  , ") + "``" + ref for i, ref in enumerate(refs)]
     lines += ["  ]", "", "private def standingPins : List Name := ["]

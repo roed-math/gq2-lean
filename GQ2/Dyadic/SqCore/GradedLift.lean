@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedFour
+module
+
+public import GQ2.Dyadic.SqCore.GradedFour
+
+@[expose] public section
 
 /-!
 # W52-LIFT: the level-wise lift engine, instantiated at stage 3 → 4

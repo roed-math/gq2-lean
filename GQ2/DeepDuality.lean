@@ -381,7 +381,7 @@ def evalDualHom {W : Type} [AddCommGroup W] : W →+ ((W →+ ZMod 2) →+ ZMod 
   map_zero' := by ext φ; exact map_zero φ
   map_add' := fun x y => by ext φ; exact map_add φ x y
 
-@[simp] private theorem evalDualHom_apply {W : Type} [AddCommGroup W] (w : W) (φ : W →+ ZMod 2) :
+@[simp] theorem evalDualHom_apply {W : Type} [AddCommGroup W] (w : W) (φ : W →+ ZMod 2) :
     evalDualHom w φ = φ w := rfl
 
 /-- **The double-dual evaluation is an isomorphism** for a finite 2-torsion group:

@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.Instances.OddIdentification
-import GQ2.Dyadic.Instances.GammaLSqCupAdaptedFrameGeneration
-import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
-import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkingAudit
+module
+
+public import GQ2.Dyadic.Instances.OddIdentification
+public import GQ2.Dyadic.Instances.GammaLSqCupAdaptedFrameGeneration
+public import GQ2.Dyadic.Instances.SqModelPresentingFrameCupAdapted
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkingAudit
+
+@[expose] public section
 
 /-!
 # The odd seam  (dyadic campaign, lane W82-SEAM)
@@ -420,7 +424,7 @@ private lemma oddSeam_nsmul_eq_zero {n : ℕ} (hn : 0 < n) {b : ℤ_[2]} (hb : n
   · exact h1
 
 /-- A finite-order element of the model has zero `ℤ₂`-components. -/
-private lemma oddSeamFinOrder_model {h : ℕ} {a : ZMod 2} {b c : ℤ_[2]}
+lemma oddSeamFinOrder_model {h : ℕ} {a : ZMod 2} {b c : ℤ_[2]}
     {f : Fin (2 * h) → ℤ_[2]} (hfin : IsOfFinOrder (ofAdd (a, b, c, f) : OddSeamModel h)) :
     b = 0 ∧ c = 0 ∧ f = 0 := by
   rw [isOfFinOrder_iff_pow_eq_one] at hfin

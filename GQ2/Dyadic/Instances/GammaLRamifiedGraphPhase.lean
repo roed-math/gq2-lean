@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.GammaLGraphHessian
-import GQ2.Dyadic.Instances.GammaLRamifiedPhase
+module
+
+public import GQ2.Dyadic.Instances.GammaLGraphHessian
+public import GQ2.Dyadic.Instances.GammaLRamifiedPhase
+
+@[expose] public section
 
 /-!
 # Ramified graph normal forms for the improved L phase

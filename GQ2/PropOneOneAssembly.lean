@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.AnabelianBridge
-import GQ2.Orientation
-import GQ2.Foundations.Interfaces
+module
+
+public import GQ2.AnabelianBridge
+public import GQ2.Orientation
+public import GQ2.Foundations.Interfaces
+
+@[expose] public section
 
 /-!
 # Proposition 1.1 — the assembly
@@ -66,7 +70,7 @@ noncomputable def topAbLiftHom (f : ContinuousMonoidHom G H) :
       exact isClosed_singleton.preimage (continuous_abMk.comp f.continuous_toFun)),
     (QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr (continuous_abMk.comp f.continuous_toFun)⟩
 
-@[simp] private lemma topAbLiftHom_abMk (f : ContinuousMonoidHom G H) (g : G) :
+@[simp] lemma topAbLiftHom_abMk (f : ContinuousMonoidHom G H) (g : G) :
     topAbLiftHom f (abMk g) = abMk (f g) := rfl
 
 end FunctorialAb
@@ -91,14 +95,14 @@ noncomputable def topAbCongr {G H : Type*} [Group G] [TopologicalSpace G] [IsTop
           simp only [topAbLiftHom_abMk]
           exact congrArg abMk (φ.apply_symm_apply h)⟩)
 
-@[simp] private lemma topAbCongr_abMk {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+@[simp] lemma topAbCongr_abMk {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
     [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     [CompactSpace H] [T2Space H] [TotallyDisconnectedSpace H]
     (φ : ContinuousMulEquiv G H) (g : G) :
     topAbCongr φ (abMk g) = abMk (φ g) := rfl
 
-@[simp] private lemma topAbCongr_symm_abMk {G H : Type*} [Group G] [TopologicalSpace G]
+@[simp] lemma topAbCongr_symm_abMk {G H : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
     [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     [CompactSpace H] [T2Space H] [TotallyDisconnectedSpace H]
@@ -157,10 +161,10 @@ noncomputable def chiG [LiteratureInputs] :
     ContinuousMonoidHom (topAbelianization (maxProPQuotient 2 AbsGalQ2)) ℤ_[2]ˣ :=
   abDescend ⟨orientBundle.chiTwo, orientBundle.continuous_chiTwo⟩
 
-@[simp] private lemma chiD0_abMk [LiteratureInputs] (d : (D0 : Type)) :
+@[simp] lemma chiD0_abMk [LiteratureInputs] (d : (D0 : Type)) :
     chiD0 (abMk d) = orientBundle.chiTwo (orientBundle.equiv.symm d) := rfl
 
-@[simp] private lemma chiG_abMk [LiteratureInputs] (h : (maxProPQuotient 2 AbsGalQ2 : Type)) :
+@[simp] lemma chiG_abMk [LiteratureInputs] (h : (maxProPQuotient 2 AbsGalQ2 : Type)) :
     chiG (abMk h) = orientBundle.chiTwo h := rfl
 
 private lemma chiD0_A [LiteratureInputs] : chiD0 (abMk d0A) = -1 := orientBundle.chi_A
@@ -234,7 +238,7 @@ noncomputable def unitNegThree : ℤ_[2]ˣ :=
   (isUnit_intCast_of_odd (⟨-2, by ring⟩ : Odd (-3 : ℤ))).unit
 
 omit [CompactSpace AbsGalQ2] [TotallyDisconnectedSpace AbsGalQ2] in
-@[simp] private lemma unitNegThree_val : (unitNegThree : ℤ_[2]) = -3 := by
+@[simp] lemma unitNegThree_val : (unitNegThree : ℤ_[2]) = -3 := by
   rw [unitNegThree, IsUnit.unit_spec]; push_cast; ring
 
 omit [CompactSpace AbsGalQ2] [TotallyDisconnectedSpace AbsGalQ2] in

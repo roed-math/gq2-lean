@@ -55,10 +55,10 @@ noncomputable def unitBall : OpenAddSubgroup ↥k := closedBall_openAddSubgroup 
 noncomputable def dyadicBall : OpenAddSubgroup ↥k :=
   closedBall_openAddSubgroup ↥k (r := ‖(2 : ℚ̄₂)‖) (norm_pos_iff.mpr two_ne_zero)
 
-@[simp] private theorem mem_unitBall {x : ↥k} : x ∈ (unitBall k).toAddSubgroup ↔ ‖x‖ ≤ 1 :=
+@[simp] theorem mem_unitBall {x : ↥k} : x ∈ (unitBall k).toAddSubgroup ↔ ‖x‖ ≤ 1 :=
   mem_closedBall_zero_iff
 
-@[simp] private theorem mem_dyadicBall {x : ↥k} :
+@[simp] theorem mem_dyadicBall {x : ↥k} :
     x ∈ (dyadicBall k).toAddSubgroup ↔ ‖x‖ ≤ ‖(2 : ℚ̄₂)‖ := mem_closedBall_zero_iff
 
 /-- The `ℚ₂`-value `‖(2 : ↥k)‖` is `‖(2 : ℚ̄₂)‖` (the norm on `↥k` restricts `ℚ̄₂`'s). -/

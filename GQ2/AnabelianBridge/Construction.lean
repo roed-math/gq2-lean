@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionThree
-import GQ2.AppendixB
-import GQ2.PeripheralAction
-import GQ2.ZtwoPowering
-import GQ2.FrattiniCriterion
-import GQ2.FinitelyGenerated
+module
+
+public import GQ2.SectionThree
+public import GQ2.AppendixB
+public import GQ2.PeripheralAction
+public import GQ2.ZtwoPowering
+public import GQ2.FrattiniCriterion
+public import GQ2.FinitelyGenerated
+
+@[expose] public section
 
 /-!
 # Construction of the anabelian bridge and lifting automorphisms
@@ -177,13 +181,13 @@ section ConjPAlgebra
 
 variable {G : Type*} [Group G]
 
-@[simp] private lemma conjP_mul (x y c : G) : conjP x c * conjP y c = conjP (x * y) c := by
+@[simp] lemma conjP_mul (x y c : G) : conjP x c * conjP y c = conjP (x * y) c := by
   simp [conjP, mul_assoc]
 
-@[simp] private lemma conjP_inv (x c : G) : (conjP x c)⁻¹ = conjP x⁻¹ c := by
+@[simp] lemma conjP_inv (x c : G) : (conjP x c)⁻¹ = conjP x⁻¹ c := by
   simp [conjP, mul_assoc]
 
-@[simp] private lemma conjP_pow (x c : G) (n : ℕ) : conjP x c ^ n = conjP (x ^ n) c := by
+@[simp] lemma conjP_pow (x c : G) (n : ℕ) : conjP x c ^ n = conjP (x ^ n) c := by
   induction n with
   | zero => simp [conjP]
   | succ k ih => rw [pow_succ, pow_succ, ih, conjP_mul]
@@ -225,14 +229,14 @@ noncomputable def deltaLift (hH : IsProP 2 H) (m : Fin 2 → H) :
   (maxProPHomEquiv hH).symm
     ((FreeProfiniteGroup.homEquiv (Fin 2) (ProfiniteGrp.of H)).symm m).hom
 
-@[simp] private lemma deltaLift_P (hH : IsProP 2 H) (m : Fin 2 → H) :
+@[simp] lemma deltaLift_P (hH : IsProP 2 H) (m : Fin 2 → H) :
     deltaLift hH m deltaP = m 0 := by
   show ((maxProPHomEquiv hH).symm _)
     (maxProPMk 2 (FreeProfiniteGroup (Fin 2)) (FreeProfiniteGroup.of 0)) = m 0
   rw [maxProPHomEquiv_symm_apply_maxProPMk]
   exact FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-@[simp] private lemma deltaLift_T (hH : IsProP 2 H) (m : Fin 2 → H) :
+@[simp] lemma deltaLift_T (hH : IsProP 2 H) (m : Fin 2 → H) :
     deltaLift hH m deltaT = m 1 := by
   show ((maxProPHomEquiv hH).symm _)
     (maxProPMk 2 (FreeProfiniteGroup (Fin 2)) (FreeProfiniteGroup.of 1)) = m 1
@@ -271,7 +275,7 @@ noncomputable def d0Lift (hH : IsProP 2 H) (m : Fin 3 → H)
           rw [hker]
           exact isClosed_singleton.preimage f.continuous_toFun))
 
-@[simp] private lemma d0Lift_A (hH : IsProP 2 H) (m : Fin 3 → H)
+@[simp] lemma d0Lift_A (hH : IsProP 2 H) (m : Fin 3 → H)
     (hrel : m 0 ^ 2 * m 1 ^ 4 * commP (m 1) (m 2) = 1) :
     d0Lift hH m hrel d0A = m 0 := by
   show ((maxProPHomEquiv hH).symm _) (maxProPMk 2 D0Full
@@ -279,7 +283,7 @@ noncomputable def d0Lift (hH : IsProP 2 H) (m : Fin 3 → H)
   exact (maxProPHomEquiv_symm_apply_maxProPMk _ _ _).trans
     ((quotientLift_quotientMk _ _ _ _).trans (FreeProfiniteGroup.homEquiv_symm_of _ _ _))
 
-@[simp] private lemma d0Lift_S (hH : IsProP 2 H) (m : Fin 3 → H)
+@[simp] lemma d0Lift_S (hH : IsProP 2 H) (m : Fin 3 → H)
     (hrel : m 0 ^ 2 * m 1 ^ 4 * commP (m 1) (m 2) = 1) :
     d0Lift hH m hrel d0S = m 1 := by
   show ((maxProPHomEquiv hH).symm _) (maxProPMk 2 D0Full
@@ -287,7 +291,7 @@ noncomputable def d0Lift (hH : IsProP 2 H) (m : Fin 3 → H)
   exact (maxProPHomEquiv_symm_apply_maxProPMk _ _ _).trans
     ((quotientLift_quotientMk _ _ _ _).trans (FreeProfiniteGroup.homEquiv_symm_of _ _ _))
 
-@[simp] private lemma d0Lift_Y (hH : IsProP 2 H) (m : Fin 3 → H)
+@[simp] lemma d0Lift_Y (hH : IsProP 2 H) (m : Fin 3 → H)
     (hrel : m 0 ^ 2 * m 1 ^ 4 * commP (m 1) (m 2) = 1) :
     d0Lift hH m hrel d0Y = m 2 := by
   show ((maxProPHomEquiv hH).symm _) (maxProPMk 2 D0Full
@@ -486,10 +490,10 @@ theorem peripheral_identity (R : PeripheralCyclotomicAction) (u : ℤ_[2]ˣ) :
 noncomputable def lambdaHom : ContinuousMonoidHom (Delta : Type) (D0 : Type) :=
   deltaLift isProP_d0 ![d0S ^ 3, (d0S ^ 3)⁻¹ * (d0A ^ 2)⁻¹]
 
-@[simp] private lemma lambdaHom_P : lambdaHom deltaP = d0S ^ 3 :=
+@[simp] lemma lambdaHom_P : lambdaHom deltaP = d0S ^ 3 :=
   deltaLift_P _ _
 
-@[simp] private lemma lambdaHom_T : lambdaHom deltaT = (d0S ^ 3)⁻¹ * (d0A ^ 2)⁻¹ :=
+@[simp] lemma lambdaHom_T : lambdaHom deltaT = (d0S ^ 3)⁻¹ * (d0A ^ 2)⁻¹ :=
   deltaLift_T _ _
 
 /-- The Demushkin relation in HNN form (paper (16)): `y⁻¹sy = s⁻³a⁻²` in `D₀`. -/
@@ -584,13 +588,13 @@ noncomputable def psiHom : ContinuousMonoidHom (D0 : Type) (D0 : Type) :=
       (lambdaHom (R.cP u))⁻¹ * d0Y * lambdaHom (R.cT u)]
     (psi_relator R u)
 
-@[simp] private lemma psiHom_A : psiHom R u d0A = conjP (d0A ^ᶻ R.ι u) (lambdaHom (R.cC u)) :=
+@[simp] lemma psiHom_A : psiHom R u d0A = conjP (d0A ^ᶻ R.ι u) (lambdaHom (R.cC u)) :=
   d0Lift_A _ _ _
 
-@[simp] private lemma psiHom_S : psiHom R u d0S = conjP (d0S ^ᶻ R.ι u) (lambdaHom (R.cP u)) :=
+@[simp] lemma psiHom_S : psiHom R u d0S = conjP (d0S ^ᶻ R.ι u) (lambdaHom (R.cP u)) :=
   d0Lift_S _ _ _
 
-@[simp] private lemma psiHom_Y :
+@[simp] lemma psiHom_Y :
     psiHom R u d0Y = (lambdaHom (R.cP u))⁻¹ * d0Y * lambdaHom (R.cT u) :=
   d0Lift_Y _ _ _
 
@@ -681,7 +685,7 @@ noncomputable def psiEquiv : ContinuousMulEquiv (D0 : Type) (D0 : Type) :=
     ⟨profinite_hopfian d0_topologicallyFinGen (psiHom R u) (psiHom_surjective R u),
       psiHom_surjective R u⟩
 
-@[simp] private lemma psiEquiv_apply (x : (D0 : Type)) : psiEquiv R u x = psiHom R u x := rfl
+@[simp] lemma psiEquiv_apply (x : (D0 : Type)) : psiEquiv R u x = psiHom R u x := rfl
 
 end Psi
 
@@ -856,7 +860,7 @@ lemma conjP_conjP {G : Type*} [Group G] (x c d : G) :
   simp only [conjP]
   group
 
-@[simp] private lemma conjP_one {G : Type*} [Group G] (x : G) : conjP x 1 = x := by
+@[simp] lemma conjP_one {G : Type*} [Group G] (x : G) : conjP x 1 = x := by
   simp [conjP]
 
 /-- The shear marking respects the Demushkin relator (paper (19)):
@@ -880,9 +884,9 @@ lemma theta_relator (b : ℤ_[2]) :
 noncomputable def thetaHom (b : ℤ_[2]) : ContinuousMonoidHom (D0 : Type) (D0 : Type) :=
   d0Lift isProP_d0 ![conjP d0A (sPow b), d0S, d0Y * sPow b] (theta_relator b)
 
-@[simp] private lemma thetaHom_A (b : ℤ_[2]) : thetaHom b d0A = conjP d0A (sPow b) := d0Lift_A _ _ _
-@[simp] private lemma thetaHom_S (b : ℤ_[2]) : thetaHom b d0S = d0S := d0Lift_S _ _ _
-@[simp] private lemma thetaHom_Y (b : ℤ_[2]) : thetaHom b d0Y = d0Y * sPow b := d0Lift_Y _ _ _
+@[simp] lemma thetaHom_A (b : ℤ_[2]) : thetaHom b d0A = conjP d0A (sPow b) := d0Lift_A _ _ _
+@[simp] lemma thetaHom_S (b : ℤ_[2]) : thetaHom b d0S = d0S := d0Lift_S _ _ _
+@[simp] lemma thetaHom_Y (b : ℤ_[2]) : thetaHom b d0Y = d0Y * sPow b := d0Lift_Y _ _ _
 
 /-- Extensionality on `D₀`: continuous homs agreeing on the three marked generators agree. -/
 lemma d0Hom_ext {H : Type*} [Group H] [TopologicalSpace H] [T2Space H]
@@ -935,7 +939,7 @@ noncomputable def thetaEquiv (b : ℤ_[2]) : ContinuousMulEquiv (D0 : Type) (D0 
           rwa [neg_neg] at h,
         fun x => thetaHom_comp_neg b x⟩)
 
-@[simp] private lemma thetaEquiv_apply (b : ℤ_[2]) (x : (D0 : Type)) :
+@[simp] lemma thetaEquiv_apply (b : ℤ_[2]) (x : (D0 : Type)) :
     thetaEquiv b x = thetaHom b x := rfl
 
 end Shear

@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenPerK
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDerivationCocycle
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageRankOne
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenPerK
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageDerivationCocycle
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStageRankOne
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+
+@[expose] public section
 
 /-!
 # W65-HFAM: the even derivation family, constructed where it can be and calibrated where it
@@ -229,7 +233,7 @@ section Model
 
 /-- The finite lift group is pro-`2` (the third private clone of this fifteen-line count; the
 committed original and both prior clones are `private`). -/
-private theorem evenFam_isProP_WL {N : ℕ} (hN : 1 ≤ N) : IsProP 2 (WL N) := by
+theorem evenFam_isProP_WL {N : ℕ} (hN : 1 ≤ N) : IsProP 2 (WL N) := by
   refine isProP_of_isPGroup (IsPGroup.of_card (n := N + (N - 1)) ?_)
   have h1 : Nat.card (WL N) = Nat.card (ZMod (2 ^ N)) * Nat.card ((ZMod (2 ^ N))ˣ) := by
     rw [Nat.card_congr (FoxH.WordLift.equivProd (A := ZMod (2 ^ N)) (C := (ZMod (2 ^ N))ˣ)),

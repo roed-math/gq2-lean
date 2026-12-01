@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MCompactFlexibleCertificate
-import GQ2.Dyadic.Instances.MpcFlexibleCertificate
-import GQ2.Dyadic.WordCertificateRNTransport
+module
+
+public import GQ2.Dyadic.Instances.MCompactFlexibleCertificate
+public import GQ2.Dyadic.Instances.MpcFlexibleCertificate
+public import GQ2.Dyadic.WordCertificateRNTransport
+
+@[expose] public section
 
 /-!
 # Corrected even-M certificates after a word change

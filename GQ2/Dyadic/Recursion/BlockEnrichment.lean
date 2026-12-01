@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.BlockFormFields
-import GQ2.Dyadic.Recursion.Block
-import GQ2.Dyadic.Recursion.Kappa
-import GQ2.Block.Enrichment
+module
+
+public import GQ2.Dyadic.Recursion.BlockFormFields
+public import GQ2.Dyadic.Recursion.Block
+public import GQ2.Dyadic.Recursion.Kappa
+public import GQ2.Block.Enrichment
+
+@[expose] public section
 
 /-!
 # The concrete block enrichment at a general residue cardinality (ticket SD-R1)

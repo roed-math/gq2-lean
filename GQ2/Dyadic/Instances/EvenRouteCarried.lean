@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.StageAbstractionEvenFlip
-import GQ2.Dyadic.Instances.EvenDeepIsotropy
-import GQ2.Dyadic.Instances.EvenRouteWitness
+module
+
+public import GQ2.Dyadic.Instances.StageAbstractionEvenFlip
+public import GQ2.Dyadic.Instances.EvenDeepIsotropy
+public import GQ2.Dyadic.Instances.EvenRouteWitness
+
+@[expose] public section
 
 /-!
 # W56-RECUT: the even route's carried inputs, re-cut to what waves 54 and 55 left true

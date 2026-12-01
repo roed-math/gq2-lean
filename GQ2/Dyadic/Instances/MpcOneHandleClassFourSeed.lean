@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcBalancedTargetCABDObstruction
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCABDObstruction
+
+@[expose] public section
 
 /-!
 # A concrete class-four seed at one handle
@@ -31,7 +35,7 @@ open GQ2.Dyadic.Instances.MpcGeneralHandleDefectAbsorption
 open GQ2.Dyadic.Instances.MpcOneHandleBalancedLimit
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
+abbrev H := DM 2 1
 
 def oneHandleW4 : H := commP (dmD 2 1) (dmB 2 1)
 

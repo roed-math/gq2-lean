@@ -1,5 +1,9 @@
-import GQ2.ProTwoFiniteProduct
-import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
+module
+
+public import GQ2.ProTwoFiniteProduct
+public import GQ2.Dyadic.MarkedCore.FreeProTwoCommutatorShear
+
+@[expose] public section
 
 /-! # The actual free pro-two tuple group is pro-two -/
 

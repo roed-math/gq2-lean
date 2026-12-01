@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Certificates.M0Assembly
-import GQ2.Dyadic.Instances.MpcJetGeneral
-import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
+module
+
+public import GQ2.Dyadic.Certificates.M0Assembly
+public import GQ2.Dyadic.Instances.MpcJetGeneral
+public import GQ2.Dyadic.Instances.WordPhaseCompactMRamifiedData
+
+@[expose] public section
 
 /-!
 # Compact-M phase data with handles

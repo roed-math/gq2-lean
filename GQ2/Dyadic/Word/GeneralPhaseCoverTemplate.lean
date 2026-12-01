@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Word.GeneralPhaseTemplate
+module
+
+public import GQ2.Dyadic.Word.GeneralPhaseTemplate
+
+@[expose] public section
 
 /-!
 # STAGED typed data for the compact phase-cover certificate
@@ -125,7 +129,7 @@ def InputTerm.toJson : InputTerm → String
   | .zero => "{\"op\":\"zero\"}"
   | .input => "{\"op\":\"input\"}"
 
-private def jsonArray (xs : List String) : String := "[" ++ String.intercalate "," xs ++ "]"
+def jsonArray (xs : List String) : String := "[" ++ String.intercalate "," xs ++ "]"
 
 def Embedding.toJson {h : ℕ} (e : Embedding h) : String :=
   jsonArray ((coordinateList h).map fun c =>

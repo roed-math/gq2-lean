@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.DyadicPresentation
-import GQ2.BoundaryConstruction
+module
+
+public import GQ2.DyadicPresentation
+public import GQ2.BoundaryConstruction
+
+@[expose] public section
 
 /-!
 # The Nielsen isomorphism `D₀ ≅ Π`
@@ -74,15 +78,15 @@ theorem commP_d0Y_d0S : commP d0Y d0S = d0A ^ 2 * d0S ^ 4 := by
 noncomputable def piToD0Base : FreeProfiniteGroup (Fin 3) ⟶ D0 :=
   (FreeProfiniteGroup.homEquiv (Fin 3) D0).symm ![d0S, (d0S ^ 2)⁻¹ * d0A⁻¹, d0Y]
 
-@[simp] private lemma piToD0Base_of0 : piToD0Base.hom.toMonoidHom (FreeProfiniteGroup.of 0) = d0S :=
+@[simp] lemma piToD0Base_of0 : piToD0Base.hom.toMonoidHom (FreeProfiniteGroup.of 0) = d0S :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma piToD0Base_of1 :
+@[simp] lemma piToD0Base_of1 :
     piToD0Base.hom.toMonoidHom (FreeProfiniteGroup.of 1) = (d0S ^ 2)⁻¹ * d0A⁻¹ :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma piToD0Base_of2 : piToD0Base.hom.toMonoidHom (FreeProfiniteGroup.of 2) = d0Y :=
+@[simp] lemma piToD0Base_of2 : piToD0Base.hom.toMonoidHom (FreeProfiniteGroup.of 2) = d0Y :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-private theorem piToD0Base_piRelator : piToD0Base.hom.toMonoidHom piRelator = 1 := by
+theorem piToD0Base_piRelator : piToD0Base.hom.toMonoidHom piRelator = 1 := by
   rw [piRelator]
   simp only [map_mul, map_pow, Marking.map_conjP, Marking.map_commP, piToD0Base_of0,
     piToD0Base_of1, piToD0Base_of2]
@@ -96,15 +100,15 @@ private theorem piToD0Base_piRelator : piToD0Base.hom.toMonoidHom piRelator = 1 
 noncomputable def d0ToPiBase : FreeProfiniteGroup (Fin 3) ⟶ PiBd :=
   (FreeProfiniteGroup.homEquiv (Fin 3) PiBd).symm ![piX0⁻¹ * (piSigma ^ 2)⁻¹, piSigma, piX1]
 
-@[simp] private lemma d0ToPiBase_of0 :
+@[simp] lemma d0ToPiBase_of0 :
     d0ToPiBase.hom.toMonoidHom (FreeProfiniteGroup.of 0) = piX0⁻¹ * (piSigma ^ 2)⁻¹ :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma d0ToPiBase_of1 : d0ToPiBase.hom.toMonoidHom (FreeProfiniteGroup.of 1) = piSigma :=
+@[simp] lemma d0ToPiBase_of1 : d0ToPiBase.hom.toMonoidHom (FreeProfiniteGroup.of 1) = piSigma :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma d0ToPiBase_of2 : d0ToPiBase.hom.toMonoidHom (FreeProfiniteGroup.of 2) = piX1 :=
+@[simp] lemma d0ToPiBase_of2 : d0ToPiBase.hom.toMonoidHom (FreeProfiniteGroup.of 2) = piX1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
-private theorem d0ToPiBase_d0Relator : d0ToPiBase.hom.toMonoidHom d0Relator = 1 := by
+theorem d0ToPiBase_d0Relator : d0ToPiBase.hom.toMonoidHom d0Relator = 1 := by
   -- from `piRelator = 1`: `σ⁻²x₀⁻¹σ² = x₀·[x₁,σ]` (`conjP piX0⁻¹ (piSigma²)`).
   have hconj : conjP piX0⁻¹ (piSigma ^ 2) = piX0 * commP piX1 piSigma := by
     have h : conjP piX0 (piSigma ^ 2) = (piX0 * commP piX1 piSigma)⁻¹ := by
@@ -131,17 +135,17 @@ noncomputable def PiToD0 : ContinuousMonoidHom PiBd D0 :=
       (fun r hr => by rcases hr with rfl; exact piToD0Base_piRelator))
     (proPKernel_le_ker d0_isProP _)
 
-@[simp] private lemma PiToD0_piSigma : PiToD0 piSigma = d0S := by
+@[simp] lemma PiToD0_piSigma : PiToD0 piSigma = d0S := by
   show PiToD0 (maxProPMk 2 (profinitePresentation {piRelator})
     (quotientMk (relatorSubgroup {piRelator}) (FreeProfiniteGroup.of 0))) = _
   exact piToD0Base_of0
 
-@[simp] private lemma PiToD0_piX0 : PiToD0 piX0 = (d0S ^ 2)⁻¹ * d0A⁻¹ := by
+@[simp] lemma PiToD0_piX0 : PiToD0 piX0 = (d0S ^ 2)⁻¹ * d0A⁻¹ := by
   show PiToD0 (maxProPMk 2 (profinitePresentation {piRelator})
     (quotientMk (relatorSubgroup {piRelator}) (FreeProfiniteGroup.of 1))) = _
   exact piToD0Base_of1
 
-@[simp] private lemma PiToD0_piX1 : PiToD0 piX1 = d0Y := by
+@[simp] lemma PiToD0_piX1 : PiToD0 piX1 = d0Y := by
   show PiToD0 (maxProPMk 2 (profinitePresentation {piRelator})
     (quotientMk (relatorSubgroup {piRelator}) (FreeProfiniteGroup.of 2))) = _
   exact piToD0Base_of2
@@ -153,17 +157,17 @@ noncomputable def D0ToPi : ContinuousMonoidHom D0 PiBd :=
       (fun r hr => by rcases hr with rfl; exact d0ToPiBase_d0Relator))
     (proPKernel_le_ker piBd_isProP _)
 
-@[simp] private lemma D0ToPi_d0A : D0ToPi d0A = piX0⁻¹ * (piSigma ^ 2)⁻¹ := by
+@[simp] lemma D0ToPi_d0A : D0ToPi d0A = piX0⁻¹ * (piSigma ^ 2)⁻¹ := by
   show D0ToPi (maxProPMk 2 D0Full
     (quotientMk (relatorSubgroup {d0Relator}) (FreeProfiniteGroup.of 0))) = _
   exact d0ToPiBase_of0
 
-@[simp] private lemma D0ToPi_d0S : D0ToPi d0S = piSigma := by
+@[simp] lemma D0ToPi_d0S : D0ToPi d0S = piSigma := by
   show D0ToPi (maxProPMk 2 D0Full
     (quotientMk (relatorSubgroup {d0Relator}) (FreeProfiniteGroup.of 1))) = _
   exact d0ToPiBase_of1
 
-@[simp] private lemma D0ToPi_d0Y : D0ToPi d0Y = piX1 := by
+@[simp] lemma D0ToPi_d0Y : D0ToPi d0Y = piX1 := by
   show D0ToPi (maxProPMk 2 D0Full
     (quotientMk (relatorSubgroup {d0Relator}) (FreeProfiniteGroup.of 2))) = _
   exact d0ToPiBase_of2

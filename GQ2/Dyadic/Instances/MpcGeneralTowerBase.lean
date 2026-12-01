@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.MpcGeneralTowerStep
-import GQ2.Dyadic.SqCore.GradedGammaThreeFour
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralTowerStep
+public import GQ2.Dyadic.SqCore.GradedGammaThreeFour
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcGeneralTowerBase
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedLcsGens
-import GQ2.Dyadic.SqCore.GradedStageSeparate
+module
+
+public import GQ2.Dyadic.SqCore.GradedLcsGens
+public import GQ2.Dyadic.SqCore.GradedStageSeparate
+
+@[expose] public section
 
 /-!
 # W63-FOUR: the achievable lattice at wave 61's FOUR gap markings, bounded with index-16 slack
@@ -516,7 +520,7 @@ variable {h : ℕ} {j : Fin h}
 
 /-- The six slot values of `OneA`, indexed so that the bracket census is a `decide` over
 `Fin 6` rather than over a list of structures. -/
-private def gapOneAL : Fin 6 → SqU6 gr3R
+def gapOneAL : Fin 6 → SqU6 gr3R
   | 0 => gapOneS
   | 1 => gapOneX
   | 2 => gapOneY
@@ -525,7 +529,7 @@ private def gapOneAL : Fin 6 → SqU6 gr3R
   | 5 => 1
 
 /-- A weight-three bracket of three of them. -/
-private def gapOneABr (a b c : Fin 6) : SqU6 gr3R :=
+def gapOneABr (a b c : Fin 6) : SqU6 gr3R :=
   ⁅⁅gapOneAL a, gapOneAL b⁆, gapOneAL c⁆
 
 set_option maxHeartbeats 4000000 in
@@ -579,7 +583,7 @@ theorem forceLcs_two_le_gapOneA :
 
 /-- The six slot values of `OneB`, indexed so that the bracket census is a `decide` over
 `Fin 6` rather than over a list of structures. -/
-private def gapOneBL : Fin 6 → SqU6 gr3R
+def gapOneBL : Fin 6 → SqU6 gr3R
   | 0 => gapOneS
   | 1 => gapOneX
   | 2 => gapOneY'
@@ -588,7 +592,7 @@ private def gapOneBL : Fin 6 → SqU6 gr3R
   | 5 => 1
 
 /-- A weight-three bracket of three of them. -/
-private def gapOneBBr (a b c : Fin 6) : SqU6 gr3R :=
+def gapOneBBr (a b c : Fin 6) : SqU6 gr3R :=
   ⁅⁅gapOneBL a, gapOneBL b⁆, gapOneBL c⁆
 
 set_option maxHeartbeats 4000000 in
@@ -642,7 +646,7 @@ theorem forceLcs_two_le_gapOneB :
 
 /-- The six slot values of `TwoA`, indexed so that the bracket census is a `decide` over
 `Fin 6` rather than over a list of structures. -/
-private def gapTwoAL : Fin 6 → SqU6 gr3R
+def gapTwoAL : Fin 6 → SqU6 gr3R
   | 0 => gapTwoS
   | 1 => gapTwoX
   | 2 => gapTwoY
@@ -651,7 +655,7 @@ private def gapTwoAL : Fin 6 → SqU6 gr3R
   | 5 => 1
 
 /-- A weight-three bracket of three of them. -/
-private def gapTwoABr (a b c : Fin 6) : SqU6 gr3R :=
+def gapTwoABr (a b c : Fin 6) : SqU6 gr3R :=
   ⁅⁅gapTwoAL a, gapTwoAL b⁆, gapTwoAL c⁆
 
 set_option maxHeartbeats 4000000 in
@@ -705,7 +709,7 @@ theorem forceLcs_two_le_gapTwoA :
 
 /-- The six slot values of `TwoB`, indexed so that the bracket census is a `decide` over
 `Fin 6` rather than over a list of structures. -/
-private def gapTwoBL : Fin 6 → SqU6 gr3R
+def gapTwoBL : Fin 6 → SqU6 gr3R
   | 0 => gapTwoS
   | 1 => gapTwoX
   | 2 => gapTwoY'
@@ -714,7 +718,7 @@ private def gapTwoBL : Fin 6 → SqU6 gr3R
   | 5 => 1
 
 /-- A weight-three bracket of three of them. -/
-private def gapTwoBBr (a b c : Fin 6) : SqU6 gr3R :=
+def gapTwoBBr (a b c : Fin 6) : SqU6 gr3R :=
   ⁅⁅gapTwoBL a, gapTwoBL b⁆, gapTwoBL c⁆
 
 set_option maxHeartbeats 4000000 in

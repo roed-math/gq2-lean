@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Count.HTwoFoxStronglyFree
-import GQ2.Dyadic.Instances.GammaLRelationBasis
+module
+
+public import GQ2.Dyadic.Count.HTwoFoxStronglyFree
+public import GQ2.Dyadic.Instances.GammaLRelationBasis
+
+@[expose] public section
 
 /-!
 # Strong freeness for the improved L presentation: the exact remaining boundary

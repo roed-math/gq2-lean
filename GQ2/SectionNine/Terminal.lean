@@ -3,14 +3,18 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.RadicalEdge.Bridge
-import GQ2.FiniteGroupLemmas
-import GQ2.Block.FrameImpl
-import GQ2.SectionThreeMarked
-import GQ2.KappaNormalForm
-import GQ2.MStageCount
-import GQ2.MStageCountGammaA
-import Mathlib.GroupTheory.SchurZassenhaus
+module
+
+public import GQ2.RadicalEdge.Bridge
+public import GQ2.FiniteGroupLemmas
+public import GQ2.Block.FrameImpl
+public import GQ2.SectionThreeMarked
+public import GQ2.KappaNormalForm
+public import GQ2.MStageCount
+public import GQ2.MStageCountGammaA
+public import Mathlib.GroupTheory.SchurZassenhaus
+
+@[expose] public section
 
 /-!
 # The terminal-case infrastructure for Section 9
@@ -430,7 +434,7 @@ theorem ntil_le_ker : D.Ntil ≤ ((QuotientGroup.mk' D.M).comp D.piY).ker := by
 noncomputable def lamQ : D.Q →* H ⧸ D.M :=
   QuotientGroup.lift D.Ntil ((QuotientGroup.mk' D.M).comp D.piY) D.ntil_le_ker
 
-@[simp] private theorem lamQ_mk (y : Y) :
+@[simp] theorem lamQ_mk (y : Y) :
     D.lamQ (QuotientGroup.mk y) = QuotientGroup.mk' D.M (D.piY y) := rfl
 
 /-- The fibre product `{(h,q) | κ h = λ q} ≤ H × Q`. -/
@@ -447,7 +451,7 @@ theorem toFibre_mem (y : Y) : (D.piY y, (QuotientGroup.mk y : D.Q)) ∈ D.fibreS
 noncomputable def toFibre : Y →* D.fibreSub :=
   (D.piY.prod (QuotientGroup.mk' D.Ntil)).codRestrict _ D.toFibre_mem
 
-private theorem toFibre_injective : Function.Injective D.toFibre := by
+theorem toFibre_injective : Function.Injective D.toFibre := by
   rw [injective_iff_map_eq_one]
   intro y hy
   have h1 : (D.piY y, (QuotientGroup.mk y : D.Q)) = 1 := by
@@ -466,7 +470,7 @@ private theorem lamQ_surjective : Function.Surjective D.lamQ := by
   obtain ⟨y, hy⟩ := (QuotientGroup.mk'_surjective D.M).comp D.hpi z
   exact ⟨QuotientGroup.mk y, by rw [lamQ_mk]; exact hy⟩
 
-private theorem toFibre_surjective : Function.Surjective D.toFibre := by
+theorem toFibre_surjective : Function.Surjective D.toFibre := by
   haveI : Finite H := Finite.of_surjective D.piY D.hpi
   have hcop : Nat.Coprime (Nat.card (QuotientGroup.mk' D.M).ker) (Nat.card D.lamQ.ker) := by
     rw [QuotientGroup.ker_mk']
@@ -500,7 +504,7 @@ private theorem toFibre_surjective : Function.Surjective D.toFibre := by
 noncomputable def fibreMulEquiv : Y ≃* D.fibreSub :=
   MulEquiv.ofBijective D.toFibre ⟨D.toFibre_injective, D.toFibre_surjective⟩
 
-@[simp] private theorem fibreMulEquiv_apply (y : Y) :
+@[simp] theorem fibreMulEquiv_apply (y : Y) :
     (D.fibreMulEquiv y : H × D.Q) = (D.piY y, QuotientGroup.mk y) := rfl
 
 /-- A decoration `θ : Y →* E` to an exponent-2 group descends to `Q = Y/Ñ` (θ kills odd `Ñ`). -/
@@ -508,7 +512,7 @@ noncomputable def thetaBarQ {E : Type} [Group E] (θ : Y →* E) (hE2 : ∀ e : 
     D.Q →* E :=
   QuotientGroup.lift D.Ntil θ (odd_subgroup_le_ker_of_expTwo D.hNodd hE2 θ)
 
-@[simp] private theorem thetaBarQ_mk {E : Type} [Group E] (θ : Y →* E) (hE2 : ∀ e : E, e ^ 2 = 1)
+@[simp] theorem thetaBarQ_mk {E : Type} [Group E] (θ : Y →* E) (hE2 : ∀ e : E, e ^ 2 = 1)
     (y : Y) : D.thetaBarQ θ hE2 (QuotientGroup.mk y) = θ y := rfl
 
 end L92
@@ -555,7 +559,7 @@ private theorem mk_symm (z : D.fibreSub) :
 def mkCH : ContinuousMonoidHom Y D.Q := ⟨QuotientGroup.mk' D.Ntil, continuous_quotient_mk'⟩
 
 omit [TopologicalSpace H] [DiscreteTopology H] [Finite H] [DiscreteTopology Y] in
-@[simp] private theorem mkCH_apply (y : Y) : D.mkCH y = (QuotientGroup.mk y : D.Q) := rfl
+@[simp] theorem mkCH_apply (y : Y) : D.mkCH y = (QuotientGroup.mk y : D.Q) := rfl
 
 end L92
 
@@ -589,14 +593,14 @@ noncomputable def qliftHom (F : BoundaryFrame H E) (D : L92 H Y)
         (continuous_subtype_val.comp b.continuous_toFun))).prodMk g.1.continuous_toFun) _
     exact (continuous_of_discreteTopology (f := D.fibreMulEquiv.symm)).comp hφ
 
-@[simp] private theorem qliftHom_piY (F : BoundaryFrame H E) (D : L92 H Y)
+@[simp] theorem qliftHom_piY (F : BoundaryFrame H E) (D : L92 H Y)
     (b : ContinuousMonoidHom Γ ↥boundarySubgroup) (g : ContSurj Γ D.Q)
     (h1 : ∀ γ, D.lamQ (g.1 γ) = QuotientGroup.mk' D.M (F.alpha (b γ).val.1)) (γ : Γ) :
     D.piY (qliftHom F D b g h1 γ) = F.alpha (b γ).val.1 := by
   rw [qliftHom]
   exact D.piY_symm _
 
-@[simp] private theorem qliftHom_mk (F : BoundaryFrame H E) (D : L92 H Y)
+@[simp] theorem qliftHom_mk (F : BoundaryFrame H E) (D : L92 H Y)
     (b : ContinuousMonoidHom Γ ↥boundarySubgroup) (g : ContSurj Γ D.Q)
     (h1 : ∀ γ, D.lamQ (g.1 γ) = QuotientGroup.mk' D.M (F.alpha (b γ).val.1)) (γ : Γ) :
     (QuotientGroup.mk (qliftHom F D b g h1 γ) : D.Q) = g.1 γ := by
@@ -731,7 +735,7 @@ noncomputable def pro2FactorHom (pro2 : ContinuousMonoidHom Γ PiBd) :
   (maxProPHomEquiv (isProP_maxProPQuotient (G := profinitePresentation {piRelator}))).symm pro2
 
 omit [T2Space Γ] in
-private theorem pro2FactorHom_maxProPMk (pro2 : ContinuousMonoidHom Γ PiBd) (γ : Γ) :
+theorem pro2FactorHom_maxProPMk (pro2 : ContinuousMonoidHom Γ PiBd) (γ : Γ) :
     pro2FactorHom pro2 (maxProPMk 2 Γ γ) = pro2 γ :=
   DFunLike.congr_fun ((maxProPHomEquiv
     (isProP_maxProPQuotient (G := profinitePresentation {piRelator}))).apply_symm_apply pro2) γ

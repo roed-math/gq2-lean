@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.DemushkinQRamifiedI
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummer
-import GQ2.Dyadic.OddDegreeRamifiedI
-import GQ2.Dyadic.ProTwoCompletionDecomposition
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.DemushkinQRamifiedI
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherKummer
+public import GQ2.Dyadic.OddDegreeRamifiedI
+public import GQ2.Dyadic.ProTwoCompletionDecomposition
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldCore
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # Supplying the odd-degree field `q = 2` input

@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameSpliceUnramifiedFoxRows
-import GQ2.Dyadic.Instances.TameSpliceRamifiedFoxNormal
-import GQ2.Dyadic.Instances.TameSpliceScalarFoxNormal
+module
+
+public import GQ2.Dyadic.Instances.TameSpliceUnramifiedFoxRows
+public import GQ2.Dyadic.Instances.TameSpliceRamifiedFoxNormal
+public import GQ2.Dyadic.Instances.TameSpliceScalarFoxNormal
+
+@[expose] public section
 
 /-!
 # Original-format Fox certificates for the actual changed sources
@@ -65,7 +69,7 @@ theorem foxJacobian_pinned_eq_of_heisD1_eq
   intro x
   rw [foxJacobian_pinned_apply t hA2, foxJacobian_pinned_apply t hA2, heq]
 
-private def unramCertificateOfRows
+def unramCertificateOfRows
     (t : Marking (2+2*h) C) (R : PWord (Generator (2+2*h)))
     (hA2 : ∀ a : A, a+a=0)
     (hwild : ∀ (i : Fin (2+2*h+1)) (a : A), t.x i • a=a)
@@ -91,7 +95,7 @@ private def unramCertificateOfRows
   rw [foxJacobian_pinned_eq_of_heisD1_eq t hA2 R _ heq]
   exact Certificates.MCompact.mCompactJacobianCertUnram t _ _ hA2 hwild htau hsigma2 hqe
 
-private def scalarCertificateOfRows
+def scalarCertificateOfRows
     (t : Marking (2+2*h) C) (R : PWord (Generator (2+2*h)))
     (hA2 : ∀ a : A, a+a=0)
     (hrow : ∀ x, heisD1 (A := A) ⇑t

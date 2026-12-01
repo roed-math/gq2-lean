@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterObstruction
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedTargetCharacterObstruction
+
+@[expose] public section
 
 /-!
 # Mod-four coordinates for the balanced target-character obstruction
@@ -44,12 +48,12 @@ open scoped IsMulCommutative
 abbrev OneHandleZModFourPlane :=
   Additive (Multiplicative (ZMod 4) × Multiplicative (ZMod 4))
 
-private def oneHandleZModFourPlaneFst : OneHandleZModFourPlane →+ ZMod 4 where
+def oneHandleZModFourPlaneFst : OneHandleZModFourPlane →+ ZMod 4 where
   toFun z := z.toMul.1.toAdd
   map_zero' := rfl
   map_add' _ _ := rfl
 
-private def oneHandleZModFourPlaneSnd : OneHandleZModFourPlane →+ ZMod 4 where
+def oneHandleZModFourPlaneSnd : OneHandleZModFourPlane →+ ZMod 4 where
   toFun z := z.toMul.2.toAdd
   map_zero' := rfl
   map_add' _ _ := rfl

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3SqCofinalTransitionDetector
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+module
+
+public import GQ2.Dyadic.Count.H3SqCofinalTransitionDetector
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+
+@[expose] public section
 
 /-!
 # No-go theorem for literal cofinal universal-relation transport
@@ -28,7 +32,7 @@ noncomputable section
 open GQ2.ContCoh GQ2.FoxH
 open GQ2.Dyadic.SqCore
 
-private def SqTerminal (h : ℕ) : OpenNormalSubgroup (DSq h : Type) :=
+def SqTerminal (h : ℕ) : OpenNormalSubgroup (DSq h : Type) :=
   { toSubgroup := ⊤
     isOpen' := isOpen_univ
     isNormal' := Subgroup.normal_top }

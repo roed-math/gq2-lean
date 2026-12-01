@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Prop32
-import GQ2.BoundaryFrame
+module
+
+public import GQ2.Prop32
+public import GQ2.BoundaryFrame
+
+@[expose] public section
 
 /-!
 # §3 boundary construction — Prop 3.10 (both halves) and Prop 3.14
@@ -88,9 +92,9 @@ noncomputable def evalPi : ContinuousMonoidHom (FreeProfiniteGroup (Fin 3)) PiBd
   (maxProPMk 2 (profinitePresentation {piRelator})).comp
     (quotientMk (relatorSubgroup {piRelator}))
 
-@[simp] private lemma evalPi_of0 : evalPi (FreeProfiniteGroup.of 0) = piSigma := rfl
-@[simp] private lemma evalPi_of1 : evalPi (FreeProfiniteGroup.of 1) = piX0 := rfl
-@[simp] private lemma evalPi_of2 : evalPi (FreeProfiniteGroup.of 2) = piX1 := rfl
+@[simp] lemma evalPi_of0 : evalPi (FreeProfiniteGroup.of 0) = piSigma := rfl
+@[simp] lemma evalPi_of1 : evalPi (FreeProfiniteGroup.of 1) = piX0 := rfl
+@[simp] lemma evalPi_of2 : evalPi (FreeProfiniteGroup.of 2) = piX1 := rfl
 
 private theorem evalPi_surjective : Function.Surjective evalPi :=
   (quotientMk_surjective _).comp (quotientMk_surjective _)
@@ -137,13 +141,13 @@ theorem piRelatorWord_eq_one :
 noncomputable def piClassifier : FreeProfiniteGroup (Fin 4) ⟶ PiBd :=
   (FreeProfiniteGroup.homEquiv (Fin 4) PiBd).symm ![piSigma, 1, piX0, piX1]
 
-@[simp] private lemma piClassifier_sigma : piClassifier.hom.toMonoidHom univMarking.σ = piSigma :=
+@[simp] lemma piClassifier_sigma : piClassifier.hom.toMonoidHom univMarking.σ = piSigma :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma piClassifier_tau : piClassifier.hom.toMonoidHom univMarking.τ = 1 :=
+@[simp] lemma piClassifier_tau : piClassifier.hom.toMonoidHom univMarking.τ = 1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma piClassifier_x0 : piClassifier.hom.toMonoidHom univMarking.x₀ = piX0 :=
+@[simp] lemma piClassifier_x0 : piClassifier.hom.toMonoidHom univMarking.x₀ = piX0 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma piClassifier_x1 : piClassifier.hom.toMonoidHom univMarking.x₁ = piX1 :=
+@[simp] lemma piClassifier_x1 : piClassifier.hom.toMonoidHom univMarking.x₁ = piX1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
 /-- Through every finite `2`-group level of `Π`, the marking pushed from the pro-`2` classifier is
@@ -321,16 +325,16 @@ theorem piRelatorWord_maxA_eq_one :
 noncomputable def PhiMax : ContinuousMonoidHom (maxProPQuotient 2 GammaA) PiBd :=
   quotientLift (proPKernel 2 GammaA) phiP (proPKernel_le_ker piBd_isProP phiP)
 
-@[simp] private lemma PhiMax_mk_gammaSigma : PhiMax (maxProPMk 2 GammaA gammaSigma) = piSigma :=
+@[simp] lemma PhiMax_mk_gammaSigma : PhiMax (maxProPMk 2 GammaA gammaSigma) = piSigma :=
   (quotientLift_quotientMk _ _ _ _).trans phiP_gammaSigma
 
-@[simp] private lemma PhiMax_mk_gammaX0 : PhiMax (maxProPMk 2 GammaA gammaX0) = piX0 :=
+@[simp] lemma PhiMax_mk_gammaX0 : PhiMax (maxProPMk 2 GammaA gammaX0) = piX0 :=
   (quotientLift_quotientMk _ _ _ _).trans phiP_gammaX0
 
-@[simp] private lemma PhiMax_mk_gammaX1 : PhiMax (maxProPMk 2 GammaA gammaX1) = piX1 :=
+@[simp] lemma PhiMax_mk_gammaX1 : PhiMax (maxProPMk 2 GammaA gammaX1) = piX1 :=
   (quotientLift_quotientMk _ _ _ _).trans phiP_gammaX1
 
-@[simp] private lemma PhiMax_mk_gammaTau : PhiMax (maxProPMk 2 GammaA gammaTau) = 1 :=
+@[simp] lemma PhiMax_mk_gammaTau : PhiMax (maxProPMk 2 GammaA gammaTau) = 1 :=
   (quotientLift_quotientMk _ _ _ _).trans phiP_gammaTau
 
 /-- The backward base map `F₃ → Γ_A(2)`, `σ ↦ [σ], x₀ ↦ [x₀], x₁ ↦ [x₁]`. -/
@@ -338,13 +342,13 @@ noncomputable def psiBase : FreeProfiniteGroup (Fin 3) ⟶ maxProPQuotient 2 Gam
   (FreeProfiniteGroup.homEquiv (Fin 3) (maxProPQuotient 2 GammaA)).symm
     ![maxProPMk 2 GammaA gammaSigma, maxProPMk 2 GammaA gammaX0, maxProPMk 2 GammaA gammaX1]
 
-@[simp] private lemma psiBase_of0 :
+@[simp] lemma psiBase_of0 :
     psiBase.hom.toMonoidHom (FreeProfiniteGroup.of 0) = maxProPMk 2 GammaA gammaSigma :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma psiBase_of1 :
+@[simp] lemma psiBase_of1 :
     psiBase.hom.toMonoidHom (FreeProfiniteGroup.of 1) = maxProPMk 2 GammaA gammaX0 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
-@[simp] private lemma psiBase_of2 :
+@[simp] lemma psiBase_of2 :
     psiBase.hom.toMonoidHom (FreeProfiniteGroup.of 2) = maxProPMk 2 GammaA gammaX1 :=
   FreeProfiniteGroup.homEquiv_symm_of _ _ _
 
@@ -369,7 +373,7 @@ noncomputable def PsiMax : ContinuousMonoidHom PiBd (maxProPQuotient 2 GammaA) :
   quotientLift (proPKernel 2 (profinitePresentation {piRelator})) psiPres
     (proPKernel_le_ker maxProPGammaA_isProP psiPres)
 
-@[simp] private lemma PsiMax_piSigma : PsiMax piSigma = maxProPMk 2 GammaA gammaSigma := by
+@[simp] lemma PsiMax_piSigma : PsiMax piSigma = maxProPMk 2 GammaA gammaSigma := by
   show PsiMax (maxProPMk 2 (profinitePresentation {piRelator})
     (quotientMk (relatorSubgroup {piRelator}) (FreeProfiniteGroup.of 0))) = _
   rw [show PsiMax (maxProPMk 2 (profinitePresentation {piRelator})
@@ -380,7 +384,7 @@ noncomputable def PsiMax : ContinuousMonoidHom PiBd (maxProPQuotient 2 GammaA) :
       = psiBase.hom (FreeProfiniteGroup.of 0) from presentationLift_mk _ _ _ _]
   exact psiBase_of0
 
-@[simp] private lemma PsiMax_piX0 : PsiMax piX0 = maxProPMk 2 GammaA gammaX0 := by
+@[simp] lemma PsiMax_piX0 : PsiMax piX0 = maxProPMk 2 GammaA gammaX0 := by
   show PsiMax (maxProPMk 2 (profinitePresentation {piRelator})
     (quotientMk (relatorSubgroup {piRelator}) (FreeProfiniteGroup.of 1))) = _
   rw [show PsiMax (maxProPMk 2 (profinitePresentation {piRelator})
@@ -391,7 +395,7 @@ noncomputable def PsiMax : ContinuousMonoidHom PiBd (maxProPQuotient 2 GammaA) :
       = psiBase.hom (FreeProfiniteGroup.of 1) from presentationLift_mk _ _ _ _]
   exact psiBase_of1
 
-@[simp] private lemma PsiMax_piX1 : PsiMax piX1 = maxProPMk 2 GammaA gammaX1 := by
+@[simp] lemma PsiMax_piX1 : PsiMax piX1 = maxProPMk 2 GammaA gammaX1 := by
   show PsiMax (maxProPMk 2 (profinitePresentation {piRelator})
     (quotientMk (relatorSubgroup {piRelator}) (FreeProfiniteGroup.of 2))) = _
   rw [show PsiMax (maxProPMk 2 (profinitePresentation {piRelator})

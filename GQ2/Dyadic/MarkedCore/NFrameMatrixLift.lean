@@ -1,6 +1,10 @@
-import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
-import GQ2.Dyadic.MarkedCore.NFrameExists
-import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+module
+
+public import GQ2.Dyadic.MarkedCore.FreeProTwoMatrixBasis
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+public import GQ2.Dyadic.MarkedCore.NPlaneFreeStageTransfer
+
+@[expose] public section
 
 /-!
 # Actual full N-frame automorphisms lifted to free bases
@@ -185,7 +189,7 @@ theorem nFrameLiftHom_surjective {α : ℕ} (ha : 2 ≤ α) (h : ℕ)
   change q (nFrameLiftHom ha h φ y) = q x
   rw [← hf, nFrameLiftHom_projection, hy, φ.apply_symm_apply, hf]
 
-private theorem nFrameLift_topGen (h : ℕ) :
+theorem nFrameLift_topGen (h : ℕ) :
     ∃ s : Finset (FreeTwoRank (coreRank h) : Type),
       (Subgroup.closure (s : Set (FreeTwoRank (coreRank h) : Type))).topologicalClosure = ⊤ := by
   classical

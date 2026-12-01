@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedGammaTwoPoint
-import GQ2.Dyadic.SqCore.GradedStageNecessity
+module
+
+public import GQ2.Dyadic.SqCore.GradedGammaTwoPoint
+public import GQ2.Dyadic.SqCore.GradedStageNecessity
+
+@[expose] public section
 
 /-!
 # W63-CENTRAL2: the `gamma_2` centrality line at class five, and the KILL that decides it

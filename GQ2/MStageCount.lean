@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.RadicalEdge.Bridge
-import GQ2.Block.FrameBounds
-import GQ2.FinitelyGenerated
+module
+
+public import GQ2.RadicalEdge.Bridge
+public import GQ2.Block.FrameBounds
+public import GQ2.FinitelyGenerated
+
+@[expose] public section
 
 /-!
 # The `M`-stage lane of the §9 master induction

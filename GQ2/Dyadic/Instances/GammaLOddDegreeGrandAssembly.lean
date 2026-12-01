@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLOddDegreeRealization
-import GQ2.Dyadic.Instances.KExactLiftingGalK
-import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
-import GQ2.Dyadic.Instances.CandidateEquivGalKRN
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldKernelDescent
+module
+
+public import GQ2.Dyadic.Instances.GammaLOddDegreeRealization
+public import GQ2.Dyadic.Instances.KExactLiftingGalK
+public import GQ2.Dyadic.Instances.GammaLSourceArfGeneral
+public import GQ2.Dyadic.Instances.CandidateEquivGalKRN
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldKernelDescent
+
+@[expose] public section
 
 /-!
 # `Γ_{R_K} ≅ G_K` for every odd-degree ramified `K` — the grand assembly

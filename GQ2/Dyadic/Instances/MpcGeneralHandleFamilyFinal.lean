@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcGeneralHandleFamily
-import GQ2.Dyadic.Instances.MpcCandidateStokes
-import GQ2.Dyadic.Instances.MpcCandidateScalar
-import GQ2.Dyadic.GeneralAssembly
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralHandleFamily
+public import GQ2.Dyadic.Instances.MpcCandidateStokes
+public import GQ2.Dyadic.Instances.MpcCandidateScalar
+public import GQ2.Dyadic.GeneralAssembly
+
+@[expose] public section
 
 /-!
 # General-h procyclic-M family consumers
@@ -35,7 +39,7 @@ open GQ2.Dyadic.Instances.MpcGeneralHandleRealization
 open GQ2.Dyadic.Instances.MpcGeneralHandleFamily
 open GQ2.Dyadic.TameSpec
 
-private noncomputable def corePresentationOfProTwoEvalEq
+noncomputable def corePresentationOfProTwoEvalEq
     {n : ℕ} {R S : PWord (Generator n)} {P : ProfiniteGrp}
     (C : CorePresentation n R P)
     (heval : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

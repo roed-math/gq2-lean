@@ -15,7 +15,10 @@ Output: one JSON document on stdout, rendered to `docs/axiom-closure.md` by
 `scripts/axiom_closure.py`.  Driver: `scripts/axiom_closure.sh` (run that; it needs a built
 `GQ2.Foundations.Axioms`).
 -/
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Foundations.TauCetiInstance
+public import Lean
 
 open Lean
 
@@ -91,7 +94,7 @@ def kindOf (env : Environment) (c : Name) : String :=
   match env.find? c with
   | some (.defnInfo _) => if isStructure env c then "structure" else "def"
   | some (.thmInfo _) => "theorem"
-  | some (.axiomInfo _) => "axiom"
+  | some (.axiomInfo _) => if wasOriginallyTheorem env c then "theorem" else "axiom"
   | some (.inductInfo _) => if isStructure env c then "structure" else "inductive"
   | some (.opaqueInfo _) => "opaque"
   | some (.ctorInfo _) => "ctor"

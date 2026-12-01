@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.OrbitDecomp
-import GQ2.RepIndependence
-import GQ2.LocalKummer
+module
+
+public import GQ2.OrbitDecomp
+public import GQ2.RepIndependence
+public import GQ2.LocalKummer
+
+@[expose] public section
 
 /-!
 # The Shapiro H¹ coordinate read  (`hcoh`, the f2c keystone)

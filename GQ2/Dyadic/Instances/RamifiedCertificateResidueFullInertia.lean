@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueReciprocity
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueReciprocity
+
+@[expose] public section
 
 /-!
 # Full tame inertia, the 2-primary unramified kernel, and residue lifts
@@ -139,7 +143,7 @@ open NpcJet
 
 /-- The relation for the pure unramified `C3` quotient: `sigma` maps to the generator and
 `tau` maps to one. -/
-private theorem pin_unramified_relation (q : ℕ) :
+theorem pin_unramified_relation (q : ℕ) :
     conjP (1 : PinC) pinG = (1 : PinC) ^ q := by
   simp [conjP]
 

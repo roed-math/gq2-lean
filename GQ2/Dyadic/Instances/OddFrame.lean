@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.Instances.OddSeam
-import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
-import GQ2.Dyadic.SqCore.PivotSeedD0
+module
+
+public import GQ2.Dyadic.Instances.OddSeam
+public import GQ2.Dyadic.Instances.GammaLOddDegreeBridge
+public import GQ2.Dyadic.SqCore.PivotSeedD0
+
+@[expose] public section
 
 /-!
 # The cup-adapted frame at odd degree  (dyadic campaign, lane W83-FRAME)

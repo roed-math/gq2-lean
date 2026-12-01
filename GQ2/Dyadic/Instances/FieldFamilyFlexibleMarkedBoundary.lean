@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
-import GQ2.Dyadic.SourceBoundaryMarkingRN
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleAssembly
+public import GQ2.Dyadic.SourceBoundaryMarkingRN
+
+@[expose] public section
 
 /-!
 # Exact marked consequences of the flexible assembly boundary

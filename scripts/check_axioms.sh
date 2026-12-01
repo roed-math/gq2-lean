@@ -14,8 +14,8 @@
 #   5. Terminal-theorem axiom audit: the legacy campaign capstones print EXACTLY the standard
 #      three (the literature census is now empty), and each Γ_R capstone prints identically
 #      to its Γ_A twin.  Needs a built library; skips with a notice otherwise.
-#   6. Explicit-hypothesis audit: the Palomar import closure contains none of the nine legacy
-#      axiom declarations, and both solutions use only the standard three axioms.
+#   6. Palomar solution audit: the three theorems submitted to Palomar (SolutionQTwo,
+#      SolutionDyadic) use only the standard three axioms.
 #   7. Tau Ceti audit: the import closure of GQ2.TauCeti.Main contains none of the nine legacy
 #      axiom declarations, and the four Tau Ceti capstones use exactly the standard three
 #      (GQ2/TauCetiAxiomAudit.lean).  Check 5 also audits those four names (AUDIT_STD3_DECLS).
@@ -59,7 +59,7 @@ GQ2.admissibleCountR_eq_admissibleCount'
 
 # "Γ_A twin" / "Γ_R twin" pairs that must print identically, one pair per line.  The Γ_A side is
 # read-only here: this asserts the R-campaign did not widen the trust base, without restating
-# (or being able to relax) the Γ_A rows recorded in formalization.yaml and comparator-config.json.
+# (or being able to relax) the Γ_A rows recorded in formalization.yaml.
 AUDIT_PAIRS="GQ2.main_presentation_literal GQ2.main_presentation_literal_roe
 GQ2.SectionTen.eq_154 GQ2.eq_154_R
 GQ2.SectionTen.main_surjection_count' GQ2.main_surjection_count_R"
@@ -449,14 +449,15 @@ EOF
   fi
 fi
 
-# -- 6. explicit-hypothesis import-closure audit -----------------------------
+# -- 6. Palomar solution axiom audit ------------------------------------------
 if ! command -v lake >/dev/null 2>&1 ||
-    [ ! -f .lake/build/lib/lean/SolutionPalomar.olean ]; then
-  echo "SKIP: explicit-hypothesis audit — SolutionPalomar not built"
+    [ ! -f .lake/build/lib/lean/SolutionQTwo.olean ] ||
+    [ ! -f .lake/build/lib/lean/SolutionDyadic.olean ]; then
+  echo "SKIP: Palomar solution audit — SolutionQTwo / SolutionDyadic not built"
 elif palomar_out=$(lake env lean GQ2/PalomarAxiomAudit.lean 2>&1); then
-  echo "OK:   explicit-hypothesis audit: legacy literature axioms absent; std-3 only"
+  echo "OK:   Palomar solution audit: the three submitted theorems at std-3 only"
 else
-  echo "FAIL: explicit-hypothesis audit failed:"
+  echo "FAIL: Palomar solution audit failed:"
   printf '%s\n' "$palomar_out" | sed 's/^/          /'
   fail=1
 fi

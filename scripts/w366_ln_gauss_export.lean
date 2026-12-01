@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.GaussPhaseValues
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Instances.GaussPhaseValues
+meta import GQ2.Dyadic.Instances.GaussPhaseValues
+public import GQ2.Dyadic.Word.Export
+meta import GQ2.Dyadic.Word.Export
 
 /-!
 # STAGED serializer for item 8's normal-form Gauss display (ledger item 8, second half)
@@ -323,4 +327,4 @@ def exportMain (args : List String) : IO Unit := do
 
 end GQ2.Dyadic.W366LNGauss
 
-def main (args : List String) : IO Unit := GQ2.Dyadic.W366LNGauss.exportMain args
+public def main (args : List String) : IO Unit := GQ2.Dyadic.W366LNGauss.exportMain args

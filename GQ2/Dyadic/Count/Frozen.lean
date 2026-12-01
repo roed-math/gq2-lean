@@ -3,16 +3,20 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Count.Presentation
-import GQ2.Dyadic.Words.L
-import GQ2.Dyadic.Words.Npc
-import GQ2.Dyadic.Words.M0
-import GQ2.Dyadic.Words.Mpc
-import GQ2.Dyadic.Certificates.M0
-import GQ2.Dyadic.Certificates.L
-import GQ2.Dyadic.Certificates.MpcStokes
-import GQ2.Dyadic.Certificates.Npc
-import GQ2.CardH2GammaA
+module
+
+public import GQ2.Dyadic.Count.Presentation
+public import GQ2.Dyadic.Words.L
+public import GQ2.Dyadic.Words.Npc
+public import GQ2.Dyadic.Words.M0
+public import GQ2.Dyadic.Words.Mpc
+public import GQ2.Dyadic.Certificates.M0
+public import GQ2.Dyadic.Certificates.L
+public import GQ2.Dyadic.Certificates.MpcStokes
+public import GQ2.Dyadic.Certificates.Npc
+public import GQ2.CardH2GammaA
+
+@[expose] public section
 
 /-!
 # The five frozen branch families, presented and resolved at their intrinsic words

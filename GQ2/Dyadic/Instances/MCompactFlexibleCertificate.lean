@@ -1,5 +1,9 @@
-import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificate
-import GQ2.Dyadic.Instances.M0FamilyFinal
+module
+
+public import GQ2.Dyadic.Instances.FieldFamilyFlexibleCertificate
+public import GQ2.Dyadic.Instances.M0FamilyFinal
+
+@[expose] public section
 
 /-!
 # Corrected compact-M certificates at flexible cores

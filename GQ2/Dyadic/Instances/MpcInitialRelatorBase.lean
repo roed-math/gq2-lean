@@ -4,8 +4,12 @@ Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
 
-import GQ2.Dyadic.Instances.MpcMarkedHeadCompletion
-import GQ2.Dyadic.Instances.MpcInitialRelatorBaseTrace
+module
+
+public import GQ2.Dyadic.Instances.MpcMarkedHeadCompletion
+public import GQ2.Dyadic.Instances.MpcInitialRelatorBaseTrace
+
+@[expose] public section
 
 /-!
 # Five cutoff-four initial-relator witnesses
@@ -26,14 +30,14 @@ open scoped commutatorElement
 noncomputable section
 
 private abbrev A : (DM 2 0 : Type) := dmA 2 0
-private abbrev B : (DM 2 0 : Type) := dmB 2 0
-private abbrev C : (DM 2 0 : Type) := dmC 2 0
-private abbrev D : (DM 2 0 : Type) := dmD 2 0
+abbrev B : (DM 2 0 : Type) := dmB 2 0
+abbrev C : (DM 2 0 : Type) := dmC 2 0
+abbrev D : (DM 2 0 : Type) := dmD 2 0
 
 private theorem gen_mem_one (x : (DM 2 0 : Type)) :
     x ∈ twoCentralSeries (DM 2 0 : Type) 1 := by simp
 
-private theorem sq_mem_two (x : (DM 2 0 : Type)) :
+theorem sq_mem_two (x : (DM 2 0 : Type)) :
     x ^ 2 ∈ twoCentralSeries (DM 2 0 : Type) 2 :=
   sq_mem_twoCentralSeries_succ _ (gen_mem_one x)
 
@@ -50,15 +54,15 @@ private theorem B_sq_kill_two : B ^ 2 ∈ mpcSxKill 2 := by
   norm_num at h ⊢
   exact h
 
-private def rawUt (x : (DM 2 0 : Type))
+def rawUt (x : (DM 2 0 : Type))
     (hx : x ∈ twoCentralSeries (DM 2 0 : Type) 2) : MpcMkRawSource 2 :=
   (1, ⟨x, hx⟩, 1, 1)
 
-private def rawUm (x : (DM 2 0 : Type))
+def rawUm (x : (DM 2 0 : Type))
     (hx : x ∈ twoCentralSeries (DM 2 0 : Type) 2) : MpcMkRawSource 2 :=
   (1, 1, ⟨x, hx⟩, 1)
 
-private def rawUn (x : (DM 2 0 : Type))
+def rawUn (x : (DM 2 0 : Type))
     (hx : x ∈ twoCentralSeries (DM 2 0 : Type) 2) : MpcMkRawSource 2 :=
   (1, 1, 1, ⟨x, hx⟩)
 

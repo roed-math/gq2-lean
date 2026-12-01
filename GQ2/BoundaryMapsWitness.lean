@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.BoundaryConstruction
-import GQ2.LocalMarked
-import GQ2.Prop32
-import GQ2.TameTwoQuotient
+module
+
+public import GQ2.BoundaryConstruction
+public import GQ2.LocalMarked
+public import GQ2.Prop32
+public import GQ2.TameTwoQuotient
+
+@[expose] public section
 
 /-!
 # `prop_3_14 : Nonempty BoundaryMaps` — the eq. (27) boundary data
@@ -258,11 +262,11 @@ noncomputable def pro2FHom [LiteratureInputs] : ContinuousMonoidHom AbsGalQ2 PiB
     ContinuousMonoidHom (maxProPQuotient 2 AbsGalQ2) PiBd).comp (maxProPMk 2 AbsGalQ2)
 
 
-private theorem tameFHom_surjective [LiteratureInputs] : Function.Surjective tameFHom := by
+theorem tameFHom_surjective [LiteratureInputs] : Function.Surjective tameFHom := by
   haveI := locTame.normal
   exact locTame.equiv.surjective.comp (quotientMk_surjective locTame.W)
 
-private theorem pro2FHom_surjective [LiteratureInputs] : Function.Surjective pro2FHom :=
+theorem pro2FHom_surjective [LiteratureInputs] : Function.Surjective pro2FHom :=
   locPro2.choose_spec.2.choose.surjective.comp (quotientMk_surjective (proPKernel 2 AbsGalQ2))
 
 /-- `ker tameF = W`. -/
@@ -301,7 +305,7 @@ noncomputable def tameCharRaw [LiteratureInputs] : ContinuousMonoidHom AbsGalQ2 
 noncomputable def tameChar [LiteratureInputs] : ContinuousMonoidHom AbsGalQ2ab (Multiplicative ℤ_[2]) :=
   abLiftG tameCharRaw
 
-@[simp] private lemma tameChar_toAb [LiteratureInputs] (g : AbsGalQ2) :
+@[simp] lemma tameChar_toAb [LiteratureInputs] (g : AbsGalQ2) :
     tameChar (toAb g) = locPro2.choose (GQ2.nuT (tameFHom g)) :=
   abLiftG_abMk tameCharRaw g
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Codex
 -/
-import GQ2.Dyadic.Instances.LExact
-import GQ2.Dyadic.LiftingDualityG
+module
+
+public import GQ2.Dyadic.Instances.LExact
+public import GQ2.Dyadic.LiftingDualityG
+
+@[expose] public section
 
 /-!
 # The continuous-cohomology source package for the improved L presentation
@@ -380,7 +384,7 @@ not additional mathematical hypotheses.
 section LTarget
 
 /-- Continuity of an action pulled back from a finite discrete quotient. -/
-private theorem continuousSMul_comp_finite
+theorem continuousSMul_comp_finite
     {G C A : Type*} [Monoid G] [TopologicalSpace G]
     [Monoid C] [TopologicalSpace C] [DiscreteTopology C]
     [TopologicalSpace A] [DiscreteTopology A] [SMul C A]

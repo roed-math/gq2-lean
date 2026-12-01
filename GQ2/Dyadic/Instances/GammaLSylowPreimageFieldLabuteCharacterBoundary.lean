@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSpan
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteBracketSpan
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 /-!
 # The character boundary for the variable-rank Labute stage

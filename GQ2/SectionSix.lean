@@ -430,7 +430,7 @@ def swapSmul (c : Multiplicative (ZMod 2)) (v : swapE) : swapE :=
 
 instance : SMul (Multiplicative (ZMod 2)) swapE := ⟨swapSmul⟩
 
-@[simp] private lemma swapSmul_def (c : Multiplicative (ZMod 2)) (v : swapE) :
+@[simp] lemma swapSmul_def (c : Multiplicative (ZMod 2)) (v : swapE) :
     c • v = if c.toAdd = 0 then v else v.swap := rfl
 
 /-- The swap action of `J = Multiplicative (ZMod 2)` on `E`. -/
@@ -522,7 +522,7 @@ instance : Inv (SemiProd C V) := ⟨fun p ↦ (-(p.2⁻¹ • p.1), p.2⁻¹)⟩
 
 @[simp] lemma mul_def (a b : SemiProd C V) : a * b = (a.1 + a.2 • b.1, a.2 * b.2) := rfl
 
-@[simp] private lemma one_def : (1 : SemiProd C V) = ((0 : V), (1 : C)) := rfl
+@[simp] lemma one_def : (1 : SemiProd C V) = ((0 : V), (1 : C)) := rfl
 
 @[simp] lemma inv_def (a : SemiProd C V) : a⁻¹ = (-(a.2⁻¹ • a.1), a.2⁻¹) := rfl
 

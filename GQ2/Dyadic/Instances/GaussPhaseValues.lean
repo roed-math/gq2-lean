@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.LHessianCertificates
-import GQ2.Dyadic.Instances.WordPhase
-import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
+module
+
+public import GQ2.Dyadic.Instances.LHessianCertificates
+public import GQ2.Dyadic.Instances.WordPhase
+public import GQ2.Dyadic.Instances.WordPhaseWallHandleCertificates
+
+@[expose] public section
 
 /-!
 # The Gauss sign and exponent of the wall-handle endpoints, as standalone theorems

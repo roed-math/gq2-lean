@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.SectionSeven.Basic
-import GQ2.SectionSeven.Decorations
-import GQ2.SectionSeven.Prop74Step1
-import GQ2.SectionSeven.ModuleCore
-import GQ2.SectionSeven.Prop74
+module
+
+public import GQ2.SectionSeven.Basic
+public import GQ2.SectionSeven.Decorations
+public import GQ2.SectionSeven.Prop74Step1
+public import GQ2.SectionSeven.ModuleCore
+public import GQ2.SectionSeven.Prop74
+
+@[expose] public section
 
 /-!
 # §7: a minimal nontrivial module layer in the wild kernel — statements

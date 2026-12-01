@@ -3,13 +3,17 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcMobileNuSource
-import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
-import GQ2.Dyadic.Instances.OmegaPinnedLevelResolverParity
-import GQ2.Dyadic.Instances.TameCorrectionStokes
-import GQ2.Dyadic.Instances.TameSpliceActionImage
-import GQ2.Dyadic.TameSpliceUnramifiedStokes
-import GQ2.Dyadic.Instances.GammaRUniformStokesSupply
+module
+
+public import GQ2.Dyadic.Instances.MpcMobileNuSource
+public import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
+public import GQ2.Dyadic.Instances.OmegaPinnedLevelResolverParity
+public import GQ2.Dyadic.Instances.TameCorrectionStokes
+public import GQ2.Dyadic.Instances.TameSpliceActionImage
+public import GQ2.Dyadic.TameSpliceUnramifiedStokes
+public import GQ2.Dyadic.Instances.GammaRUniformStokesSupply
+
+@[expose] public section
 
 /-!
 # Uniform Stokes supply for the mobile Mpc tame splice

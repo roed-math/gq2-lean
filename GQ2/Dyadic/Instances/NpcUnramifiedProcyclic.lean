@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenPhiNormalStokes
-import GQ2.Dyadic.Instances.NpcRamifiedBranch
+module
+
+public import GQ2.Dyadic.Instances.EvenPhiNormalStokes
+public import GQ2.Dyadic.Instances.NpcRamifiedBranch
+
+@[expose] public section
 
 /-!
 # The procyclic target of the unramified branch

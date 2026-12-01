@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLTateDirect
-import GQ2.Dyadic.Instances.LEvenQStokes
+module
+
+public import GQ2.Dyadic.Instances.GammaLTateDirect
+public import GQ2.Dyadic.Instances.LEvenQStokes
+
+@[expose] public section
 
 /-!
 # The finite action image of a coefficient, for an arbitrary branch word

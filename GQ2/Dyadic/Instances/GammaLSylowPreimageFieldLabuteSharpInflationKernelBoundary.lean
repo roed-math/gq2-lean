@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgressionAtoms
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCyclotomicBockstein
-import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherHilbert90
+module
+
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteTransgressionAtoms
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCyclotomicBockstein
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityHigherHilbert90
+
+@[expose] public section
 
 /-!
 # The sharp Labute boundary on the higher inflation kernel

@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Fable 5
 -/
-import GQ2.Dyadic.SqCore.GradedSelect
+module
+
+public import GQ2.Dyadic.SqCore.GradedSelect
+
+@[expose] public section
 
 /-!
 # W51-CONTAIN: the containment identity over the whole marking binder

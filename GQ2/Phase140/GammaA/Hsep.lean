@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Phase140.GammaA.Foundation
+module
+
+public import GQ2.Phase140.GammaA.Foundation
+
+@[expose] public section
 
 /-!
 # The `Γ_A` separation and partial-count assembly
@@ -225,12 +229,12 @@ variable {Bg : Type} [Group Bg] [TopologicalSpace Bg] [DiscreteTopology Bg] [Fin
   {D : RadicalCoverData Bg}
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem mem_charKer_iff (χ : ↥(TCharC D)) (t : ↥D.T) :
+private theorem mem_charKer_iff_local (χ : ↥(TCharC D)) (t : ↥D.T) :
     (t : Bg) ∈ charKer χ ↔ χ.1 t = 0 :=
   Subgroup.mem_map_iff_mem Subtype.coe_injective
 
 omit [TopologicalSpace Bg] [DiscreteTopology Bg] in
-private theorem charKer_normal (χ : ↥(TCharC D)) : (charKer χ).Normal := by
+private theorem charKer_normal_local (χ : ↥(TCharC D)) : (charKer χ).Normal := by
   constructor
   intro n hn g
   obtain ⟨t, ht, rfl⟩ := Subgroup.mem_map.mp hn
@@ -308,11 +312,11 @@ private theorem tCharC_relatorSum_eq_zero (ρ : BoundaryLifts b F RF.TC)
       rw [map_mul, map_inv, hkey, mul_inv_cancel]
     have h2 : ((⟨tB.tameValue, hv₁mem⟩ * (⟨tB.wildValue, hv₂mem⟩)⁻¹ :
         ↥(En.radData l h).T) : RF.YB) ∈ (charCoverMap χ hz).ker := MonoidHom.mem_ker.mpr h1
-    haveI : (charKer χ).Normal := charKer_normal χ
+    haveI : (charKer χ).Normal := charKer_normal_local χ
     rwa [show (charCoverMap χ hz).ker = charKer χ from
       QuotientGroup.ker_mk' (charKer χ)] at h2
   have hchival :=
-    (mem_charKer_iff χ (⟨tB.tameValue, hv₁mem⟩ * (⟨tB.wildValue, hv₂mem⟩)⁻¹)).mp hmemK
+    (mem_charKer_iff_local χ (⟨tB.tameValue, hv₁mem⟩ * (⟨tB.wildValue, hv₂mem⟩)⁻¹)).mp hmemK
   rw [TCharC.map_mul χ, TCharC.map_inv χ] at hchival
   exact hchival
 

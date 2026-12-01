@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSixCompactLift
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSixCompactLift
+
+@[expose] public section
 
 /-!
 # The one-handle class-six correction
@@ -47,11 +51,11 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
 open GQ2.Dyadic.Instances.MpcOneHandleClassSixCompactLift
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
-private abbrev A : H := dmA 2 1
-private abbrev B : H := dmB 2 1
-private abbrev C : H := dmC 2 1
-private abbrev D : H := dmD 2 1
+abbrev H := DM 2 1
+abbrev A : H := dmA 2 1
+abbrev B : H := dmB 2 1
+abbrev C : H := dmC 2 1
+abbrev D : H := dmD 2 1
 
 def oneHandleVal : Gen4 → H
   | .A => A
@@ -90,15 +94,15 @@ theorem eval_certificate_closed_part :
   rw [eval_closedDefect_oneHandle,
     ← MpcOneHandleClassSixTarget.oneHandleW5Mark_defect_six]
 
-private abbrev qA : levelQuot H 6 := levelMk H 6 A
-private abbrev qB : levelQuot H 6 := levelMk H 6 B
-private abbrev qC : levelQuot H 6 := levelMk H 6 C
-private abbrev qD : levelQuot H 6 := levelMk H 6 D
+abbrev qA : levelQuot H 6 := levelMk H 6 A
+abbrev qB : levelQuot H 6 := levelMk H 6 B
+abbrev qC : levelQuot H 6 := levelMk H 6 C
+abbrev qD : levelQuot H 6 := levelMk H 6 D
 
-private abbrev qUs : levelQuot H 6 := levelMk H 6 oneHandleC6Us
-private abbrev qUt : levelQuot H 6 := levelMk H 6 oneHandleC6Ut
-private abbrev qUm : levelQuot H 6 := levelMk H 6 oneHandleC6Um
-private abbrev qUn : levelQuot H 6 := levelMk H 6 oneHandleC6Un
+abbrev qUs : levelQuot H 6 := levelMk H 6 oneHandleC6Us
+abbrev qUt : levelQuot H 6 := levelMk H 6 oneHandleC6Ut
+abbrev qUm : levelQuot H 6 := levelMk H 6 oneHandleC6Um
+abbrev qUn : levelQuot H 6 := levelMk H 6 oneHandleC6Un
 
 private theorem eval_mkUs_oneHandle :
     eval oneHandleDeepModel.val Bridge.mkUs = qUs := by
@@ -142,10 +146,10 @@ theorem eval_sparseIncrement_oneHandle :
     eval_mkUt_oneHandle, eval_mkUm_oneHandle, eval_mkUn_oneHandle]
   rfl
 
-private def baseQ : Fin (coreRank 1) → levelQuot H 6 :=
+def baseQ : Fin (coreRank 1) → levelQuot H 6 :=
   fun i ↦ levelMk H 6 (MpcOneHandleClassSixTarget.oneHandleW5Mark i)
 
-private def compactFactorsQ : Fin (coreRank 1) → levelQuot H 6 :=
+def compactFactorsQ : Fin (coreRank 1) → levelQuot H 6 :=
   fun i ↦ levelMk H 6 (oneHandleC6Factors i)
 
 private theorem baseQ_zero :
@@ -309,14 +313,14 @@ def oneHandleRelationFactors : Fin (coreRank 1) → H :=
   fullMark oneHandleRelationX oneHandleRelationX oneHandleRelationY 1
     (fun _ ↦ 1) (fun _ ↦ 1)
 
-private abbrev qR : levelQuot H 6 := eval oneHandleDeepModel.val mRel
-private abbrev qK : levelQuot H 6 := commP qR qB
-private abbrev qL : levelQuot H 6 := commP qR qD
-private abbrev qLB : levelQuot H 6 := commP qL qB
-private abbrev qKB : levelQuot H 6 := commP qK qB
+abbrev qR : levelQuot H 6 := eval oneHandleDeepModel.val mRel
+abbrev qK : levelQuot H 6 := commP qR qB
+abbrev qL : levelQuot H 6 := commP qR qD
+abbrev qLB : levelQuot H 6 := commP qL qB
+abbrev qKB : levelQuot H 6 := commP qK qB
 private abbrev qKD : levelQuot H 6 := commP qK qD
-private abbrev qX : levelQuot H 6 := qK ^ 2 * qLB
-private abbrev qY : levelQuot H 6 := qK ^ 2 * qKB
+abbrev qX : levelQuot H 6 := qK ^ 2 * qLB
+abbrev qY : levelQuot H 6 := qK ^ 2 * qKB
 
 private theorem levelMk_relationX : levelMk H 6 oneHandleRelationX = qX := by
   change levelMk H 6 (eval oneHandleVal relationXWord) =
@@ -351,7 +355,7 @@ theorem oneHandleRelationFactors_depth (i : Fin (coreRank 1)) :
   · rcases mHandleCoord_cases j with ⟨j, rfl⟩ | ⟨j, rfl⟩ <;>
       simp [oneHandleRelationFactors, mHandleIdx_coordU, mHandleIdx_coordV]
 
-private def relationFactorsQ : Fin (coreRank 1) → levelQuot H 6 :=
+def relationFactorsQ : Fin (coreRank 1) → levelQuot H 6 :=
   fun i ↦ levelMk H 6 (oneHandleRelationFactors i)
 
 private theorem relationFactorsQ_zero : relationFactorsQ 0 = qX := by

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.TameSpliceFoxCertificates
-import GQ2.Dyadic.SigmaNormalFoxPolynomialInverse
+module
+
+public import GQ2.Dyadic.Instances.TameSpliceFoxCertificates
+public import GQ2.Dyadic.SigmaNormalFoxPolynomialInverse
+
+@[expose] public section
 
 /-!
 # Full identity-pivot Fox records with literal inverse coefficients
@@ -139,7 +143,7 @@ theorem unramIdentityOps_replay
     oddPowerCoeff_neg_one_eval, Marking.apply_sigma,
     polynomial_sub_inv_smul t.σ _ hA2 hfpf (sigmaActionHalfPeriod_period t hsigma2)]
 
-private def certificateOfRows {q : ℕ}
+def certificateOfRows {q : ℕ}
     (t : Marking n C) (R : PWord (Generator n)) (j : Fin (n+1))
     (hA2 : ∀ a : A, a+a=0) (hfpf : ∀ a : A, t.σ • a=a → a=0)
     (hsigma2 : ∀ a : A, powOmega2 t.σ • a=a)

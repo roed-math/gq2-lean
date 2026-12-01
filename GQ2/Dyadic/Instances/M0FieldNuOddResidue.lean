@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.M0FieldNuUnramifiedBridge
-import GQ2.Dyadic.Instances.GammaLNuKummerIdentification
+module
+
+public import GQ2.Dyadic.Instances.M0FieldNuUnramifiedBridge
+public import GQ2.Dyadic.Instances.GammaLNuKummerIdentification
+
+@[expose] public section
 
 /-!
 # The compact-M unramified class in odd residue degree

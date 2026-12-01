@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.LedgerGammaR
-import GQ2.FinitelyGenerated
-import GQ2.Reconstruction
-import GQ2.Roe.Supply
-import GQ2.RStage.GammaR
-import GQ2.CardH2GammaA
+module
+
+public import GQ2.LedgerGammaR
+public import GQ2.FinitelyGenerated
+public import GQ2.Reconstruction
+public import GQ2.Roe.Supply
+public import GQ2.RStage.GammaR
+public import GQ2.CardH2GammaA
+
+@[expose] public section
 
 /-!
 # The nonzero variation class over `Γ_R`, `#H²(Γ_R, 𝔽₂) = 2`, and Lemma 8.6
@@ -213,7 +217,7 @@ local instance : DiscreteTopology (Base ⧸ Mlayer) :=
 /-- `CardH2GammaA.qmark` is `R`-admissible.  `Generates`, `TameRel` and `Pro2Core` are the
 `Γ_A`-side clauses re-proved verbatim (`CardH2GammaA.qmark_admissible` is `private`); the Roe wild
 relation replaces `Γ_A`'s and is automatic since both wild generators are trivial. -/
-private theorem qmark_admissibleR : qmark.AdmissibleR := by
+theorem qmark_admissibleR : qmark.AdmissibleR := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- Generates: `[r̄]` alone generates the order-2 quotient
     show Subgroup.closure {qmark.σ, qmark.τ, qmark.x₀, qmark.x₁} = ⊤

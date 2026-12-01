@@ -2,7 +2,11 @@
 Copyright (c) 2026. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
+module
+
+public import GQ2.Dyadic.Instances.TameSpliceFoxTemplateBinding
+
+@[expose] public section
 
 /-!
 # Exact exported Fox inputs for the actual pair/mobile words

@@ -3,12 +3,16 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.H3SqTateDualityCapstone
-import GQ2.Dyadic.Count.H2MaxProTwoRightExactTransport
-import GQ2.Dyadic.Count.H2MaxProTwoInflationInjective
-import GQ2.Dyadic.Instances.GammaLH2RightExact
-import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
+module
+
+public import GQ2.Dyadic.Count.H3SqTateDualityCapstone
+public import GQ2.Dyadic.Count.H2MaxProTwoRightExactTransport
+public import GQ2.Dyadic.Count.H2MaxProTwoInflationInjective
+public import GQ2.Dyadic.Instances.GammaLH2RightExact
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageKernelFiniteLevel
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteStage
+
+@[expose] public section
 
 /-!
 # Field-presentation boundary for square-core H² right exactness

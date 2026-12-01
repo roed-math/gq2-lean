@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.MarkedCore.NFrameExists
+module
+
+public import GQ2.Dyadic.MarkedCore.NFrameExists
+
+@[expose] public section
 
 /-!
 # W70-NFRAME4: the `ℤ/4` frame at `α = 1`, and `demushkinQ (D_N 1 h) = 4`
@@ -277,7 +281,7 @@ private lemma nFourPadicInt_nsmul_eq_zero {n : ℕ} (hn : 0 < n) {b : ℤ_[2]} (
 /-- A finite-order element of the `ℤ/4` model has zero `ℤ₂`-components, core and handle alike.
 This is what makes the torsion subgroup exactly the first factor, and it is the step that turns
 "`x̄₀` has order 4" into "`q = 4`". -/
-private lemma nFourFinOrder_model {h : ℕ} {a : ZMod 4} {b c d : ℤ_[2]}
+lemma nFourFinOrder_model {h : ℕ} {a : ZMod 4} {b c d : ℤ_[2]}
     {f : Fin (2 * h) → ℤ_[2]} (hfin : IsOfFinOrder (ofAdd (a, b, c, d, f) : NFrameModel4 h)) :
     b = 0 ∧ c = 0 ∧ d = 0 ∧ f = 0 := by
   rw [isOfFinOrder_iff_pow_eq_one] at hfin

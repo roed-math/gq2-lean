@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.MarkedCore.Certificate
-import GQ2.Dyadic.SqCore.PivotLemma
-import GQ2.Dyadic.SqCore.Rank3
+module
+
+public import GQ2.Dyadic.MarkedCore.Certificate
+public import GQ2.Dyadic.SqCore.PivotLemma
+public import GQ2.Dyadic.SqCore.Rank3
+
+@[expose] public section
 
 /-!
 # SQ4 — the `L_sq` marked-core certificate (packet §7 at the square-commutator core)
@@ -613,7 +617,7 @@ section RankThree
 
 /-- The marking of `D_R` by the `L_sq` generators — the relation is `dsq_relation` read through
 `sqRelWord_zero`. -/
-private theorem drWord_dsqGen : drWord (dsqSigma 0) (dsqX0 0) (dsqX1 0) = 1 := by
+theorem drWord_dsqGen : drWord (dsqSigma 0) (dsqX0 0) (dsqX1 0) = 1 := by
   have h := dsq_relation 0
   rwa [sqRelWord_zero] at h
 

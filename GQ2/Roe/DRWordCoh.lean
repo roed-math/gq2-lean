@@ -113,8 +113,8 @@ instance : Group (CentExt c) where
 
 @[simp] theorem mul_base (p q : CentExt c) : (p * q).base = p.base * q.base := rfl
 @[simp] theorem mul_fib (p q : CentExt c) : (p * q).fib = p.fib + q.fib + c.κ p.base q.base := rfl
-@[simp] private theorem one_base : (1 : CentExt c).base = 1 := rfl
-@[simp] private theorem one_fib : (1 : CentExt c).fib = 0 := rfl
+@[simp] theorem one_base : (1 : CentExt c).base = 1 := rfl
+@[simp] theorem one_fib : (1 : CentExt c).fib = 0 := rfl
 
 /-- The base projection `CentExt c →* L`. -/
 def proj (c : TwoCocycle L) : CentExt c →* L where
@@ -125,8 +125,8 @@ def proj (c : TwoCocycle L) : CentExt c →* L where
 /-- The central inclusion `ZMod 2 → CentExt c`. -/
 def incl (c : TwoCocycle L) : ZMod 2 → CentExt c := fun z => (1, z)
 
-@[simp] private theorem incl_base (z : ZMod 2) : (incl c z).base = 1 := rfl
-@[simp] private theorem incl_fib (z : ZMod 2) : (incl c z).fib = z := rfl
+@[simp] theorem incl_base (z : ZMod 2) : (incl c z).base = 1 := rfl
+@[simp] theorem incl_fib (z : ZMod 2) : (incl c z).fib = z := rfl
 
 theorem base_eq_one_iff (p : CentExt c) : p.base = 1 ↔ p = incl c p.fib :=
   ⟨fun h => CentExt.ext h rfl, fun h => by rw [h]; rfl⟩
@@ -200,7 +200,7 @@ def fibA (p : FiberProd c₁ c₂) : ZMod 2 := p.2.1
 /-- Second fibre coordinate. -/
 def fibB (p : FiberProd c₁ c₂) : ZMod 2 := p.2.2
 
-@[ext] private theorem ext {p q : FiberProd c₁ c₂} (h1 : p.base = q.base) (h2 : p.fibA = q.fibA)
+@[ext] theorem ext {p q : FiberProd c₁ c₂} (h1 : p.base = q.base) (h2 : p.fibA = q.fibA)
     (h3 : p.fibB = q.fibB) : p = q :=
   Prod.ext h1 (Prod.ext h2 h3)
 
@@ -235,7 +235,7 @@ instance : Group (FiberProd c₁ c₂) where
     · show p.2.2 + c₂.κ p.1 p.1⁻¹ + p.2.2 + c₂.κ p.1⁻¹ p.1 = 0
       rw [c₂.κ_inv]; exact (by decide : ∀ x y : ZMod 2, x + y + x + y = 0) _ _
 
-@[simp] private theorem mul_base (p q : FiberProd c₁ c₂) : (p * q).base = p.base * q.base := rfl
+@[simp] theorem mul_base (p q : FiberProd c₁ c₂) : (p * q).base = p.base * q.base := rfl
 
 /-- Projection to the first central extension. -/
 def pr1 : FiberProd c₁ c₂ →* CentExt c₁ where

@@ -1,6 +1,10 @@
-import GQ2.Dyadic.Instances.MpcWordPhaseSeam
-import GQ2.Dyadic.Certificates.M0Assembly
-import GQ2.Dyadic.Certificates.MpcJet
+module
+
+public import GQ2.Dyadic.Instances.MpcWordPhaseSeam
+public import GQ2.Dyadic.Certificates.M0Assembly
+public import GQ2.Dyadic.Certificates.MpcJet
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.MpcUnramifiedHessian
 
@@ -88,7 +92,7 @@ section Word
 variable {h : ℕ} (s : C) (vv : Fin (2 + 2 * h + 1) → V)
   (E : Zhat → ℤ) (E₂ : ℤ_[2] → ℤ)
 
-private noncomputable abbrev mu :=
+noncomputable abbrev mu :=
   WordCoh.lift (Certificates.hessMark s (1 : C) vv) (kappa0Cocycle dat hdat)
 
 theorem evalZ_dW_one (hV2 : ∀ v : V, v + v = 0) {e : ℕ}

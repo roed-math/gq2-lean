@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
-import GQ2.Dyadic.FiniteTwoLocalReciprocityKummer
-import GQ2.Dyadic.FieldData
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.FiniteTwoLocalReciprocityKummer
+public import GQ2.Dyadic.FieldData
+public import GQ2.Foundations.TauCetiInstance
+
+@[expose] public section
 
 /-!
 # The local Tate--Kummer--Artin compatibility seam

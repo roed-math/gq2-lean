@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.Recursion.Phase140Assembly
-import GQ2.Dyadic.Recursion.Numerics
-import GQ2.Dyadic.Recursion.MStageCount
-import GQ2.Prop89Close
+module
+
+public import GQ2.Dyadic.Recursion.Phase140Assembly
+public import GQ2.Dyadic.Recursion.Numerics
+public import GQ2.Dyadic.Recursion.MStageCount
+public import GQ2.Prop89Close
+
+@[expose] public section
 
 /-!
 # The Prop. 8.9 close at the `K`-boundary (dyadic campaign, ticket SD-R3)

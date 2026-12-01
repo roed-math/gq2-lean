@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcBalancedRelativeSpan
+module
+
+public import GQ2.Dyadic.Instances.MpcBalancedRelativeSpan
+
+@[expose] public section
 
 /-!
 # The four coordinate spans of the balanced relative shift
@@ -158,24 +162,24 @@ private theorem balancedCoreIdx_ne {i j : Fin (coreRank 1)}
     (hij : (i : ℕ) ≠ (j : ℕ)) : i ≠ j :=
   fun h ↦ hij (congrArg Fin.val h)
 
-@[simp] private theorem balancedIdx01 : (0 : Fin (coreRank 1)) ≠ 1 :=
+@[simp] theorem balancedIdx01 : (0 : Fin (coreRank 1)) ≠ 1 :=
   balancedCoreIdx_ne (by rw [coreVal_zero, coreVal_one]; omega)
-@[simp] private theorem balancedIdx10 : (1 : Fin (coreRank 1)) ≠ 0 := balancedIdx01.symm
-@[simp] private theorem balancedIdx02 : (0 : Fin (coreRank 1)) ≠ 2 :=
+@[simp] theorem balancedIdx10 : (1 : Fin (coreRank 1)) ≠ 0 := balancedIdx01.symm
+@[simp] theorem balancedIdx02 : (0 : Fin (coreRank 1)) ≠ 2 :=
   balancedCoreIdx_ne (by rw [coreVal_zero, coreVal_two]; omega)
-@[simp] private theorem balancedIdx20 : (2 : Fin (coreRank 1)) ≠ 0 := balancedIdx02.symm
-@[simp] private theorem balancedIdx03 : (0 : Fin (coreRank 1)) ≠ 3 :=
+@[simp] theorem balancedIdx20 : (2 : Fin (coreRank 1)) ≠ 0 := balancedIdx02.symm
+@[simp] theorem balancedIdx03 : (0 : Fin (coreRank 1)) ≠ 3 :=
   balancedCoreIdx_ne (by rw [coreVal_zero, coreVal_three]; omega)
-@[simp] private theorem balancedIdx30 : (3 : Fin (coreRank 1)) ≠ 0 := balancedIdx03.symm
-@[simp] private theorem balancedIdx12 : (1 : Fin (coreRank 1)) ≠ 2 :=
+@[simp] theorem balancedIdx30 : (3 : Fin (coreRank 1)) ≠ 0 := balancedIdx03.symm
+@[simp] theorem balancedIdx12 : (1 : Fin (coreRank 1)) ≠ 2 :=
   balancedCoreIdx_ne (by rw [coreVal_one, coreVal_two]; omega)
-@[simp] private theorem balancedIdx21 : (2 : Fin (coreRank 1)) ≠ 1 := balancedIdx12.symm
-@[simp] private theorem balancedIdx13 : (1 : Fin (coreRank 1)) ≠ 3 :=
+@[simp] theorem balancedIdx21 : (2 : Fin (coreRank 1)) ≠ 1 := balancedIdx12.symm
+@[simp] theorem balancedIdx13 : (1 : Fin (coreRank 1)) ≠ 3 :=
   balancedCoreIdx_ne (by rw [coreVal_one, coreVal_three]; omega)
-@[simp] private theorem balancedIdx31 : (3 : Fin (coreRank 1)) ≠ 1 := balancedIdx13.symm
-@[simp] private theorem balancedIdx23 : (2 : Fin (coreRank 1)) ≠ 3 :=
+@[simp] theorem balancedIdx31 : (3 : Fin (coreRank 1)) ≠ 1 := balancedIdx13.symm
+@[simp] theorem balancedIdx23 : (2 : Fin (coreRank 1)) ≠ 3 :=
   balancedCoreIdx_ne (by rw [coreVal_two, coreVal_three]; omega)
-@[simp] private theorem balancedIdx32 : (3 : Fin (coreRank 1)) ≠ 2 := balancedIdx23.symm
+@[simp] theorem balancedIdx32 : (3 : Fin (coreRank 1)) ≠ 2 := balancedIdx23.symm
 
 private theorem balancedHandleU_ne_core (j : Fin 1) {i : Fin (coreRank 1)}
     (hi : (i : ℕ) < 4) : handleIdxU j ≠ i := by

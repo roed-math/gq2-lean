@@ -3,10 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.DemushkinEpimorphismRigidity
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteDegreeThree
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHilbertTail
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteSharpInflationKernelBoundary
+module
+
+public import GQ2.Dyadic.Count.DemushkinEpimorphismRigidity
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteDegreeThree
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteHilbertTail
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteSharpInflationKernelBoundary
+
+@[expose] public section
 
 /-!
 # Field-facing rigidity for the improved square presentation

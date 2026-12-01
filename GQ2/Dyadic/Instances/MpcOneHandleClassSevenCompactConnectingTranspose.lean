@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingCriterion
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRank
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingCriterion
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenRelativeRank
+
+@[expose] public section
 
 /-!
 # The F2 transpose of the compact connecting homomorphism
@@ -33,15 +37,15 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingCriterion
 open GQ2.FoxH
 open scoped IsMulCommutative
 
-private abbrev RelativeSource :=
+abbrev RelativeSource :=
   Additive (oneHandleRelativeLambdaImage 5 7)
 
-private abbrev RelativeTransposeTarget :=
+abbrev RelativeTransposeTarget :=
   (RelativeSource →+ ZMod 2) ×
     (RelativeSource →+ ZMod 2) ×
       (RelativeSource →+ ZMod 2) × (RelativeSource →+ ZMod 2)
 
-private abbrev CompactKernelDual :=
+abbrev CompactKernelDual :=
   Additive OneHandleCompactKernelCorrection →+ ZMod 2
 
 noncomputable def oneHandleCompactKernelTranspose :
@@ -232,7 +236,7 @@ private theorem compactKernelDual_add_self
   ext D
   exact zmodTwo_add_self _
 
-private theorem compactAugmentedTarget_add_self
+theorem compactAugmentedTarget_add_self
     (v : RelativeTransposeTarget × CompactKernelDual) : v + v = 0 := by
   apply Prod.ext
   · exact relativeTransposeTarget_add_self v.1

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSixTarget
-import GQ2.Dyadic.Instances.MpcC6WeightedTraceFinal
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSixTarget
+public import GQ2.Dyadic.Instances.MpcC6WeightedTraceFinal
+
+@[expose] public section
 
 /-!
 # Lifting the compact class-six correction to one handle
@@ -48,11 +52,11 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassFiveSeed
 open GQ2.Dyadic.Instances.MpcOneHandleClassSixTarget
 open GQ2.Roe.Labute
 
-private abbrev H := DM 2 1
-private abbrev A : H := dmA 2 1
-private abbrev B : H := dmB 2 1
-private abbrev C : H := dmC 2 1
-private abbrev D : H := dmD 2 1
+abbrev H := DM 2 1
+abbrev A : H := dmA 2 1
+abbrev B : H := dmB 2 1
+abbrev C : H := dmC 2 1
+abbrev D : H := dmD 2 1
 
 def oneHandleC6Us : H :=
   commP (commP B D) A ^ 2 * commP (B ^ 2) A ^ 2 *

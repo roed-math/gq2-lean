@@ -3,9 +3,14 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Certificates.LJacobian
-import GQ2.Dyadic.Certificates.NpcFox
-import GQ2.Dyadic.Word.Export
+module
+
+public import GQ2.Dyadic.Certificates.LJacobian
+meta import GQ2.Dyadic.Certificates.LJacobian
+public import GQ2.Dyadic.Certificates.NpcFox
+meta import GQ2.Dyadic.Certificates.NpcFox
+public import GQ2.Dyadic.Word.Export
+meta import GQ2.Dyadic.Word.Export
 
 /-!
 # STAGED serializer for the ACTUAL L/N0/Npc evaluated Fox Jacobian (ledger item 3)
@@ -435,4 +440,4 @@ def exportMain (args : List String) : IO Unit := do
 
 end GQ2.Dyadic.W363LNInput
 
-def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNInput.exportMain args
+public def main (args : List String) : IO Unit := GQ2.Dyadic.W363LNInput.exportMain args

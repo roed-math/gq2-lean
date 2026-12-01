@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.Instances.RecordBlocks
-import GQ2.Dyadic.Instances.N0M0CompactBranches
+module
+
+public import GQ2.Dyadic.Instances.RecordBlocks
+public import GQ2.Dyadic.Instances.N0M0CompactBranches
+
+@[expose] public section
 
 /-!
 # The word-phase supply at the compact rows  (dyadic campaign, lane W86-PHASE)

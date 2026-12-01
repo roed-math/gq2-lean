@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.GammaLSqCupAdaptedFrameGeneration
-import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkingAudit
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCubicNeutral
+module
+
+public import GQ2.Dyadic.Instances.GammaLSqCupAdaptedFrameGeneration
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageMarkingAudit
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteCubicNeutral
+
+@[expose] public section
 
 /-!
 # The odd-degree row carries **one** residual, and it is a `ν`-statement

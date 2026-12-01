@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.GaussZ.FinalDK
-import GQ2.Dyadic.Instances.RamifiedCertificateCompatible
-import GQ2.Dyadic.Instances.KAnalytic
-import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
-import GQ2.Dyadic.SqCore.GradedRowUniform
+module
+
+public import GQ2.Dyadic.GaussZ.FinalDK
+public import GQ2.Dyadic.Instances.RamifiedCertificateCompatible
+public import GQ2.Dyadic.Instances.KAnalytic
+public import GQ2.Dyadic.Instances.GammaLOddDegreeGrandAssembly
+public import GQ2.Dyadic.SqCore.GradedRowUniform
+
+@[expose] public section
 
 /-!
 # Compatibility-aware ramified data through the odd-`L` endpoint

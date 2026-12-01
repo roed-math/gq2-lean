@@ -3,9 +3,13 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.MaxProTwoSubgroupCriterion
-import GQ2.Dyadic.Instances.GammaLH2RightExact
-import GQ2.Dyadic.Instances.GammaLSylowPreimageProTwo
+module
+
+public import GQ2.Dyadic.Count.MaxProTwoSubgroupCriterion
+public import GQ2.Dyadic.Instances.GammaLH2RightExact
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageProTwo
+
+@[expose] public section
 
 /-!
 # The exact Reidemeister--Schreier boundary for the improved L presentation

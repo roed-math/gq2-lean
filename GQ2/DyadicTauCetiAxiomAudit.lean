@@ -3,8 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5.5
 -/
-import GQ2.Dyadic.GeneralMain
-import GQ2.Foundations.TauCetiInstance
+module
+
+public import GQ2.Dyadic.GeneralMain
+public import GQ2.Foundations.TauCetiInstance
+public import Lean
 
 /-!
 # Axiom audit for the dyadic Tau Ceti route (ticket C1')
@@ -46,7 +49,10 @@ run_cmd do
       throwError "dyadic Tau Ceti audit: {n} prints fewer than the standard three (missing {missing})"
   let stray := env.constants.fold (init := (#[] : Array Name)) fun acc n ci =>
     match ci with
-    | .axiomInfo _ => if n.getRoot == `GQ2 then acc.push n else acc
+    -- A module exports imported theorems as axiom constants; only originally declared axioms count.
+    | .axiomInfo _ =>
+      if n.getRoot == `GQ2 && (getOriginalConstKind? env n matches some .axiom) then acc.push n
+      else acc
     | _ => acc
   unless stray.isEmpty do
     throwError "dyadic Tau Ceti audit: axiom constants in the GQ2 namespace: {stray}"

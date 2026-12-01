@@ -1,18 +1,21 @@
-import GQ2.Dyadic.Word.GeneralTemplateLN
-import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
-import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
-import GQ2.Dyadic.Words.Npc
-import GQ2.Dyadic.SelectedEta
-import GQ2.Dyadic.Certificates.NpcFox
-import GQ2.Dyadic.Instances.NpcCore
-import GQ2.Dyadic.Instances.NpcCandidateRN
-import GQ2.Dyadic.Instances.NpcCandidateStokes
-import GQ2.Dyadic.Instances.NpcDeterminantFinal
-import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
-import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
-import GQ2.Dyadic.Instances.NpcUnramifiedComparison
-import GQ2.Dyadic.Instances.NpcHessianCertificates
-import GQ2.Dyadic.Instances.NpcBoundaryHessianCertificates
+module
+
+public import GQ2.Dyadic.Word.GeneralTemplateLN
+public import GQ2.Dyadic.Word.GeneralTemplateLNCanonical
+public import GQ2.Dyadic.Instances.FieldFamilyCampaignBoundary
+public import GQ2.Dyadic.Words.Npc
+public import GQ2.Dyadic.SelectedEta
+public import GQ2.Dyadic.Certificates.NpcFox
+public import GQ2.Dyadic.Instances.NpcCore
+public import GQ2.Dyadic.Instances.NpcCandidateRN
+public import GQ2.Dyadic.Instances.NpcCandidateStokes
+public import GQ2.Dyadic.Instances.NpcDeterminantFinal
+public import GQ2.Dyadic.Instances.NpcUnramifiedFullOffsetHessian
+public import GQ2.Dyadic.Instances.NpcRamifiedFullOffsetHessian
+public import GQ2.Dyadic.Instances.NpcUnramifiedComparison
+public import GQ2.Dyadic.Instances.NpcHessianCertificates
+public import GQ2.Dyadic.Instances.NpcBoundaryHessianCertificates
+public import Lean
 
 open Lean
 

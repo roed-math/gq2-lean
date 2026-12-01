@@ -3,15 +3,19 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.ThmFourTwoN
-import GQ2.Dyadic.TameBoundary
-import GQ2.Dyadic.MarkedCore.Certificate
-import GQ2.Dyadic.SqCore.Certificate
-import GQ2.Dyadic.LocalGauss.Main
-import GQ2.Dyadic.FieldDataEven
-import GQ2.Dyadic.OrientedTameBundle
-import GQ2.Dyadic.FinitelyGeneratedK
-import GQ2.Dyadic.Recursion.Recursion
+module
+
+public import GQ2.Dyadic.ThmFourTwoN
+public import GQ2.Dyadic.TameBoundary
+public import GQ2.Dyadic.MarkedCore.Certificate
+public import GQ2.Dyadic.SqCore.Certificate
+public import GQ2.Dyadic.LocalGauss.Main
+public import GQ2.Dyadic.FieldDataEven
+public import GQ2.Dyadic.OrientedTameBundle
+public import GQ2.Dyadic.FinitelyGeneratedK
+public import GQ2.Dyadic.Recursion.Recursion
+
+@[expose] public section
 
 /-!
 # The certificate-main theorem  (dyadic campaign, ticket AS1)

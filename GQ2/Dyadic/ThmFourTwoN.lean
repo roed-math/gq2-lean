@@ -3,11 +3,15 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-4.8 and Fable-5
 -/
-import GQ2.Dyadic.SourceDataN
-import GQ2.Dyadic.Recursion.Induction
-import GQ2.Dyadic.Recursion.BlockRStage
-import GQ2.SectionTen
-import GQ2.ThmFourTwo
+module
+
+public import GQ2.Dyadic.SourceDataN
+public import GQ2.Dyadic.Recursion.Induction
+public import GQ2.Dyadic.Recursion.BlockRStage
+public import GQ2.SectionTen
+public import GQ2.ThmFourTwo
+
+@[expose] public section
 
 /-!
 # The two-sided degree-`n` theorem  (dyadic campaign, ticket SD3)

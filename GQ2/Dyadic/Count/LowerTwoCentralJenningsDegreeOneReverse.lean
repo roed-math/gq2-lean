@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeThree
-import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+module
+
+public import GQ2.Dyadic.Count.LowerTwoCentralJenningsDegreeThree
+public import GQ2.Dyadic.Instances.GammaLSylowPreimageFieldLabuteReverse
+
+@[expose] public section
 
 /-!
 # The reverse degree-one Jennings containment for the improved square presentation

@@ -2,9 +2,13 @@
 Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramified
-import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
-import GQ2.Dyadic.Instances.WordPhaseModel
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairUnramified
+public import GQ2.Dyadic.Instances.MpcSemanticUnramifiedStokes
+public import GQ2.Dyadic.Instances.WordPhaseModel
+
+@[expose] public section
 
 namespace GQ2.Dyadic.Instances.WordPhaseRawUnramifiedNormal
 

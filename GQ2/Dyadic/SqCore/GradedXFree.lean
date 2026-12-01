@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus 5
 -/
-import GQ2.Dyadic.SqCore.GradedExtraction
-import GQ2.Dyadic.SqCore.GradedDepthThree
+module
+
+public import GQ2.Dyadic.SqCore.GradedExtraction
+public import GQ2.Dyadic.SqCore.GradedDepthThree
+
+@[expose] public section
 
 /-!
 # W80-XFREE: the `x₁`-free dressings

@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.RamifiedCertificateResidueLift
-import GQ2.Dyadic.NpcJet.Handles
+module
+
+public import GQ2.Dyadic.Instances.RamifiedCertificateResidueLift
+public import GQ2.Dyadic.NpcJet.Handles
+
+@[expose] public section
 
 /-!
 # The general-q residue lift: inertia producer and commutator no-go
@@ -100,7 +104,7 @@ open NpcJet
 local instance : CommGroup PinC :=
   inferInstanceAs (CommGroup (Multiplicative (ZMod 3)))
 
-private theorem pin_relation_four : conjP pinG (1 : PinC) = pinG ^ 4 := by decide
+theorem pin_relation_four : conjP pinG (1 : PinC) = pinG ^ 4 := by decide
 
 /-- The ramified cyclic quotient of `Tq 4`: `sigma` maps to one and `tau` to the generator of
 `C3`. -/

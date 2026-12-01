@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, and OpenAI Codex
 -/
 
-import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormal
-import GQ2.Dyadic.Instances.NpcRamifiedRow
+module
+
+public import GQ2.Dyadic.Instances.EvenMHeadHandlePairNormal
+public import GQ2.Dyadic.Instances.NpcRamifiedRow
+
+@[expose] public section
 
 namespace GQ2.Dyadic
 

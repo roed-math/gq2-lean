@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.Instances.EvenMRamifiedRow
-import GQ2.Dyadic.Instances.M0RamifiedBranch
+module
+
+public import GQ2.Dyadic.Instances.EvenMRamifiedRow
+public import GQ2.Dyadic.Instances.M0RamifiedBranch
+
+@[expose] public section
 
 /-!
 # The compact-`M` ramified normal pairing, and the unconditional branch

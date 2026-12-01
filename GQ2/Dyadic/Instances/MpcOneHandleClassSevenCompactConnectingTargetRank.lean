@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using OpenAI Codex
 -/
-import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTarget
+module
+
+public import GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTarget
+
+@[expose] public section
 
 /-!
 # Rank jump for the compact connecting target
@@ -33,23 +37,23 @@ open GQ2.Dyadic.Instances.MpcOneHandleClassSevenCompactConnectingTarget
 open GQ2.FoxH
 open scoped IsMulCommutative
 
-private abbrev ConnectingSource :=
+abbrev ConnectingSource :=
   Additive OneHandleCompactKernelCorrection
 
-private abbrev ConnectingTarget :=
+abbrev ConnectingTarget :=
   Additive OneHandleC7StandardRelativeCokernel
 
-private abbrev ConnectingDual := ConnectingSource →+ ZMod 2
+abbrev ConnectingDual := ConnectingSource →+ ZMod 2
 
 private theorem zmodTwo_add_self (x : ZMod 2) : x + x = 0 := by
   rw [← two_smul (R := ZMod 2), show (2 : ZMod 2) = 0 by decide,
     zero_smul]
 
-private theorem connectingDual_add_self (v : ConnectingDual) : v + v = 0 := by
+theorem connectingDual_add_self (v : ConnectingDual) : v + v = 0 := by
   ext D
   exact zmodTwo_add_self _
 
-private theorem connectingAugmentedTarget_add_self
+theorem connectingAugmentedTarget_add_self
     (v : ConnectingDual × ZMod 2) : v + v = 0 := by
   apply Prod.ext
   · exact connectingDual_add_self v.1

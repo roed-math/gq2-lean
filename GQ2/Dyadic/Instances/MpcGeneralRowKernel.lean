@@ -3,8 +3,12 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu
 -/
-import GQ2.Dyadic.Instances.MpcGeneralChiCorrection
-import GQ2.Dyadic.MarkedCore.MFrameExists
+module
+
+public import GQ2.Dyadic.Instances.MpcGeneralChiCorrection
+public import GQ2.Dyadic.MarkedCore.MFrameExists
+
+@[expose] public section
 
 /-!
 # The general additive row kernel

@@ -3,7 +3,11 @@ Copyright (c) 2026 David Roe. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Roe, roed@mit.edu, using Claude Opus-5
 -/
-import GQ2.Dyadic.SqCore.GradedClassFourIdentity
+module
+
+public import GQ2.Dyadic.SqCore.GradedClassFourIdentity
+
+@[expose] public section
 
 /-!
 # W71-CFOUR: the class-four leftover, and the two directions believed to be missing
