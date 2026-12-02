@@ -47,10 +47,9 @@ sources:
     note: >-
       Machine-generated manuscript (GPT), retained unchanged. This is the text that was
       formalized and the source of the Gamma_A theorem (GQ2.gammaA_equiv_absGalQ2);
-      references in this file to "the retained original PDF" are to it. The author was
-      contacted.
+      references in this file to "the retained original PDF" are to it.
     license: "unknown"
-    author_endorsement: "n/a"
+    author_endorsement: "participated"
   - title: "A Presentation of the Absolute Galois Group of Q_2"
     authors: ["David Roe", "David Turturean"]
     type: "paper"
