@@ -11,11 +11,13 @@ public import GQ2.Foundations.TauCetiInstance
 @[expose] public section
 
 /-!
-# Legacy axiom-backed `Γ_R` capstones
+# `Γ_R` capstones
 
 The generic implementations live in `GQ2.Roe.MainWithInputs` and take `[LiteratureInputs]`.  This
-compatibility module preserves the historical public statements by selecting the instance assembled
-from the original nine literature axioms.
+module states them without that hypothesis, by selecting the instance
+`GQ2.tauCetiLiteratureInputs`, whose nine fields are proved from Tau Ceti
+(`GQ2/Foundations/TauCetiInstance.lean`).  The statements are those of the period, ending
+2026-10-17, when the instance was assembled from nine axioms.
 -/
 
 namespace GQ2

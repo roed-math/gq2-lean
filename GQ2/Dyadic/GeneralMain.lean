@@ -44,12 +44,14 @@ cyclotomic equation is literally against G's original realization, while its pro
 equations use the induced realization. Prefer this endpoint when both original-character
 and exact-word provenance must be visible in the statement itself.
 
-The canonical endpoint inherits std3 plus nine established arithmetic/foundation axioms:
-`hilbertSymbol_normCriterion_finiteDyadic`, `localReciprocity`, `markedRecipAt`,
-`orientedTameQuotientAt`, `peripheralCyclotomicAction`, `relativeStiefelWhitney_dyadic`,
-`tateDualityAt`, `Foundations.absGalQ2_isTopologicallyFinitelyGenerated`, and
-`Foundations.absGalQ2_localEulerCharacteristic`. No new axiom or residual proof obligation
-is introduced. The supplied-bundle endpoint uses std3 plus six of these inputs.
+The canonical endpoint depends on the standard three axioms only. It uses nine arithmetic
+and foundational inputs: `hilbertSymbol_normCriterion_finiteDyadic`, `localReciprocity`,
+`markedRecipAt`, `orientedTameQuotientAt`, `peripheralCyclotomicAction`,
+`relativeStiefelWhitney_dyadic`, `tateDualityAt`,
+`Foundations.absGalQ2_isTopologicallyFinitelyGenerated`, and
+`Foundations.absGalQ2_localEulerCharacteristic`. All nine are proved from Tau Ceti in
+`GQ2/Foundations/TauCetiInstance.lean`; until 2026-10-17 they were axioms. No residual proof
+obligation is introduced. The supplied-bundle endpoint uses six of these inputs.
 
 The unramified-i case remains outside the campaign's stated scope. The odd-degree corollary
 uses the proved ramified-i norm obstruction and is not a separate class-by-class argument.

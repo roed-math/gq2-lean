@@ -201,7 +201,7 @@ character, normalized to Labute's Theorem 4(2) values on the marked generators �
 route-(ii) decision with its flagged deviations are in `GQ2/Orientation.lean`; its stress
 tests are bundle-parametrized and axiom-free. -/
 
-/-- **The B3c axiom** (composite interface — Labute [2], Théorème 4, case (2): `q = 2`,
+/-- **B3c** (composite interface — Labute [2], Théorème 4, case (2): `q = 2`,
 `n = 3` odd, `f = 2`).
 There is a B4 isomorphism `ψ : G_{ℚ₂}(2) ≅ D₀` and a continuous descent `χ₂` of the cyclotomic
 character through `G_{ℚ₂} ↠ G_{ℚ₂}(2)`, surjective (image invariant `{±1} × U₂⁽²⁾ = ℤ₂ˣ`),
@@ -237,7 +237,7 @@ The bundle structure `LocalReciprocity` (with the convention table and the sound
 the profinite target of `ν_ur`) is defined in `GQ2/Reciprocity.lean`; its stress tests are
 parametrized over an arbitrary bundle and are therefore axiom-free. -/
 
-/-- **The B5 axiom.** Local class field theory for `ℚ₂` provides the reciprocity bundle.
+/-- **B5.** Local class field theory for `ℚ₂` provides the reciprocity bundle.
 
 Citation: NSW [1] (7.1.1)/(7.1.5); Serre *Local Fields* [7] Ch. XI–XIII.  Paper: Lemma 3.5,
 eq. (13); Prop. 1.1.
@@ -255,7 +255,7 @@ form, `ℤ/n`-valued Pontryagin duals, single currying, unnormalized `inv`) — 
 `GQ2/TateDuality.lean`; its stress tests are parametrized over an arbitrary bundle and are
 therefore axiom-free. -/
 
-/-- **The B6 axiom (base-generalized to all finite `k/ℚ₂`).** Local Tate duality at any local
+/-- **B6 (base-generalized to all finite `k/ℚ₂`).** Local Tate duality at any local
 Galois group `G` over `ℚ₂` (`G_ℚ₂` or an open finite-index subgroup `G_K`, `K/ℚ₂` finite — the
 `IsLocalDualizingGroup` hypothesis): an invariant map `inv : H²(G, μₙ) ≃+ ℤ/n` making the
 evaluation cup pairings `Hⁱ(G, Hom(M, μₙ)) × H^{2−i}(G, M) → H²(G, μₙ) ≅ ℤ/n` perfect for every
@@ -319,7 +319,7 @@ in `GQ2/Foundations/Interfaces.lean` (its proof consumes B11a), derived via
 cocycle-level ingredients (`corH1`, `evensNormH2`, `kummerClassK`) are unchanged from
 `GQ2/EvensKahn.lean`. -/
 
-/-- **The B9 axiom — the relative Stiefel–Whitney identity** (Kahn, Invent. Math. 78 (1984),
+/-- **B9 — the relative Stiefel–Whitney identity** (Kahn, Invent. Math. 78 (1984),
 Théorème 2 at the rank-1 form `⟨a⟩`, expanded through Evens Thm 1 / Kozlowski Thm 1.1 at
 index 2; paper eq. (111), degrees ≤ 2), over an arbitrary **finite dyadic base** `k`.
 

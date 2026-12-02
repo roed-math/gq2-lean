@@ -38,17 +38,31 @@ classification:
     - "11S25"
 
 sources:
-  - title: "A Presentation of the Absolute Galois Group of Q_2"
-    authors: ["David Turturean"]
+  - title: "A Profinite Presentation of the Absolute Galois Group of Q_2"
+    authors: ["David Corneliu Turturean"]
     type: "paper"
-    id: "machine-generated preprint (GPT); current writeup at https://roed314.github.io/gq2/; original source snapshot at paper/A_Profinite_Presentation_for_G__Q_2.pdf"
-    location: "https://roed314.github.io/gq2/"
+    id: "paper/A_Profinite_Presentation_for_G__Q_2.pdf (manuscript dated 2026-06-26), in this repository"
+    location: "Theorem 1.2"
     relationship: "formalizes"
     note: >-
-      Machine-generated preprint (GPT); the author was contacted. Source of the Gamma_A
-      theorem (GQ2.gammaA_equiv_absGalQ2).
+      Machine-generated manuscript (GPT), retained unchanged. This is the text that was
+      formalized and the source of the Gamma_A theorem (GQ2.gammaA_equiv_absGalQ2);
+      references in this file to "the retained original PDF" are to it. The author was
+      contacted.
     license: "unknown"
     author_endorsement: "n/a"
+  - title: "A Presentation of the Absolute Galois Group of Q_2"
+    authors: ["David Roe", "David Turturean"]
+    type: "paper"
+    id: "https://roed314.github.io/gq2/"
+    relationship: "background"
+    note: >-
+      The maintained writeup of the same theorem, published on the project site. It is a
+      later revision of the manuscript above, not the text that was formalized, and its
+      exposition and numbering differ. docs/paper-api.md gives the cross-reference with
+      the Lean declarations, and docs/paper-errata.md records the corrections found
+      during the formalization.
+    license: "unknown"
   - title: "David Roe's Candidate Presentation for the Absolute Galois Group of Q_2"
     type: "other"
     id: "paper/roe-presentation-verification.tex (2026-07-24), in this repository"
@@ -65,7 +79,7 @@ related_formalizations:
   - id: "https://github.com/roed-math/gq2-lean (comparator-dyadic.json, docs/dyadic/formalization.yaml)"
     relationship: "other"
     note: >-
-      A later development in the same repository, registered separately: presentations
+      A later development in the same repository, packaged for a separate submission: presentations
       of G_K for finite extensions K of Q_2 with K(sqrt(-1))/K ramified. It builds on
       this library and is not needed for the two theorems recorded here.
 
@@ -85,7 +99,9 @@ status:
 
     Everything in the GQ2 library is sorry-free and uses only Lean's standard three
     axioms: propext, Classical.choice, and Quot.sound (axiom census 0,
-    scripts/check_axioms.sh, GQ2/AxiomLedger.lean). The nine cited local-arithmetic inputs of the first source's Appendix B (B1, B3c, B5, B6, B7, B8, B9, B10, B11a), which Mathlib does not provide,
+    scripts/check_axioms.sh, GQ2/AxiomLedger.lean). The proof cites nine classical local-arithmetic results that Mathlib does not
+    provide, labelled B1, B3c, B5, B6, B7, B8, B9, B10 and B11a in section B of
+    docs/literature-axioms.md. They
     were stated in this repository as axioms until 2026-10-17. They are now proved from
     the Tau Ceti library (https://github.com/TauCetiProject/TauCeti, revision 706344c35)
     by adapters in GQ2/TauCeti/. The trust base is Lean's kernel, Mathlib, and Tau Ceti's
@@ -225,7 +241,7 @@ fidelity:
     (relativeStiefelWhitney_dyadic), and the previous composite B9 statement is now a
     derived theorem (evensKahn_dyadic) proved from it plus B11a; (v) the Gamma_R
     "Replacement theorem" (GQ2/Roe/) is not part of the paper and verifies a different
-    candidate group proposed afterward. Its former extra input, the Labute
+    candidate group, verified in a later campaign. Its former extra input, the Labute
     classification instance, was carried as the explicit theorem binder BLabHypothesis
     rather than admitted as an axiom, and was discharged in-repository on 2026-07-26 by
     GQ2.Roe.Labute.bLab. Thus GQ2.main_presentation_literal_roe_unconditional rests on
@@ -250,10 +266,9 @@ review:
     standard three axioms. The Challenge files are generated from GQ2/Vocabulary/ by
     scripts/palomar/make_challenge.py, and CI checks that every constant a Challenge
     statement reaches is the same constant in the Solution's environment
-    (scripts/palomar/CompareConstants.lean). The Lean Compass report
-    (atlas-audit.md, a 2026-07-26 snapshot taken before the Tau Ceti discharge)
-    identifies 30 project declarations for human semantic review; those declarations
-    have not yet received external human review. The Gamma_R result, the proof of
+    (scripts/palomar/CompareConstants.lean). The declarations the two
+    Challenge statements depend on (GQ2/Vocabulary/) have not yet received external
+    human review. The Gamma_R result, the proof of
     GQ2.Roe.Labute.bLab and the Tau Ceti adapters in GQ2/TauCeti/ have likewise had no
     external human review.
 
@@ -302,7 +317,7 @@ alignment:
       lean: "GQ2.prop_2_3"
       module: "GQ2/Prop23.lean"
       status: "proved"
-    - source: "Literature inputs B1-B11a (Appendix B in the retained original PDF)"
+    - source: "Classical inputs B1-B11a (labels of docs/literature-axioms.md, section B)"
       lean: "GQ2.TauCetiBridge.tauCetiInputs"
       module: "GQ2/TauCeti/Instance.lean"
       status: "proved"

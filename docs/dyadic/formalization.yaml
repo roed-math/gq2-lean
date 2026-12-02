@@ -62,7 +62,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       The presentation of G_{Q_2} by the groups Gamma_A and Gamma_R, proved earlier in
-      the same repository and registered separately. The dyadic development is built on
+      the same repository and packaged for a separate submission. The dyadic development is built on
       that library (profinite words, the marked-quotient counting method, and the
       adapters proving the local-arithmetic inputs from Tau Ceti).
 
@@ -236,7 +236,16 @@ fidelity:
     docs/literature-axioms.md records, per input, the citation and the encoding choices.
     Until 2026-10-17 these statements were assumed as axioms; they are now proved from
     Tau Ceti (revision 706344c35) by the adapters in GQ2/TauCeti/, with statements
-    byte-identical to the former axioms.
+    byte-identical to the former axioms. (vi) The words differ from the draft's in two
+    places. The odd-degree family (constructor L, GQ2.Dyadic.Words.LSq.lSqW) is
+    (x_0^sigma)^{-1} (x_0^{-3} tau)^{omega_2} x_1^2 [x_1, x_1^{sigma_2}] H_h, the Gamma_R
+    relator of the Q_2 entry followed by the handle block H_h, whereas the draft's type L
+    word is h_0 u_1^{-1} x_1^sigma c_0 H_h, the Gamma_A relator followed by the same
+    block. In the M cases the library's general theorem may present G_K by a tame splice
+    of a sheared M word with the compact M word (constructors M0splice and Mpc); these
+    spliced words do not occur in the draft, and the theorem does not assert that the
+    draft's M word presents G_K (see the module documentation of
+    GQ2/Dyadic/GeneralMain.lean).
 
 review:
   status: "agent-reviewed"
@@ -271,7 +280,7 @@ alignment:
         (GQ2/Dyadic/GeneralMain.lean). The relator is asserted to lie in one of six
         explicit families; the family and its parameters are not tied to invariants of K
         in this statement.
-    - source: "Literature inputs B1-B11a (Appendix B in the retained original PDF)"
+    - source: "Classical inputs B1-B11a (labels of docs/literature-axioms.md, section B)"
       lean: "GQ2.TauCetiBridge.tauCetiInputs"
       module: "GQ2/TauCeti/Instance.lean"
       status: "proved"

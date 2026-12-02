@@ -135,10 +135,9 @@ capstones certified); `GQ2/PalomarAxiomAudit.lean`; `GQ2/TauCetiAxiomAudit.lean`
 pairs (`comparator-qtwo.json`, `comparator-dyadic.json`) permit only the standard three axioms.
 
 **Still open.** The B3c adapter
-carries private copies of P1 dictionary pieces (dedupe pending).  `scripts/AxiomClosureProbe.lean`
-and `docs/axiom-closure.md` still describe the nine axioms.  Many gq2 source docstrings, including
-the per-declaration docstrings kept in `TauCetiInstance.lean` (for example "The B5 axiom"), still
-call the nine inputs axioms.
+carries private copies of P1 dictionary pieces (dedupe pending).  Many docstrings in the library, written while the inputs were axioms, still call them
+"census axioms" or "the B6 axiom"; each such input is a theorem or definition of
+`GQ2/Foundations/TauCetiInstance.lean`.
 
 ---
 

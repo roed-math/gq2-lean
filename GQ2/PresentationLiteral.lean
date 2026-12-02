@@ -24,9 +24,10 @@ eq. (154) + Prop. 2.3).  `Prop23` and `SectionTenSources` sit **downstream** of 
 `GammaA.lean`, so an in-place proof would create an import cycle;
 `GammaA.lean` carries a comment-pointer here.
 
-**Axioms.**  Std-3 + the nine census axioms of `GQ2/Foundations/Axioms.lean` (B1, B3c, B5–B11a),
-entering via `main_surjection_count'` / the boundary construction and B1 (topological finite
-generation of `G_{ℚ₂}`).
+**Axioms.**  The standard three.  The nine classical inputs (B1, B3c, B5–B11a) enter via
+`main_surjection_count'` / the boundary construction and B1 (topological finite generation of
+`G_{ℚ₂}`).  They are theorems, proved from Tau Ceti in `GQ2/Foundations/TauCetiInstance.lean`;
+until 2026-10-17 they were axioms.
 -/
 
 namespace GQ2
