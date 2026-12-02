@@ -24,17 +24,19 @@ public import GQ2.TraceForm
 theorems.  It is deliberately a `Type`-valued class: five inputs are mathematical data rather
 than propositions, and the oriented tame quotient depends on the chosen reciprocity datum.
 
-Generic theorems take `[LiteratureInputs]` as an explicit hypothesis.  The legacy axiom-backed
-API is recovered separately in `GQ2.Foundations.AxiomInstance` by assembling the original nine
-axiom declarations into an instance.  Downstream declarations carry a local
+Generic theorems take `[LiteratureInputs]` as an explicit hypothesis.  The API without that
+hypothesis is recovered separately in `GQ2.Foundations.TauCetiInstance`, which builds the instance
+from nine results proved from Tau Ceti.  (Until 2026-10-17 the instance was assembled from nine
+axiom declarations.)  Downstream declarations carry a local
 `[LiteratureInputs]` binder exactly when their types or proofs genuinely consume the
 bundle.  This keeps the proof-only hypothesis out of unrelated public signatures, makes each
 dependency visible at its declaration, and retains concise typeclass inference along the
 literature-dependent proof graph.
 
 Lean structure fields cannot quantify over a fresh universe level.  Consequently B7 is stated
-here for `M : Type`, which covers every consumer in this development, while the legacy B7 axiom
-retains its universe-polymorphic `M : Type*` statement.  The other eight fields transcribe their
+here for `M : Type`, which covers every consumer in this development, while the theorem
+`GQ2.Foundations.absGalQ2_localEulerCharacteristic` keeps the universe-polymorphic `M : Type*`
+statement.  The other eight fields transcribe their
 legacy declarations without this restriction.
 -/
 

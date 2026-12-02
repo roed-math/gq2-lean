@@ -40,7 +40,7 @@ the `Γ_A` capstones:
   the note's ⟦thm:main⟧, by instantiating the `main_presentation` schematic at `Γ_R`.
 * `main_presentation_literal_roe_unconditional_of_inputs : Nonempty (ContinuousMulEquiv GammaR
   AbsGalQ2)` — the same theorem with the B-Lab hypothesis **discharged** (L6): the campaign's
-  terminal statement, hypothesis-free.
+  terminal statement.  Its only remaining parameter is `[LiteratureInputs]`.
 
 ## The B-Lab hypothesis (owner decision 2026-07-25: no new axiom; DISCHARGED 2026-07-26)
 
@@ -92,9 +92,9 @@ via `Roe/MarkedPro2`) is fine — the restriction is one-directional.  `sourceR`
 `GQ2/SourceData.lean`: `GQ2/MStageCountGammaR.lean` and `GQ2/GaussZ/GammaRD.lean` import
 `GQ2.SourceData`, so this file is a new leaf importing both sides.
 
-Axioms: **no new axiom, no `sorry`**.  The obligations are std-3 (R31a–g); the capstones
-inherit the `Γ_A`-mirror census of eq. (154) through the shared `G_{ℚ₂}`-side machinery, plus
-nothing — `BLabHypothesis` is a binder, not an axiom.
+Axioms: **the standard three, no `sorry`**.  The obligations are std-3 (R31a–g); the capstones
+take the same `[LiteratureInputs]` bundle as eq. (154) through the shared `G_{ℚ₂}`-side
+machinery, and nothing more — `BLabHypothesis` is a binder, not an axiom.
 
 ## Numerical anchor (R5, `GQ2/Roe/Sanity.lean` + `scripts/roe_sanity_counts.py`)
 
@@ -552,7 +552,9 @@ theorem main_presentation_literal_roe_of_inputs [LiteratureInputs] (hBLab : BLab
 
 /-- **The Replacement theorem, unconditionally** (note ⟦thm:main⟧; the campaign's terminal
 statement): the Roe candidate `Γ_R` (Definition 1.1 ⟦def:GammaR⟧) is continuously isomorphic
-to `G_{ℚ₂}` — no hypotheses, no instance binders.
+to `G_{ℚ₂}`.  The Labute hypothesis is discharged; the theorem is still parametrized by
+`[LiteratureInputs]`.  `GQ2.main_presentation_literal_roe_unconditional` (`GQ2/Roe/Main.lean`)
+supplies that instance from Tau Ceti and has no hypothesis at all.
 
 The single input of `main_presentation_literal_roe_of_inputs`, the Labute classification instance
 `BLabHypothesis` (note Cor. 3.4 ⟦cor:abstractD0⟧, `D_R ≅ D₀` as marked Demushkin groups), was
@@ -561,9 +563,10 @@ L-campaign (2026-07-26): `GQ2.Roe.Labute.bLab` (`GQ2/Roe/Labute/Assembly.lean`) 
 the λ-tower stage lemma, the levelwise sets and the profinite Hopfian endgame, at the standard
 three axioms and with no `sorry` anywhere in its chain.
 
-Consequently this theorem prints exactly the frozen literature census of the `Γ_A` capstones
-(std-3 + the axioms of `GQ2/Foundations/Axioms.lean`) — the Roe route adds **nothing** to the
-trust base, which `scripts/check_axioms.sh` (check 5) enforces. -/
+Consequently this theorem depends on exactly what the `Γ_A` capstone
+`main_presentation_literal_of_inputs` depends on, the standard three axioms and the
+`[LiteratureInputs]` bundle — the Roe route adds **nothing** to the trust base, which
+`scripts/check_axioms.sh` (check 5) enforces. -/
 theorem main_presentation_literal_roe_unconditional_of_inputs [LiteratureInputs] :
     Nonempty (ContinuousMulEquiv GammaR AbsGalQ2) :=
   main_presentation_literal_roe_of_inputs Roe.Labute.bLab
