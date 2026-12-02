@@ -29,6 +29,9 @@ surveys. It ran its own Tau Ceti discharge, the same programme applied to this b
 holds on this branch, the dyadic endpoints included. The trust record is
 [`dyadic/literature-axioms-dyadic.md`](dyadic/literature-axioms-dyadic.md).
 
+[`history.md`](history.md) records the development history: the phases, their dates, and which
+files describe an earlier state of the library.
+
 The original submitted paper is retained at
 [`paper/A_Profinite_Presentation_for_G__Q_2.pdf`](../paper/A_Profinite_Presentation_for_G__Q_2.pdf).
 The maintained writeup is published at <https://roed314.github.io/gq2/>. Because that writeup may

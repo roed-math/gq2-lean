@@ -105,10 +105,7 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator-dyadic.json"
-      literature_dependencies:
-        - "Local-arithmetic inputs proved via Tau Ceti by the adapters in GQ2/TauCeti/, among those listed for GQ2.gammaA_equiv_absGalQ2"
-        - "B5-K: local reciprocity for a finite extension K of Q_2. Proved via Tau Ceti: GQ2/TauCeti/B5K.lean, GQ2/TauCeti/GaloisDictK.lean"
-        - "B10-K: oriented tame quotient structure of G_K. Proved via Tau Ceti: GQ2/TauCeti/B10K.lean"
+      literature_dependencies: []
 
 automation:
   methods:

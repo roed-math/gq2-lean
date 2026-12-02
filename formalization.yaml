@@ -111,16 +111,7 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator-qtwo.json"
-      literature_dependencies:
-        - "B1: G_Q2 is topologically finitely generated. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.absGalQ2_isTopologicallyFinitelyGenerated_tauceti (GQ2/TauCeti/B1.lean) from TauCeti.isTopologicallyFinitelyGenerated_absoluteGaloisGroup"
-        - "B7: local Euler characteristic formula at p = 2. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.absGalQ2_localEulerCharacteristic_tauceti (GQ2/TauCeti/B7.lean, M : Type; transported to M : Type* in GQ2/Foundations/TauCetiInstance.lean) from TauCeti.ClassFieldTheory.eulerCharacteristic_mixed and TauCeti.ClassFieldTheory.finite_H"
-        - "B3c: dyadic orientation / cyclotomic normalization. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.dyadicOrientation_tauceti (GQ2/TauCeti/B3c.lean) from TauCeti.absoluteGaloisGroupProP_two_ratPadic_marked and TauCeti.standardD0Orientation_d0A/_d0S/_d0Y"
-        - "B5: local reciprocity for Q_2. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.localReciprocity_tauceti (GQ2/TauCeti/B5.lean) from TauCeti.ClassFieldTheory.artinMap and its continuity, density, restriction, kernel and cyclotomic-character lemmas (TauCeti.NumberTheory.ClassFieldTheory.Local.*)"
-        - "B6: local Tate duality at finite extensions of Q_2. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.tateDualityAt_tauceti (GQ2/TauCeti/B6.lean, GQ2/TauCeti/DualizingGroup.lean) from TauCeti.ClassFieldTheory.tateDualityPairing_perfect_mixed and TauCeti.ClassFieldTheory.h2MuEquivZMod_mixed"
-        - "B8: peripheral cyclotomic action. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.peripheralCyclotomicAction_tauceti (GQ2/TauCeti/B8.lean) from TauCeti.Peripheral.exists_peripheralPowerAutomorphism_two"
-        - "B9: relative Stiefel-Whitney identity, dyadic case. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.relativeStiefelWhitney_dyadic_tauceti (GQ2/TauCeti/B9.lean, GQ2/TauCeti/StiefelWhitneyDict.lean) from TauCeti.sw1_eq_add_galoisCor_of_equivalent_traceTransfer and TauCeti.sw2_eq_add_galoisEvens_add_cup_of_equivalent_traceTransfer"
-        - "B10: oriented tame quotient structure of G_Q2. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.tameQuotient_tauceti (GQ2/TauCeti/B10.lean) from TauCeti.wildInertiaSubgroup, TauCeti.isProP_wildInertiaSubgroup, TauCeti.tameQuotientGeometricEquiv and TauCeti.iwasawaCoordinateGeometric"
-        - "B11a: Hilbert-symbol norm criterion for finite dyadic extensions. Proved via Tau Ceti: adapter GQ2.TauCetiBridge.hilbertSymbol_normCriterion_finiteDyadic_tauceti (GQ2/TauCeti/B11a.lean) from TauCeti.cup_kummerClass_eq_zero_iff"
+      literature_dependencies: []
     - declaration: "GQ2.gammaR_equiv_absGalQ2"
       file: "SolutionQTwo.lean"
       sorry_count: 0
@@ -129,8 +120,7 @@ status:
         - "Classical.choice"
         - "Quot.sound"
       comparator_config: "comparator-qtwo.json"
-      literature_dependencies:
-        - "The nine inputs listed for GQ2.gammaA_equiv_absGalQ2, proved via Tau Ceti by the same adapters"
+      literature_dependencies: []
 
 automation:
   methods:
