@@ -15,7 +15,7 @@ Current names, statements, and citations are in
 [`literature-axioms.md`](literature-axioms.md) — note in particular that B9 was restated on
 2026-07-24, so the name reviewed below is no longer the census entry. The live trust base is
 `scripts/check_axioms.sh` and [`../GQ2/AxiomLedger.lean`](../GQ2/AxiomLedger.lean), which read the
-kernel; [`../atlas-audit.md`](../atlas-audit.md) is a committed snapshot and currently lags.
+kernel.
 
 ## Executive findings
 

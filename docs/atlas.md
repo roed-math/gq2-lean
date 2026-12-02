@@ -5,10 +5,13 @@ dependency graph. Its Lean Compass algorithm removes value dependencies originat
 proofs: Lean's type checker has already verified those proof terms, so human semantic review can
 focus on the statements and definitions that determine what the selected theorem means.
 
-This repository uses Atlas to generate [`../atlas-audit.md`](../atlas-audit.md) for
-`GQ2.SectionTen.main_surjection_count'`, the count-form capstone.
+This repository uses Atlas to generate a report, `atlas-audit.md`, for
+`GQ2.SectionTen.main_surjection_count'`, the count-form capstone. The report is not committed: the
+last ones were generated on 2026-07-26, when the nine literature inputs were axioms and before
+`GQ2/Dyadic/` existed, and were removed from the repository on 2026-12-01. The figures in the next
+section are from those reports.
 
-## Current result
+## Result of 2026-07-26
 
 The graph as regenerated on 2026-07-26, after the L-campaign, contains 5,571 project nodes and
 49,304 edges. The target's 1,789-node Atlas closure reduces to a **30-declaration Lean Compass
@@ -42,8 +45,8 @@ the net of the L-campaign's `GQ2/Roe/Labute/` work landing (`TwoCentralTower.lea
 between them) against the cleanup passes, which privatized declarations during the split and
 deleted local restatements, and so remove nodes from the user-visible graph.
 
-A Compass report for the `Γ_R` capstone now exists: **`atlas-audit-roe.md`** (generated
-2026-07-26 from the same graph export, targeting
+A Compass report for the `Γ_R` capstone, `atlas-audit-roe.md`, was generated on
+2026-07-26 ( from the same graph export, targeting
 `GQ2.main_presentation_literal_roe_unconditional`; `GQ2.main_presentation_literal_roe` is the
 same theorem with the discharged `BLabHypothesis` binder). Its full closure is 2,342 nodes,
 reducing to a **32-declaration review cone** — two nodes more than the paper capstone's cone,
@@ -77,7 +80,7 @@ python3 scripts/atlas_audit.py atlas-graph.json
 
 The first command rebuilds the project as needed and exports the graph. The second computes the
 Compass cone, queries Lean for the target's axioms, and rewrites `atlas-audit.md`. The generated
-`atlas-graph.json` and its cache are ignored; `atlas-audit.md` is committed.
+`atlas-graph.json`, its cache and `atlas-audit.md` are not committed.
 
 To inspect another declaration without overwriting the capstone report, pass the target and output
 path explicitly:
@@ -105,5 +108,5 @@ pinned as a Lake development dependency, but no `GQ2` source module imports it.
 
 `lake exe atlas serve` starts the Atlas viewer at `http://localhost:5326`. It requires Node 18 or
 newer and `pnpm`; the first run installs web dependencies under `.lake/packages/lean-atlas/web`.
-For reproducible review, the headless graph export and committed Markdown report are the primary
+For reproducible review, the headless graph export and the generated Markdown report are the primary
 interface.

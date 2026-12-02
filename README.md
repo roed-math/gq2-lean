@@ -168,11 +168,10 @@ Tau Ceti is machine-written and enforces zero `sorry` and an axiom allowlist in 
 proofs are re-checked here by the kernel: a `sorry` or non-standard axiom in Tau Ceti's proof of
 any input would appear in the axiom sets the checks above read.
 
-[`atlas-audit.md`](atlas-audit.md) and [`atlas-audit-roe.md`](atlas-audit-roe.md) are
-[Lean Atlas](https://github.com/NyxFoundation/lean-atlas) reports listing the declarations a human
-should read to check that the $\mathbf{Q}_2$ theorems say what is intended (30 and 32
-declarations). They are snapshots from 2026-07-26 and describe the library as it was then; see
-[`docs/atlas.md`](docs/atlas.md).
+[`scripts/atlas_audit.py`](scripts/atlas_audit.py) uses
+[Lean Atlas](https://github.com/NyxFoundation/lean-atlas) to list the declarations a human should
+read to check that a theorem says what is intended. No report is committed; the method and the
+figures of the last run are in [`docs/atlas.md`](docs/atlas.md).
 
 ## Building
 
@@ -228,10 +227,8 @@ pull request against `master`.
 | `paper/` | The original paper PDF and the $\Gamma_R$ note |
 | `docs/` | Audits, paper cross-references, errata and design notes; see [`docs/README.md`](docs/README.md) |
 | `docs/dyadic/` | Plan, references and per-wave notes for `GQ2/Dyadic/` |
-| `generated/` | Certificate packets and LaTeX exported from the dyadic development |
-| `scripts/` | Axiom checks, Palomar challenge generation, Atlas reports, certificate exporters |
-| `atlas-audit.md`, `atlas-audit-roe.md` | Lean Atlas review-cone reports (2026-07-26) |
-| `formalization_old.yaml` | An earlier metadata file in the v0.3 format, kept for reference |
+| `generated/` | LaTeX of the dyadic branch words, exported from the Lean definitions and tied to them by a hash ([`scripts/check_dyadic.sh`](scripts/check_dyadic.sh)) |
+| `scripts/` | Axiom checks, Palomar challenge generation, the Atlas report generator, and the computations of the dyadic campaign (`scripts/w*`) |
 
 Public declarations are in the `GQ2` namespace. Large developments are split into submodules, with
 the original import path kept as an umbrella module.

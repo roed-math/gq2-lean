@@ -21,13 +21,16 @@ in the `automation` sections of [`formalization.yaml`](../formalization.yaml) an
 
 The formalization started from the PDF retained at
 [`paper/A_Profinite_Presentation_for_G__Q_2.pdf`](../paper/A_Profinite_Presentation_for_G__Q_2.pdf).
-The paper cites nine classical local-arithmetic results that Mathlib does not provide (its
-Appendix B: leaves B1, B3c, B5 to B10 and B11a). Until 2026-10-17 they were nine Lean axioms in
+That PDF is the manuscript *A Profinite Presentation of the Absolute Galois Group of* $\mathbf{Q}_2$
+by David Corneliu Turturean, dated 2026-06-26. The proof cites nine classical local-arithmetic
+results that Mathlib does not provide, labelled B1, B3c, B5 to B10 and B11a in section B of
+[`literature-axioms.md`](literature-axioms.md). Until 2026-10-17 they were nine Lean axioms in
 `GQ2/Foundations/Axioms.lean`, assembled into a `LiteratureInputs` instance by
 `GQ2/Foundations/AxiomInstance.lean`. Their statements, citations and deviations from the cited
 formulations are in [`literature-axioms.md`](literature-axioms.md).
 
-The web writeup is the maintained version of the paper and may change its exposition and theorem
+The web writeup, by David Roe and David Turturean, is the maintained revision of the paper and
+may change its exposition and theorem
 numbering, so cross-references between the paper and Lean use semantic identifiers and declaration
 names; see [`paper-api.md`](paper-api.md).
 
@@ -87,17 +90,27 @@ statements were restated over Mathlib alone (`GQ2/Vocabulary/`, the two challeng
 Lean file was ported to the module system, three trace files of more than 10,000 lines were split
 into parts, and the dyadic entry received its own metadata file.
 
-## Files that describe an earlier state
+## Files removed during packaging
 
-- [`../atlas-audit.md`](../atlas-audit.md) and [`../atlas-audit-roe.md`](../atlas-audit-roe.md)
-  were generated on 2026-07-26 from a graph of 5,571 project nodes and 49,304 edges. They report
-  the nine axioms of that date and predate `GQ2/Dyadic/`. Their review cones (30 of 1,789
-  declarations for `GQ2.SectionTen.main_surjection_count'`, 32 of 2,342 for
-  `GQ2.main_presentation_literal_roe_unconditional`) have not been regenerated.
-- [`axiom-closure.md`](axiom-closure.md) lists, per input, the project definitions a reader must
-  consult to know what the input asserts (115 across the nine). It was generated on 2026-07-27,
-  and its generator `scripts/axiom_closure.sh` imports the deleted axiom file.
-- [`orchestration/`](orchestration/) is the archive of the agent workflow; its ticket states are
-  not current status.
-- The certificate packets for waves W361 to W363 under `generated/` pin source hashes from before
-  the module port.
+The following were removed on 2026-12-01 because they described an earlier state of the library.
+They remain in the Git history up to commit `c2622d73`.
+
+- `atlas-audit.md` and `atlas-audit-roe.md`, the Lean Atlas reports of 2026-07-26. They reported
+  the nine axioms of that date and predated `GQ2/Dyadic/`. Their review cones were 30 of 1,789
+  declarations for `GQ2.SectionTen.main_surjection_count'` and 32 of 2,342 for
+  `GQ2.main_presentation_literal_roe_unconditional`; see [`atlas.md`](atlas.md).
+- `docs/axiom-closure.md` and its generator (`scripts/axiom_closure.sh`, `scripts/axiom_closure.py`,
+  `scripts/AxiomClosureProbe.lean`). The document listed, per axiom, the project definitions a
+  reader must consult to know what the axiom asserts (115 across the nine), as of 2026-07-27.
+- The staged certificate packets of waves W361 to W366 (`generated/general-*-staged/`), the
+  scripts that produced and checked them (`scripts/w361_*` to `scripts/w366_*`), and the five
+  exporter modules `GQ2/Dyadic/Word/General*Export.lean`. The packets pinned hashes of the Lean
+  sources as they were before the module port. Notes under [`dyadic/`](dyadic/) that cite these
+  paths refer to that history.
+- `formalization_old.yaml` (the metadata in the v0.3 format), the smoke tests
+  `GQ2/TauCeti/Smoke.lean` and `GQ2/TauCeti/SmokeK.lean`, two build logs under `docs/dyadic/`, and
+  a copy of generic Lean agent tooling under `.claude/`.
+
+[`orchestration/`](orchestration/) and the per-wave notes in [`dyadic/`](dyadic/) are the archive
+of the agent workflow. Their ticket states are not current status, and they cite files as they
+were when the notes were written.

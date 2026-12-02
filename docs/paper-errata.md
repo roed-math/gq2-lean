@@ -4,8 +4,7 @@
 entries 2.11/3.5, strengthened 1.3/2.2/2.3) and the census update 15 → 9 · **Status of the
 formalization**: complete — the paper's formalization is sorry-free;
 `main_presentation_literal : Nonempty (ContinuousMulEquiv GammaA AbsGalQ2)` is proved modulo the
-9-axiom census of source-verified literature inputs (`docs/literature-axioms.md`,
-`atlas-audit.md`). *(2026-07-26: the later, non-paper `Γ_R` campaign — whose `GQ2/Roe/Labute/`
+9-axiom census of source-verified literature inputs (`docs/literature-axioms.md`). *(2026-07-26: the later, non-paper `Γ_R` campaign — whose `GQ2/Roe/Labute/`
 files were briefly the repository's only `sorry`s — is itself complete and sorry-free, and its one
 extra input was proved rather than axiomatized, so the census is still 9. It lies outside every
 paper capstone's dependency closure and changes nothing in this document.)*
@@ -431,7 +430,7 @@ full verification:
   the strongest available evidence that the corrected readings are the intended mathematics.
 - **The final trust base is small, shrinking, and fully source-verified**: at completion the
   theorem rested on the 15-axiom census, each a named classical result checked verbatim against
-  its cited source (`docs/literature-axioms.md`, `atlas-audit.md`); post-completion work has
+  its cited source (`docs/literature-axioms.md`); post-completion work has
   since removed six of them (B7′, B11b, B12, B13 **proved** in-tree; the unused B2 and B4
   **deleted**), bringing the census to **9** — with every remaining census axiom in the
   capstone's closure (census = trust base).  Notably, no Demushkin-classification axiom

@@ -42,7 +42,7 @@ over displayed theorem numbers.
 
 | File | Purpose |
 |---|---|
-| [`atlas.md`](atlas.md) | Explains Lean Atlas, the Lean Compass semantic-review cone, the separate kernel axiom check, and how to regenerate `atlas-audit.md`. |
+| [`atlas.md`](atlas.md) | Explains Lean Atlas, the Lean Compass semantic-review cone, the separate kernel axiom check, and how to generate the report. |
 | [`paper-api.md`](paper-api.md) | Defines the stable paper-to-Lean API policy using semantic HTML ids and `data-lean-ref` declarations. |
 | [`literature-axioms-onepage.md`](literature-axioms-onepage.md) | One-page expert checklist for the nine external mathematical inputs, each with the Tau Ceti source and gq2 adapter that proves it. |
 | [`literature-axioms.md`](literature-axioms.md) | Full statements, citations, encoding choices, and verification discussion for the literature inputs, and (since 2026-10-17) how each is proved from Tau Ceti. |
@@ -130,8 +130,6 @@ there:
 - [`../comparator-qtwo.json`](../comparator-qtwo.json) and
   [`../comparator-dyadic.json`](../comparator-dyadic.json) with the `Challenge*`/`Solution*` files
   they name — the Comparator pairs submitted to Palomar;
-- [`../atlas-audit.md`](../atlas-audit.md) — committed, regenerated Lean Compass and kernel-axiom
-  report;
 - [`../scripts/check_axioms.sh`](../scripts/check_axioms.sh) — the primary gate: axiom census
   (now 0), `sorry`/`native_decide` hygiene, the per-capstone expected-axiom audit (every capstone at
   exactly the standard three), and the Palomar solution and Tau Ceti import-closure audits
