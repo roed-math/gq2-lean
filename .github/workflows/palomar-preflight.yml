@@ -1,0 +1,38 @@
+name: Palomar preflight
+
+# Palomar's own verifier, run on the commit that was pushed. A registry submission of a commit
+# is made only after both jobs report `status: pass` for it; the report is the run artifact
+# `mechanical-report-<request_id>`.
+on:
+  push:
+    branches: [palomar]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # `pipeline_commit` must equal the SHA in `uses`; the called workflow cannot check the pairing.
+  qtwo:
+    name: Q_2 entry
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: gq2qtwo00001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-qtwo.json","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  dyadic:
+    name: Dyadic entry
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: gq2dyadic001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-dyadic.json","formalization_metadata_path":"docs/dyadic/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

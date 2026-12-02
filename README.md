@@ -152,6 +152,8 @@ and the [Palomar](https://palomar-registry.org) registry, as two entries.
 - Every Lean file uses Lean's module system and has at most 10,000 lines, as Palomar requires.
   Three kernel-checked trace files under `GQ2/Dyadic/Instances/` are split into `PartN` modules
   for that reason; the parts share private declarations through `import all`.
+- [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs
+  Palomar's verifier on each entry for every push to the `palomar` branch.
 
 ## Checks
 
